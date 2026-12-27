@@ -150,6 +150,20 @@ async function startPage() {
   getElement('product-page').innerHTML = pageHtml(product);
 
   showPhotos(product);
+
+  // Buying and the car check load first, so a problem in the chart cannot break them.
+  try {
+    showBuyBox(product, await getStock());
+  } catch (error) {
+    getElement('buy-box').textContent = error.message;
+  }
+
+  showFit(product);
+  showCarPicker(getElement('car-picker'), () => {
+    showFit(product);
+    getElement('car-details').open = false;
+  });
+
   const hasEstimate = showPowerEstimate(product);
   if (!hasEstimate) {
     showDynoChart(product);
@@ -157,17 +171,6 @@ async function startPage() {
   showBeforeAfter(product);
   showSounds(product);
   showReviews(product);
-  showFit(product);
-  showCarPicker(getElement('car-picker'), () => {
-    showFit(product);
-    getElement('car-details').open = false;
-  });
-
-  try {
-    showBuyBox(product, await getStock());
-  } catch (error) {
-    getElement('buy-box').textContent = error.message;
-  }
 }
 
 startPage();

@@ -115,14 +115,6 @@ export function showPowerEstimate(product) {
     </div>
     <p>The scale starts at ${lowestPower} hp, not zero, so the difference is easier to see. All numbers are horsepower at the wheels.</p>
     <p><a class="button" id="bundle-link" href="contact.html">Ask about this setup</a></p>
-    <details>
-      <summary>Where these numbers come from</summary>
-      <ul>
-        ${mods.map(sourceHtml).join('')}
-        <li><b>All together:</b> gains overlap, so the chart counts less than the full sum. <a href="${escapeHtml(totalSource[1])}" target="_blank" rel="noopener">${escapeHtml(totalSource[0])}</a></li>
-      </ul>
-      <p>The stock line is a typical ${escapeHtml(estimate.engine)}, not one real run. Dynos, fuel, weather and engine condition change the result. A Rev-Up engine may gain less from the spacer.</p>
-    </details>
   `;
 
   const slider = getElement('estimate-slider');
@@ -233,7 +225,7 @@ export function showPowerEstimate(product) {
   });
   getElement('setup-choices').addEventListener('change', showSetup);
 
-  slider.value = 6200; // start at the peak
+  slider.value = 1000;
   showSetup();
   return true;
 }
