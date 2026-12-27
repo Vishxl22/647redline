@@ -13,6 +13,7 @@ import { showBeforeAfter } from '../product/before-after.js';
 import { showBuyBox } from '../product/buy-box.js';
 import { showDynoChart } from '../product/dyno-chart.js';
 import { showPhotos } from '../product/photos.js';
+import { showPowerEstimate } from '../product/power-estimate.js';
 import { showReviews } from '../product/reviews.js';
 import { showSounds } from '../product/sounds.js';
 
@@ -105,6 +106,7 @@ function pageHtml(product) {
       </div>
     </section>
 
+    <section class="band sheet" id="estimate-section" hidden></section>
     <section class="band sheet" id="dyno-section" hidden></section>
     <section class="band" id="before-after-section" hidden></section>
     <section class="band" id="sounds-section" hidden></section>
@@ -148,7 +150,10 @@ async function startPage() {
   getElement('product-page').innerHTML = pageHtml(product);
 
   showPhotos(product);
-  showDynoChart(product);
+  const hasEstimate = showPowerEstimate(product);
+  if (!hasEstimate) {
+    showDynoChart(product);
+  }
   showBeforeAfter(product);
   showSounds(product);
   showReviews(product);
