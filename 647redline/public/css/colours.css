@@ -1,0 +1,45 @@
+/* COLOURS
+   Change a colour here and it changes on the whole site. */
+
+:root {
+  --red: #c8102e;
+  --black: #0a0a0a;
+  --white: #ffffff;
+}
+
+/* Night garage: performance parts */
+.night {
+  --background: #0a0a0a;
+  --panel: #171717;
+  --text: #ffffff;
+  --quiet-text: #b5b5b5;
+  --line: #343434;
+  --link: #ff7084;
+}
+
+/* Evening garage: tech parts, cart, contact and orders */
+.evening {
+  --background: #2a2a2c;
+  --panel: #38383b;
+  --text: #ffffff;
+  --quiet-text: #cfcfd2;
+  --line: #57575b;
+  --link: #ff9aa8;
+}
+
+/* White spec sheet sections */
+.sheet {
+  --background: #ffffff;
+  --panel: #f1f1f1;
+  --text: #0a0a0a;
+  --quiet-text: #555555;
+  --line: #d0d0d0;
+  --link: #b00d27;
+}
+
+.night,
+.evening,
+.sheet {
+  background: var(--background);
+  color: var(--text);
+}

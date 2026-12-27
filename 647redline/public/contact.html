@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | 647Redline</title>
+    <meta name="description" content="Ask about a part, labour in the GTA, a US quote, a return or a warranty claim.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="css/colours.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/parts.css">
+    <link rel="stylesheet" href="css/forms.css">
+  </head>
+  <body class="evening">
+    <header id="site-header"></header>
+
+    <main class="band two-columns">
+      <div>
+        <h1>Contact us</h1>
+        <p id="contact-intro"></p>
+        <div id="contact-details"></div>
+      </div>
+
+      <form id="contact-form">
+        <label>What is this about?
+          <select id="topic" name="topic" required>
+            <option value="part">A question about a part</option>
+            <option value="labour">Labour prices in the GTA</option>
+            <option value="us-quote">Shipping to the United States</option>
+            <option value="return">A return</option>
+            <option value="warranty">A warranty claim</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label>Name <input id="name" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label data-topics="return warranty">Order number <input id="order-number" name="orderNumber" placeholder="647-1001" maxlength="20"></label>
+        <label>Your car <input id="car" name="car" placeholder="2005 350Z, VQ35DE" maxlength="100"></label>
+        <label>Part <input id="part" name="part" maxlength="100"></label>
+        <label data-topics="us-quote">State and ZIP code <input id="us-address" name="usAddress" maxlength="100"></label>
+        <label data-topics="us-quote">Duty
+          <select id="duty" name="duty">
+            <option>Prepaid, included in the quote</option>
+            <option>Pay on delivery</option>
+            <option>Quote me both</option>
+          </select>
+        </label>
+        <label>Message <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea></label>
+        <label>Photo (optional, up to 5 MB)
+          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <!-- Hidden from people. Spam robots fill it in, so the server ignores those messages. -->
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="send-button">Send message</button>
+        <p class="message" id="contact-message" role="status"></p>
+      </form>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="js/pages/contact.js"></script>
+  </body>
+</html>

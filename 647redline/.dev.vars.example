@@ -1,0 +1,24 @@
+# SECRET KEYS
+# Copy this file, name the copy .dev.vars, and fill it in.
+# .dev.vars stays on your computer. Never send it to anyone or upload it to GitHub.
+
+SITE_ADDRESS=http://localhost:8788
+
+# Supabase > Project Settings > API Keys
+SUPABASE_URL=
+SUPABASE_SECRET_KEY=
+
+# Stripe > Developers. Use the test keys first (they start with sk_test_).
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+
+# Shippo. Only needed when shipping.mode is 'live' in settings.js.
+SHIPPO_API_KEY=
+SHIP_FROM_STREET=
+SHIP_FROM_CITY=
+SHIP_FROM_PROVINCE=ON
+SHIP_FROM_POSTAL_CODE=
+
+# Resend, for emails. EMAIL_FROM must use your own domain.
+RESEND_API_KEY=
+EMAIL_FROM=

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>647Redline | Nissan and Infiniti parts</title>
+    <meta name="description" content="Performance parts for Nissan and Infiniti, shipped across Canada from the GTA.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="css/colours.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/parts.css">
+    <link rel="stylesheet" href="css/home.css">
+  </head>
+  <body class="night">
+    <header id="site-header"></header>
+
+    <main>
+      <section class="front">
+        <div id="front-photo"></div>
+        <div class="front-text">
+          <h1>Parts for your Z, G or Q</h1>
+          <p>Nissan and Infiniti performance parts, shipped across Canada from the GTA.</p>
+          <div id="car-picker"></div>
+        </div>
+      </section>
+
+      <div id="parts">
+        <p class="parts-message" id="parts-message" role="status">Loading parts...</p>
+
+        <section class="band" id="sale-section" hidden>
+          <h2>On sale now</h2>
+          <div class="card-list" id="sale-list"></div>
+        </section>
+
+        <section class="band" id="performance-section" hidden>
+          <h2>Performance</h2>
+          <div class="card-list" id="performance-list"></div>
+        </section>
+
+        <section class="band evening" id="tech-section" hidden>
+          <h2>Interior and tech</h2>
+          <div class="card-list" id="tech-list"></div>
+        </section>
+      </div>
+
+      <section class="band gta">
+        <h2>In the GTA?</h2>
+        <p>Contact us for labour prices. A local shop does the installation.</p>
+        <a class="button" href="contact.html?topic=labour">Ask about labour</a>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="js/pages/home.js"></script>
+  </body>
+</html>

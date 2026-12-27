@@ -1,0 +1,53 @@
+/* HOME PAGE */
+
+.front {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(720px, 86vh);
+}
+
+#front-photo {
+  position: absolute;
+  inset: 0;
+}
+
+#front-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The label sits at the top so it does not run into the heading */
+#front-photo .empty-slot {
+  align-items: start;
+  padding-top: 48px;
+  background: #1b1b1b;
+}
+
+/* Darkens the photo behind the words so they stay easy to read */
+#front-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0a0a0af2, #0a0a0a80 55%, transparent);
+}
+
+.front-text {
+  position: relative;
+  width: 100%;
+  padding: 120px max(20px, calc((100vw - 1240px) / 2)) 40px;
+}
+
+.front-text h1 {
+  max-width: 11ch;
+  font-size: clamp(34px, 6.4vw, 80px);
+}
+
+.front-text > p {
+  font-size: 19px;
+}
+
+.gta {
+  border-top: 1px solid var(--line);
+}

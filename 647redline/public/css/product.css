@@ -1,0 +1,411 @@
+/* PRODUCT PAGE */
+
+.product-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+  padding-top: 32px;
+}
+
+.product-top h1 {
+  font-size: clamp(28px, 3.2vw, 42px);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lead {
+  font-size: 18px;
+}
+
+.off-road-notice {
+  padding: 14px 16px;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* Photos */
+.big-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.big-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.25s;
+}
+
+.big-photo.zoomed img {
+  transform: scale(2.2);
+  cursor: zoom-out;
+}
+
+.big-photo.zoomed .photo-point {
+  display: none;
+}
+
+.photo-point {
+  position: absolute;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 13px solid transparent;
+  border-radius: 50%;
+  background: var(--red) padding-box;
+  transform: translate(-50%, -50%);
+}
+
+.point-note {
+  min-height: 26px;
+  margin: 10px 0;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px;
+}
+
+.thumbnails button {
+  flex: none;
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnails [aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--red);
+}
+
+/* Buying */
+#buy-box {
+  display: grid;
+  gap: 18px;
+  margin: 18px 0 24px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice input {
+  position: absolute;
+  width: 1px;
+  min-height: 1px;
+  opacity: 0;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid var(--quiet-text);
+  cursor: pointer;
+}
+
+.choice input:checked + span {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.colour-dot {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #8a8a8a;
+  border-radius: 50%;
+}
+
+#buy-row,
+#alert-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+
+#buy-row label {
+  width: 100px;
+}
+
+#buy-row button,
+#alert-form label {
+  flex: 1 1 200px;
+}
+
+.year-check {
+  padding: 18px;
+  background: var(--panel);
+}
+
+.year-check .label-photo {
+  margin-bottom: 12px;
+}
+
+.year-check .empty-slot {
+  min-height: 90px;
+  background: var(--background);
+}
+
+.year-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+details {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+summary .fit {
+  display: inline;
+}
+
+#car-details .car-picker {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#car-details .car-picker > * {
+  grid-column: auto;
+}
+
+/* Specs */
+ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+
+dl {
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+dd {
+  margin: 0;
+  color: var(--quiet-text);
+  text-align: right;
+}
+
+/* Dyno chart */
+#dyno-section {
+  border-top: 1px solid var(--line);
+}
+
+.sample-note {
+  font-weight: 700;
+  color: var(--link);
+}
+
+.readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 44px;
+}
+
+.readouts p {
+  min-width: 170px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.readouts b {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.power-text b {
+  color: var(--red);
+}
+
+#dyno-section svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#dyno-section svg text {
+  fill: var(--quiet-text);
+  font-size: 15px;
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+polyline {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+polyline.power {
+  stroke: var(--red);
+}
+
+polyline.before {
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.rpm-line {
+  stroke: var(--quiet-text);
+  stroke-width: 1.5;
+}
+
+.power-dot {
+  fill: var(--red);
+}
+
+.torque-dot {
+  fill: var(--black);
+}
+
+.chart-key span {
+  margin-right: 22px;
+  padding-left: 34px;
+  background: linear-gradient(var(--key), var(--key)) left center / 24px 4px no-repeat;
+}
+
+.key-power {
+  --key: var(--red);
+}
+
+.key-torque {
+  --key: var(--black);
+}
+
+.chart-key .key-before {
+  background: repeating-linear-gradient(90deg, #555 0 6px, transparent 6px 10px) left center / 24px
+    3px no-repeat;
+}
+
+.dyno-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}
+
+.dyno-controls button {
+  width: 110px;
+}
+
+.rpm-slider {
+  flex: 1 1 280px;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* Before and after */
+.compare {
+  --split: 50%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare .compare-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.compare-label {
+  margin-top: 14px;
+}
+
+/* Sounds and reviews */
+.sound-list,
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+audio {
+  width: 100%;
+}
+
+blockquote {
+  margin: 0;
+  padding: 20px;
+  background: var(--panel);
+}
+
+.stars {
+  color: var(--link);
+  font-size: 20px;
+}
+
+@media (max-width: 800px) {
+  .product-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #dyno-section svg text {
+    font-size: 19px;
+  }
+
+  .readouts p {
+    min-width: 0;
+  }
+
+  .readouts b {
+    font-size: 30px;
+  }
+}

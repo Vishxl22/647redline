@@ -1,0 +1,18 @@
+{
+  "name": "647redline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "wrangler pages dev",
+    "add-stock-rows": "node --env-file=.dev.vars scripts/add-stock-rows.js",
+    "deploy": "wrangler pages deploy",
+    "backup": "node --env-file=.dev.vars scripts/backup.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
