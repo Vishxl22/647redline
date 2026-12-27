@@ -1,0 +1,96 @@
+# 647Redline store
+
+A store made with plain HTML, CSS and JavaScript. It has no framework.
+
+## See it on your computer
+
+**Quick way:** in VS Code, right-click `public/index.html` and choose **Open with Live Server**.
+Do not double-click the file. The browser blocks JavaScript modules that way.
+
+**With the server too:** install [Node.js](https://nodejs.org), open a terminal in this folder, and run:
+
+```
+npm install
+npm start
+```
+
+Then open http://localhost:8788.
+
+## Where to change things
+
+| To change | Open |
+| --- | --- |
+| Phone, email, shipping prices, returns, warranty, on/off switches | `public/js/settings.js` |
+| Parts, prices, sales, colours, photos, box sizes and weights | `public/data/products.js` |
+| Cars in the picker | `public/data/cars.js` |
+| Colours of the site | `public/css/colours.css` |
+| Header and footer | `public/js/layout.js` |
+| Front page photo | `FRONT_PHOTO` at the top of `public/js/pages/home.js` |
+| Returns, warranty and privacy wording | `public/policies.html` |
+| Stock counts, orders, messages, reviews | Supabase > Table Editor |
+
+## Where the code is
+
+```
+public/              everything a visitor's browser loads
+  data/              products and cars
+  js/pages/          one file for each page
+  js/product/        the interactive pieces of the product page
+  js/shop-rules.js   prices, sales and fit (the server uses this too)
+  js/api.js          sends requests to the server
+  js/demo-api.js     pretend server for demo mode
+functions/api/       one file for each request the server answers
+services/            the only files that talk to outside companies
+  payments.js        Stripe
+  shipping.js        Shippo or flat prices
+  database.js        Supabase
+  email.js           Resend
+database/tables.sql  creates the database
+scripts/             backup and stock setup
+```
+
+## Common jobs
+
+**Add a photo:** put it in `public/media/products`, then write its path in that part's `photos` list,
+for example `file: 'media/products/spacer-front.jpg'`.
+
+**Add an install PDF:** put it in `public/media/pdfs`, then set `installPdf`. The button appears by itself.
+
+**Put a part on sale:** set `sale: { price: 150, starts: '2027-02-01', ends: '2027-02-14' }`.
+
+**Add a real dyno run:** make a CSV like `public/media/dyno/sample-run.csv`, set `file`, set `sample: false`,
+and add the sound clip to `sound`. The `seconds` column is the time in the clip at that RPM.
+
+**Add a part or colour:** copy a block in `products.js`, then run `npm run add-stock-rows` and set the count in Supabase.
+
+**See sales:** open `sales_report` in Supabase. You can sort it and export it as a CSV.
+
+**Ship an order:** in the `orders` table, paste the courier link into `tracking_link` and set `status` to `shipped`.
+
+**Q50 fit check:** customer photos are in Supabase > Storage > `customer-photos`. Set `fit_check` to `approved` before you ship.
+
+**Back in stock:** email the people in `stock_alerts`, then tick `emailed`. The site does not send these by itself yet.
+
+**Return a part:** refund it in Stripe, set the order to `returned`, and add the part back to `stock` yourself.
+
+**Back up:** run `npm run backup` every week. The free Supabase plan keeps no backups.
+
+## Go live
+
+1. **Supabase:** make a free project. Paste `database/tables.sql` into the SQL Editor and run it once.
+2. **Secret keys:** copy `.dev.vars.example` to `.dev.vars` if you do not have it, and fill it in. Start with Stripe's test keys.
+3. **Stock:** run `npm run add-stock-rows`, then set the counts in Supabase.
+4. **Products:** put in real prices and set `sample: false` on each part you sell.
+5. **Settings:** set `demoMode: false` and `showEmptySlots: false`.
+6. **Cloudflare:** run `npm run deploy`. In the Cloudflare dashboard, add your domain and every key from `.dev.vars`
+   (Settings > Variables and Secrets, and choose the type **Secret** for each one). Set `SITE_ADDRESS` to your domain, starting with `https://`. Deploy again.
+7. **Stripe:** add a webhook to `https://your-domain/api/stripe-webhook` for `checkout.session.completed` and
+   `checkout.session.expired`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+8. **Test:** buy something with [Stripe's test card](https://docs.stripe.com/testing). Check the order, stock and email.
+   Then switch to the live keys.
+
+Before you turn on `offRoadParts.show`, get your answers from the lawyer and the payment company.
+
+## My Garage
+
+The database tables for customers, cars, photos and mods are ready. The pages come in the next version.
