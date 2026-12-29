@@ -17,7 +17,7 @@ export const products = [
     id: 'plenum-spacer',
     name: 'VQ35DE plenum spacer',
     category: 'performance',
-    sample: true,
+    sample: false,
     offRoad: false,
     price: 175,
     sale: null,
