@@ -32,11 +32,16 @@ export const products = [
       'Does not fit the VQ35HR in the 2007 to 2008 350Z and G35 sedan. The HR has two throttle bodies, the DE has one.',
       'A taller plenum can touch the factory strut brace. Check the clearance before you drive.',
     ],
-    inTheBox: ['Plenum spacer', 'Gaskets and longer bolts (to confirm)'],
+    inTheBox: [
+      'Plenum spacer',
+      '18 M6 bolts: four 70 mm, three 55 mm and eleven 35 mm',
+      '18 M6 washers',
+      'Six round spacers for the inner bolts',
+    ],
     specs: [
       ['Thickness', '5/16'],
       ['Material', 'Thermal Polymer'],
-      ['Gaskets included', 'No'],
+      ['Gasket or gasket maker', 'Recommended, not included'],
       ['Clears factory strut brace', 'Yes with adjustment, but check clearance before driving'],
     ],
     fits: [
@@ -53,6 +58,7 @@ export const products = [
     beforeAfter: { before: '', after: '', label: 'engine bay' },
     dyno: null,
     powerEstimate: 'VQ35DE',
+    sounds: [],
     installPdf: 'media/pdfs/647redline-plenum-spacer-install.pdf',
     installTime: '',
     sampleStock: 6,
