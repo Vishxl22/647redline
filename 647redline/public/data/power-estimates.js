@@ -97,8 +97,8 @@ export const vq37vhrEstimate = {
   engine: 'VQ37VHR',
   products: ['vq37-intake'],
 
-  // There is no "intakes only" button, because these intakes need a tune.
   setups: [
+    { name: 'Intakes only', mods: ['intakes'] },
     { name: 'Intakes + tune', mods: ['intakes', 'tune'] },
     { name: 'Intakes + tune + cat-back exhaust', mods: ['intakes', 'tune', 'cat-back'] },
   ],
