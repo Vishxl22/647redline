@@ -2,7 +2,7 @@
 
 const SOUND = {
   file: 'media/sounds/vq35de-chart.mp3',
-  note: 'Recording of a heavily modified VQ35DE. A car with only the spacer will not sound like this.',
+  note: 'Sample audio of a modified VQ35DE engine.',
 
   // The RPM at each second of the recording: [second, rpm].
   // These were worked out from the pitch of the engine. Change them if you change the file.

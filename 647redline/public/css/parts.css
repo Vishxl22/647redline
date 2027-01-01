@@ -164,7 +164,7 @@ legend + * {
 
 .card-photo {
   display: block;
-  height: 250px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   text-decoration: none;
 }
@@ -259,7 +259,7 @@ legend + * {
 
   .card:only-child .card-photo {
     flex: 0 0 55%;
-    height: 330px;
+    height: auto;
   }
 
   .card:only-child .card-text {

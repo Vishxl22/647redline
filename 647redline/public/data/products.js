@@ -51,13 +51,33 @@ export const products = [
     ],
     optionGroups: [],
     photos: [
-      { file: '', label: 'Spacer from the front', points: [] },
-      { file: '', label: 'Installed in the engine bay', points: [] },
-      { file: '', label: 'Close-up of the edge and bolt holes', points: [] },
+      { file: 'media/products/spacer-angle.jpg', label: 'Plenum spacer (rendering)', points: [] },
+      { file: 'media/products/spacer-real-kit.jpg', label: 'Actual kit, as it ships', points: [] },
+      {
+        file: 'media/products/spacer-installed.jpg',
+        label: 'Installed between the upper and lower plenum',
+        points: [],
+      },
+      {
+        file: 'media/products/spacer-thickness.jpg',
+        label: 'Spacer edge, close up (rendering)',
+        points: [{ x: 68, y: 71.5, title: '5/16"', text: 'Thickness of the spacer, edge to edge.' }],
+      },
+      {
+        file: 'media/products/everything-in-the-box.jpg',
+        label: 'Everything in the box (rendering)',
+        points: [
+          {
+            x: 61.5,
+            y: 12,
+            title: 'Bolt holes',
+            text: 'Lines up with the upper and lower plenum for a proper fit.',
+          },
+        ],
+      },
     ],
-    beforeAfter: { before: '', after: '', label: 'engine bay' },
+    beforeAfter: null,
     dyno: null,
-    powerEstimate: 'VQ35DE',
     sounds: [],
     installPdf: 'media/pdfs/647redline-plenum-spacer-install.pdf',
     installTime: '',

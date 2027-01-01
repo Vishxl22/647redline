@@ -82,7 +82,7 @@ export function showPowerEstimate(product) {
   section.hidden = false;
   section.innerHTML = `
     <h2>Estimated power</h2>
-    <p class="sample-note">These are estimates from runs and claims published online. This is not a 647Redline dyno run.</p>
+    <p class="sample-note">Average lowest to highest range represented through the red shaded area.</p>
     <fieldset>
       <legend>Pick your setup</legend>
       <div class="choices" id="setup-choices">${setups.map(setupHtml).join('')}</div>

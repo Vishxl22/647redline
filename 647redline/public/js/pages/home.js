@@ -9,7 +9,7 @@ import { checkFit, getVisibleProducts, isOnSale } from '../shop-rules.js';
 import { getCar } from '../storage.js';
 
 // Put your photo in media/home and write its name here, for example 'media/home/car-night.jpg'.
-const FRONT_PHOTO = '';
+const FRONT_PHOTO = 'media/home/car-night.jpg';
 
 let stock = {};
 
@@ -66,5 +66,6 @@ async function startPage() {
     getElement('parts-message').textContent = error.message;
   }
 }
+
 
 startPage();
