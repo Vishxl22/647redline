@@ -1,12 +1,10 @@
 // "Estimated power" chart. People pick a setup and see the likely wheel horsepower.
 // The numbers and their sources are in data/power-estimates.js.
 
-import { vq35deEstimate } from '../../data/power-estimates.js';
+import { powerEstimates } from '../../data/power-estimates.js';
 import { escapeHtml, getElement } from '../helpers.js';
 import { settings } from '../settings.js';
 import { addEngineSound } from './engine-sound.js';
-
-const estimates = [vq35deEstimate];
 
 const isPhone = window.innerWidth < 600;
 const WIDTH = isPhone ? 480 : 1000;
@@ -43,7 +41,7 @@ function sourceHtml(mod) {
 
 // Returns true when this part has an estimate chart.
 export function showPowerEstimate(product) {
-  const estimate = estimates.find((item) => item.products.includes(product.id));
+  const estimate = powerEstimates.find((item) => item.products.includes(product.id));
   if (!estimate) {
     return false;
   }
@@ -119,7 +117,9 @@ export function showPowerEstimate(product) {
 
   const slider = getElement('estimate-slider');
   const playButton = getElement('estimate-play');
-  addEngineSound(playButton, slider);
+  if (estimate.hasEngineSound) {
+    addEngineSound(playButton, slider);
+  }
   let gain = { low: 0, middle: 0, high: 0 };
   let isPlaying = false;
   let playRpm = lowRpm;
