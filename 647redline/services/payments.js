@@ -54,7 +54,7 @@ export async function createPaymentPage(env, order) {
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
-    payment_method_types: ['card'],
+    allowed_payment_method_types: ['card'],
     customer: customer.id,
     line_items: lines,
     automatic_tax: { enabled: settings.collectTax },
