@@ -22,9 +22,10 @@ export function carsText(product) {
 }
 
 // '647 Plenum Spacer / 350Z, G35', with the cars in smaller text.
+// The space after the / never breaks, so the / is not left alone at the end of a line.
 export function titleHtml(product) {
   const carNames = escapeHtml(carsText(product));
-  return `${escapeHtml(product.name)} <small class="title-cars">/ ${carNames}</small>`;
+  return `${escapeHtml(product.name)} <small class="title-cars">/&nbsp;${carNames}</small>`;
 }
 
 // The small line under a title: 'For VQ35DE' or 'Made by JoyeAuto'.

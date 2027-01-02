@@ -216,7 +216,7 @@ legend + * {
 }
 
 h1 .title-cars {
-  font-size: 0.45em;
+  font-size: max(0.45em, 16px);
 }
 
 .under-title {

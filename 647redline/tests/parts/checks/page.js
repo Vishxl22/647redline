@@ -15,7 +15,7 @@ export const pageCheck = {
     await page.waitUntilShown('#stock-text');
     const html = page.find('#product-page').innerHTML;
 
-    assert.equal(page.find('h1').textContent, `${product.name} / ${carsText(product)}`);
+    assert.equal(page.find('h1').textContent, `${product.name} /\u00a0${carsText(product)}`);
     assert.ok(page.text('#price').includes(formatPrice(getPrice(product))), 'the price is missing');
     assert.equal(page.findAll('.thumbnails button').length, product.photos.length);
     assert.equal(page.isShown('a[download]'), Boolean(product.installPdf));
