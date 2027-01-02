@@ -181,31 +181,45 @@ export const products = [
     sampleStock: 1,
   },
 
-  // DRAFT. The price, size, weight, colours and stock are made up until we have the real ones.
-  // Set sample to false only when all of them are real.
   {
     id: 'short-intake',
-    name: 'VQ37VHR and VQ35HR short intakes',
+    name: 'VQ37VHR and VQ35HR short ram intakes',
     category: 'performance',
-    sample: true,
+    sample: false,
     offRoad: false,
     price: 250,
     sale: null,
-    weightKg: 4,
-    boxCm: { length: 45, width: 30, height: 20 },
-    shortText: 'A pair of short intakes, one for each throttle body.',
+    weightKg: 6.9, // about, not weighed yet
+    boxCm: { length: 48, width: 31, height: 23 }, // not measured yet
+    warranty: '1 year',
+    shortText: 'A pair of polished 2.75 inch short ram intakes, one for each throttle body.',
     description: [
-      'These replace both factory intakes. The short tubes keep the filters inside the engine bay.',
+      'These replace both factory airboxes. The short tubes keep the filters inside the engine bay.',
+      'Expect sharper throttle response and that deep VQ sound when you put your foot down.',
+      'Expect about 5 to 9 wheel horsepower. That is an estimate from published results for similar intakes, not our own dyno run.',
     ],
     goodToKnow: [
+      'You do not need a tune, but they work better with one.',
+      'They also fit the 2009 to 2013 G37 convertible.',
       'Q50 hybrid? Please contact us before you order. We have not confirmed the fit yet.',
       'They do not fit the turbo Q50 and Q60 (2016 and newer).',
     ],
-    inTheBox: ['Two short intake tubes', 'Two air filters', 'Couplers and clamps (to confirm)'],
+    inTheBox: [
+      'Two polished aluminum tubes',
+      'Two cone air filters',
+      'A heat shield',
+      'Two couplers',
+      'Two breather hoses',
+      'Stainless steel clamps',
+      'Rubber mounts, bolts, nuts and washers',
+    ],
     specs: [
-      ['Tube diameter', ''],
-      ['Tube material', ''],
-      ['Filter type', ''],
+      ['Tube diameter', '2.75 inches'],
+      ['Tube colour', 'Polished silver'],
+      ['Tube material', 'Aluminum'],
+      ['Airflow sensor mounts', 'Built into the tubes'],
+      ['Cutting', 'None'],
+      ['Tune', 'Not needed, but recommended'],
     ],
     fits: [
       { model: '350Z', from: 2007, to: 2008, engine: 'VQ35HR', sure: true },
@@ -220,15 +234,48 @@ export const products = [
     ],
     optionGroups: [],
     photos: [
-      { file: '', label: 'Full kit', points: [] },
-      { file: '', label: 'Installed in the engine bay', points: [] },
+      {
+        file: 'media/products/short-intake-kit.jpg',
+        label: 'Everything in the box',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-installed.jpg',
+        label: 'Installed in the engine bay',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-sensor-mount.jpg',
+        label: 'Airflow sensor mount, close up',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-filter.jpg',
+        label: 'Air filter, close up',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-heat-shield.jpg',
+        label: 'Heat shield and coupler',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-hoses.jpg',
+        label: 'Breather hoses and clamps',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-bolts.jpg',
+        label: 'Rubber mount, bolts, nuts and washers',
+        points: [],
+      },
     ],
     beforeAfter: null,
     dyno: null,
     sounds: [],
     installPdf: '',
     installTime: '',
-    sampleStock: 1,
+    sampleStock: 4,
   },
 
   {
