@@ -8,6 +8,9 @@
 // low, high    The gain in wheel horsepower at the top of the curve.
 // hasEngineSound  true plays the VQ35DE recording. Leave it out for other engines.
 // offRoad      true adds an "off-road use only" note.
+// productId    Our part for this mod. My Garage shows its price from products.js.
+// usualPrice   For mods we do not sell: about what it costs elsewhere, in Canadian dollars.
+//              Check these prices now and then. They were last checked in January 2027.
 
 export const vq35deEstimate = {
   engine: 'VQ35DE',
@@ -41,6 +44,7 @@ export const vq35deEstimate = {
   mods: [
     {
       id: 'spacer',
+      productId: 'plenum-spacer',
       name: '5/16" plenum spacer',
       low: 4,
       high: 11,
@@ -72,6 +76,11 @@ export const vq35deEstimate = {
     {
       id: 'tune',
       name: 'Tune',
+      usualPrice: {
+        amount: 940,
+        note: 'UpRev software, cable and licence, US$650. The tuner charges extra.',
+        link: 'https://conceptzperformance.com/uprev-osiris-tuner-engine-management-tuning-software-nissan-350z-370z-infiniti-g35-g37-q40-q50-q60-upr-tuner-osiris_p_12063.php',
+      },
       low: 8,
       high: 13,
       source: 'A range given by a 350Z owner on a forum for this engine with bolt-on parts.',
@@ -80,6 +89,26 @@ export const vq35deEstimate = {
           'Forum thread',
           'https://my350z.com/forum/tuning/475974-power-after-uprev-and-test-pipes.html',
         ],
+      ],
+    },
+    {
+      id: 'cat-back',
+      name: 'Cat-back exhaust',
+      usualPrice: {
+        amount: 1065,
+        note: 'XForce 2.5 inch system for the 350Z.',
+        link: 'https://www.parkautomotorsports.ca/products/xfes-n350z-cbs',
+      },
+      low: 3,
+      high: 8,
+      source:
+        'Stillen advertised 8 for its 350Z exhaust, and one owner measured a little less. The low end comes from a 370Z guide.',
+      links: [
+        [
+          'Owner dyno',
+          'https://my350z.com/forum/intake-exhaust/25378-stillen-exhaust-8-h-p-18-ft-lbs-gain.html',
+        ],
+        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
       ],
     },
   ],
@@ -122,6 +151,7 @@ export const vq37vhrEstimate = {
   mods: [
     {
       id: 'intakes',
+      productId: 'vq37-intake',
       name: '3 inch long tube intakes',
       low: 5,
       high: 15,
@@ -139,6 +169,11 @@ export const vq37vhrEstimate = {
     {
       id: 'tune',
       name: 'Tune',
+      usualPrice: {
+        amount: 795,
+        note: 'Race Box EcuTek tune, US$550.',
+        link: 'https://www.amtuning.ca/products/go-race-box-infiniti-g37-q50-and-nissan-370z-vq37-ecutek-tune',
+      },
       low: 5,
       high: 15,
       source: 'The same guide lists 5 to 15 on 93 octane for a car close to stock.',
@@ -149,6 +184,11 @@ export const vq37vhrEstimate = {
     {
       id: 'cat-back',
       name: 'Cat-back exhaust',
+      usualPrice: {
+        amount: 2250,
+        note: 'Invidia Gemini for the 370Z. Prices for other cars differ.',
+        link: 'https://www.parkautomotorsports.ca/products/hs09n7zgid',
+      },
       low: 3,
       high: 12,
       source: 'The same guide lists 3 to 12 on 93 octane.',
@@ -166,5 +206,75 @@ export const vq37vhrEstimate = {
   ],
 };
 
+// Used in My Garage only. Our intakes have no published run on this engine yet.
+export const vq35hrEstimate = {
+  engine: 'VQ35HR',
+  products: [],
+  setups: [],
+
+  // [rpm, wheel horsepower]. A stock 2007 350Z made about 269 on a Dynojet. The other points are estimates.
+  // https://my350z.com/forum/engine-and-drivetrain/482352-bone-stock-07-350z-vq35hr-meets-the-dynojet.html
+  stockCurve: [
+    [4000, 171],
+    [4500, 197],
+    [5000, 220],
+    [5500, 240],
+    [6000, 254],
+    [6500, 263],
+    [7000, 269],
+    [7500, 267],
+  ],
+
+  lowestPower: 150,
+  highestPower: 330,
+
+  mods: [
+    {
+      id: 'intakes',
+      productId: 'vq37-intake',
+      name: '3 inch long tube intakes',
+      low: 5,
+      high: 15,
+      source:
+        'K&N estimates 8 for its intake on a 2007 to 2008 350Z. The range is the one a 370Z guide gives for a 3 inch kit.',
+      links: [
+        [
+          'K&N estimate',
+          'https://www.knfilters.com/cl/blog/2007-and-2008-nissan-350z-gains-estimated-8-17-horsepower-with-kn-performance-air-intake-system/',
+        ],
+        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+      ],
+    },
+    {
+      id: 'tune',
+      name: 'Tune',
+      usualPrice: {
+        amount: 940,
+        note: 'UpRev software, cable and licence, US$650. The tuner charges extra.',
+        link: 'https://conceptzperformance.com/uprev-osiris-tuner-engine-management-tuning-software-nissan-350z-370z-infiniti-g35-g37-q40-q50-q60-upr-tuner-osiris_p_12063.php',
+      },
+      low: 10,
+      high: 22,
+      source: 'Two owners with bolt-on parts measured about 10 and 22.',
+      links: [
+        [
+          'Owner dyno, 10',
+          'https://my350z.com/forum/vq35hr/580682-350z-hr-bolt-ons-dyno-updated-8-6-14-a-4.html',
+        ],
+        [
+          'Owner dyno, 22',
+          'https://my350z.com/forum/vq35hr/426962-uprev-tune-on-exhaust-only-hr-20whp.html',
+        ],
+      ],
+    },
+  ],
+
+  shareOfExtraMods: 0.75,
+  totalSource: [
+    'Bolt-on 350Z HR',
+    'https://my350z.com/forum/vq35hr/580682-350z-hr-bolt-ons-dyno-updated-8-6-14-a-4.html',
+  ],
+};
+
 // Add new engines to this list.
-export const powerEstimates = [vq35deEstimate, vq37vhrEstimate];
+export const powerEstimates = [vq35deEstimate, vq35hrEstimate, vq37vhrEstimate];

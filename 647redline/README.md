@@ -46,7 +46,7 @@ Nothing real is charged, emailed or saved, and you do not need any keys.
 **Add a test for something else:** make a file that ends in `.test.js` in the folder that fits. `npm test` finds it.
 
 The tests do not see how the site looks, and they do not talk to the real Stripe, Supabase, Shippo or Resend.
-Still look at the page, and do the test card purchase in step 8 below before you launch.
+Still look at the page, and do the test card purchase in step 9 below before you launch.
 
 ## Where to change things
 
@@ -54,12 +54,13 @@ Still look at the page, and do the test card purchase in step 8 below before you
 | --- | --- |
 | Phone, email, shipping prices, returns, warranty, on/off switches | `public/js/settings.js` |
 | Parts, prices, sales, colours, photos, box sizes and weights | `public/data/products.js` |
-| Cars in the picker | `public/data/cars.js` |
+| Cars in the picker and garage | `public/data/cars.js` |
+| Estimated power, and prices of parts we do not sell | `public/data/power-estimates.js` |
 | Colours of the site | `public/css/colours.css` |
 | Header and footer | `public/js/layout.js` |
 | Front page photo | `FRONT_PHOTO` at the top of `public/js/pages/home.js` |
 | Returns, warranty and privacy wording | `public/policies.html` |
-| Stock counts, orders, messages, reviews | Supabase > Table Editor |
+| Stock counts, orders, messages, reviews, customers, cars | Supabase > Table Editor |
 
 ## Where the code is
 
@@ -68,16 +69,23 @@ public/              everything a visitor's browser loads
   data/              products and cars
   js/pages/          one file for each page
   js/product/        the interactive pieces of the product page
+  js/garage/         the pieces of My Garage: car form, photos, mods and power
+  js/power-math.js   adds up power and prices for the product page and My Garage
   js/shop-rules.js   prices, sales and fit (the server uses this too)
   js/api.js          sends requests to the server
   js/demo-api.js     pretend server for demo mode
+  js/demo-garage.js  pretend accounts and garage for demo mode
 functions/api/       one file for each request the server answers
-services/            the only files that talk to outside companies
+services/            the only files that talk to outside companies, and the checks they need
   payments.js        Stripe
   shipping.js        Shippo or flat prices
-  database.js        Supabase
+  database.js        Supabase: stock, orders, messages, reviews and photos
+  accounts.js        Supabase: sign up, log in and password links
+  garage.js          Supabase: customers' cars, mods and photos
+  login-cookies.js   keeps people logged in and checks who is asking
   email.js           Resend
 database/tables.sql  creates the database
+database/add-garage.sql  only for a database made before January 2027
 scripts/             backup and stock setup
 tests/               checks that everything works (npm test)
 ```
@@ -112,18 +120,39 @@ and add the sound clip to `sound`. The `seconds` column is the time in the clip 
 
 1. **Supabase:** make a free project. Paste `database/tables.sql` into the SQL Editor and run it once.
 2. **Secret keys:** copy `.dev.vars.example` to `.dev.vars` if you do not have it, and fill it in. Start with Stripe's test keys.
-3. **Stock:** run `npm run add-stock-rows`, then set the counts in Supabase.
-4. **Products:** put in real prices and set `sample: false` on each part you sell.
-5. **Settings:** set `demoMode: false` and `showEmptySlots: false`.
-6. **Cloudflare:** run `npm run deploy`. In the Cloudflare dashboard, add your domain and every key from `.dev.vars`
+   Use the key that starts with `sb_secret_`. The login needs it.
+3. **Accounts:** in Supabase, open Authentication > Rate Limits and turn on **Enable IP address forwarding**. Without it,
+   one person guessing passwords can block everyone from logging in. Password reset emails also need the Resend key.
+4. **Stock:** run `npm run add-stock-rows`, then set the counts in Supabase.
+5. **Products:** put in real prices and set `sample: false` on each part you sell.
+6. **Settings:** set `demoMode: false` and `showEmptySlots: false`.
+7. **Cloudflare:** run `npm run deploy`. In the Cloudflare dashboard, add your domain and every key from `.dev.vars`
    (Settings > Variables and Secrets, and choose the type **Secret** for each one). Set `SITE_ADDRESS` to your domain, starting with `https://`. Deploy again.
-7. **Stripe:** add a webhook to `https://your-domain/api/stripe-webhook` for `checkout.session.completed` and
+8. **Stripe:** add a webhook to `https://your-domain/api/stripe-webhook` for `checkout.session.completed` and
    `checkout.session.expired`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
-8. **Test:** buy something with [Stripe's test card](https://docs.stripe.com/testing). Check the order, stock and email.
+9. **Test:** buy something with [Stripe's test card](https://docs.stripe.com/testing). Check the order, stock and email.
    Then switch to the live keys.
 
 Before you turn on `offRoadParts.show`, get your answers from the lawyer and the payment company.
 
 ## My Garage
 
-The database tables for customers, cars, photos and mods are ready. The pages come in the next version.
+Customers make an account with an email and password. They save their cars, photos and mods from any brand, and each
+car shows its estimated power, the parts it could add, the total price and the price per hp.
+
+**Try it now:** in demo mode, open **My garage** and use any email and password. It stays in your browser.
+
+**Already ran `tables.sql` before January 2027?** Paste `database/add-garage.sql` into the SQL Editor and run it.
+
+**Change the power numbers or a price we do not sell for:** edit `public/data/power-estimates.js`. Keep the source with
+every number. A mod with a `productId` uses the price in `products.js`, including sales.
+
+**Add an engine:** copy one of the blocks in that file, then add it to the list at the bottom. Cars with an engine that
+is not there still work, but have no chart.
+
+**See a customer's garage:** in Supabase, open `customers`, `cars` and `car_mods`. Their photos are in
+Storage > `customer-photos` > `cars`. Passwords are never visible, not even to you.
+
+**A customer wants their account deleted:** they can do it on the account page.
+
+**Power is an estimate.** Never call it a dyno result, and do not promise a number.

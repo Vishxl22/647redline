@@ -3,6 +3,8 @@
 
 import { powerEstimates } from '../../data/power-estimates.js';
 import { escapeHtml, getElement } from '../helpers.js';
+import { getStockPeak, getTotalGain } from '../power-math.js';
+import { addRpmPlayer } from '../rpm-player.js';
 import { settings } from '../settings.js';
 import { addEngineSound } from './engine-sound.js';
 
@@ -11,14 +13,6 @@ const WIDTH = isPhone ? 480 : 1000;
 const HEIGHT = isPhone ? 440 : 460;
 const MARGIN = { left: 50, right: 20, top: 20, bottom: 40 };
 const GRID_STEP = 30;
-const PLAY_SECONDS = 5;
-
-// Adds the gains together. The biggest counts in full, the others only partly.
-export function addGains(gains, shareOfExtraMods) {
-  const biggest = Math.max(0, ...gains);
-  const others = gains.reduce((total, gain) => total + gain, 0) - biggest;
-  return biggest + others * shareOfExtraMods;
-}
 
 function setupHtml(setup, index) {
   return `
@@ -49,7 +43,7 @@ export function showPowerEstimate(product) {
   const { stockCurve, mods, setups, lowestPower, highestPower, totalSource } = estimate;
   const lowRpm = stockCurve[0][0];
   const highRpm = stockCurve[stockCurve.length - 1][0];
-  const stockPeak = Math.max(...stockCurve.map(([, power]) => power));
+  const stockPeak = getStockPeak(estimate);
   const section = getElement('estimate-section');
 
   const xOf = (rpm) =>
@@ -121,9 +115,6 @@ export function showPowerEstimate(product) {
     addEngineSound(playButton, slider);
   }
   let gain = { low: 0, middle: 0, high: 0 };
-  let isPlaying = false;
-  let playRpm = lowRpm;
-  let lastFrameTime = 0;
 
   function stockPowerAt(rpm) {
     const next = Math.max(
@@ -159,11 +150,8 @@ export function showPowerEstimate(product) {
   function showSetup() {
     const setup = setups[Number(section.querySelector('[name=setup]:checked').value)];
     const picked = mods.filter((mod) => setup.mods.includes(mod.id));
-    const lowGains = picked.map((mod) => mod.low);
-    const highGains = picked.map((mod) => mod.high);
 
-    gain.low = addGains(lowGains, estimate.shareOfExtraMods);
-    gain.high = addGains(highGains, estimate.shareOfExtraMods);
+    gain = getTotalGain(picked, estimate.engine);
     gain.middle = (gain.low + gain.high) / 2;
 
     const range = [...linePoints(gain.high), ...linePoints(gain.low).reverse()];
@@ -182,47 +170,7 @@ export function showPowerEstimate(product) {
     showRpm();
   }
 
-  function stop() {
-    isPlaying = false;
-    playButton.textContent = 'Play';
-  }
-
-  // Runs about 60 times a second while playing.
-  function moveForward(frameTime) {
-    if (!isPlaying || !playButton.isConnected) {
-      return;
-    }
-
-    const passed = (frameTime - lastFrameTime) / 1000;
-    lastFrameTime = frameTime;
-    playRpm = Math.min(highRpm, playRpm + (passed / PLAY_SECONDS) * (highRpm - lowRpm));
-    slider.value = playRpm;
-    showRpm();
-
-    if (playRpm >= highRpm) {
-      stop();
-    } else {
-      requestAnimationFrame(moveForward);
-    }
-  }
-
-  playButton.addEventListener('click', () => {
-    if (isPlaying) {
-      stop();
-      return;
-    }
-
-    playRpm = Number(slider.value) >= highRpm ? lowRpm : Number(slider.value);
-    isPlaying = true;
-    playButton.textContent = 'Pause';
-    lastFrameTime = performance.now();
-    requestAnimationFrame(moveForward);
-  });
-
-  slider.addEventListener('input', () => {
-    stop();
-    showRpm();
-  });
+  addRpmPlayer(playButton, slider, showRpm);
   getElement('setup-choices').addEventListener('change', showSetup);
 
   slider.value = 1000;

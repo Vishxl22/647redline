@@ -22,7 +22,9 @@ async function sendRequest(name, data) {
   const answer = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(answer.error || 'Something went wrong. Please try again.');
+    const error = new Error(answer.error || 'Something went wrong. Please try again.');
+    error.needsLogin = response.status === 401;
+    throw error;
   }
 
   return answer;
@@ -63,4 +65,74 @@ export function getReviews(productId) {
 
 export function sendReview(review) {
   return sendRequest('add-review', review);
+}
+
+// ----- Accounts -----
+
+export function signUp(name, email, password) {
+  return sendRequest('sign-up', { name, email, password });
+}
+
+export function logIn(email, password) {
+  return sendRequest('log-in', { email, password });
+}
+
+export function logOut() {
+  return sendRequest('log-out', {});
+}
+
+export function askForPasswordLink(email) {
+  return sendRequest('forgot-password', { email });
+}
+
+export function resetPassword(token, password) {
+  return sendRequest('reset-password', { token, password });
+}
+
+export function getProfile() {
+  return sendRequest('profile', {});
+}
+
+export function saveProfile(profile) {
+  return sendRequest('save-profile', profile);
+}
+
+export function deleteAccount(password) {
+  return sendRequest('delete-account', { password });
+}
+
+// ----- My Garage -----
+// Each of these returns the whole garage: { cars: [...] }.
+
+export function getGarage() {
+  return sendRequest('garage', {});
+}
+
+// Send the car's id to change it. Leave the id out to add a new car.
+export function saveGarageCar(car) {
+  return sendRequest('save-car', car);
+}
+
+export function deleteGarageCar(carId) {
+  return sendRequest('delete-car', { carId });
+}
+
+export function addMod(carId, mod) {
+  return sendRequest('add-mod', { carId, ...mod });
+}
+
+export function deleteMod(carId, modId) {
+  return sendRequest('delete-mod', { carId, modId });
+}
+
+export function addCarPhoto(carId, photo) {
+  const form = new FormData();
+  form.append('carId', carId);
+  form.append('photo', photo, 'car.jpg');
+
+  return sendRequest('add-car-photo', form);
+}
+
+export function deleteCarPhoto(carId, photoId) {
+  return sendRequest('delete-car-photo', { carId, photoId });
 }

@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { powerEstimates } from '../../public/data/power-estimates.js';
 import { products } from '../../public/data/products.js';
+import { addGains } from '../../public/js/power-math.js';
 import { openPage } from '../helpers/test-page.js';
 
 // These files read the size of the browser window as they load, so open a page first.
 await openPage('404.html');
 const { readBetween } = await import('../../public/js/product/dyno-chart.js');
 const { rpmAt } = await import('../../public/js/product/engine-sound.js');
-const { addGains } = await import('../../public/js/product/power-estimate.js');
 const { pickVersion } = await import('../../public/js/product/year-check.js');
 
 describe('adding up power', () => {

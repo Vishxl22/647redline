@@ -5,11 +5,14 @@
 //   const { status, answer } = await shop.send('stock', {});
 
 import { existsSync, readFileSync } from 'node:fs';
+import { CookieJar } from './cookie-jar.js';
 import { FakeInternet } from './fake-internet.js';
 import { FakeResend } from './fake-resend.js';
 import { FakeShippo } from './fake-shippo.js';
 import { FakeStripe } from './fake-stripe.js';
 import { FakeSupabase } from './fake-supabase.js';
+import { FakeSupabaseLogin } from './fake-supabase-login.js';
+import { TEST_CAR } from './test-data.js';
 import { TestDatabase } from './test-database.js';
 import { settings } from '../../public/js/settings.js';
 import { changeSettings, resetSettings } from './test-settings.js';
@@ -34,8 +37,9 @@ export const TEST_KEYS = {
 
 // Answers the website's own addresses: /api/... runs the server code, anything else is a file.
 class ShopWebsite {
-  constructor(keys) {
+  constructor(keys, cookies) {
     this.keys = keys;
+    this.cookies = cookies;
   }
 
   handles(url) {
@@ -47,7 +51,14 @@ class ShopWebsite {
 
     if (pathname.startsWith('/api/')) {
       const { onRequestPost } = await import(new URL(`functions${pathname}.js`, PROJECT));
-      return onRequestPost({ request, env: this.keys });
+
+      if (!request.headers.has('Cookie')) {
+        request.headers.set('Cookie', this.cookies.write());
+      }
+
+      const response = await onRequestPost({ request, env: this.keys });
+      this.cookies.save(response);
+      return response;
     }
 
     const file = new URL(`public${pathname}`, PROJECT);
@@ -65,13 +76,16 @@ export class TestShop {
   constructor(database) {
     this.keys = { ...TEST_KEYS };
     this.database = database;
+    this.cookies = new CookieJar();
     this.supabase = new FakeSupabase(database);
+    this.login = new FakeSupabaseLogin();
     this.stripe = new FakeStripe(TEST_KEYS.STRIPE_WEBHOOK_SECRET);
     this.shippo = new FakeShippo();
     this.resend = new FakeResend();
 
-    this.companies = [this.supabase, this.stripe, this.shippo, this.resend];
-    this.internet = new FakeInternet([new ShopWebsite(this.keys), ...this.companies]);
+    // The login goes before the database, because both share one Supabase address.
+    this.companies = [this.login, this.supabase, this.stripe, this.shippo, this.resend];
+    this.internet = new FakeInternet([new ShopWebsite(this.keys, this.cookies), ...this.companies]);
     this.internet.start();
     resetSettings();
   }
@@ -79,6 +93,7 @@ export class TestShop {
   // Run this before each test, so one test cannot affect the next.
   async reset() {
     Object.assign(this.keys, TEST_KEYS);
+    this.cookies.empty();
     this.companies.forEach((company) => company.reset());
     resetSettings();
     await this.database.reset();
@@ -103,6 +118,18 @@ export class TestShop {
   async sendRaw(name, { headers, body }) {
     const response = await fetch(`/api/${name}`, { method: 'POST', headers, body });
     return { status: response.status, answer: await response.json() };
+  }
+
+  // Makes an account and logs in. Requests after this come from that customer.
+  async signUp(email = 'sam@example.com', password = 'test password') {
+    this.cookies.empty();
+    return this.send('sign-up', { name: 'Sam Driver', email, password });
+  }
+
+  // Adds a car to the garage of whoever is logged in, and returns it.
+  async addCar(changes = {}) {
+    const { answer } = await this.send('save-car', { ...TEST_CAR, ...changes });
+    return answer.cars[answer.cars.length - 1];
   }
 
   showOffRoadParts() {

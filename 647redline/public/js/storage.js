@@ -1,4 +1,4 @@
-// Remembers the cart and chosen car in this browser.
+// Remembers the cart, the chosen car and whether someone is logged in, in this browser.
 
 import { findBySku } from './shop-rules.js';
 
@@ -26,6 +26,17 @@ export function getCar() {
 
 export function saveCar(car) {
   save('redline-car', car);
+}
+
+// ----- Login -----
+// Only a hint, so pages know if it is worth asking for the profile. The server does the real check.
+
+export function isLoggedIn() {
+  return load('redline-logged-in', false);
+}
+
+export function setLoggedIn(value) {
+  save('redline-logged-in', value);
 }
 
 // ----- Cart -----

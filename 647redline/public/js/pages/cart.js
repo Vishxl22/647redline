@@ -1,12 +1,12 @@
 // Cart page: parts, delivery address, shipping choice, off-road agreement and payment.
 
-import { getShippingRates, getStock, startCheckout } from '../api.js';
+import { getProfile, getShippingRates, getStock, startCheckout } from '../api.js';
 import { describeCar, escapeHtml, formatPrice, getElement, runWithButton } from '../helpers.js';
 import { showLayout } from '../layout.js';
 import { goToPage } from '../navigation.js';
 import { settings } from '../settings.js';
 import { checkFit, findBySku, getPrice } from '../shop-rules.js';
-import { getCar, getCart, setCartQuantity } from '../storage.js';
+import { getCar, getCart, isLoggedIn, setCartQuantity } from '../storage.js';
 
 const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
 
@@ -103,6 +103,34 @@ function getAddress() {
     province: getElement('province').value,
     postalCode: getElement('postal-code').value.trim().toUpperCase(),
   };
+}
+
+// Fills in the delivery details a customer saved in their account.
+async function fillSavedDetails() {
+  const profile = isLoggedIn() ? await getProfile().catch(() => null) : null;
+
+  if (!profile) {
+    return;
+  }
+
+  const boxes = {
+    'full-name': profile.name,
+    email: profile.email,
+    phone: profile.phone,
+    street: profile.street,
+    city: profile.city,
+    province: profile.province,
+    'postal-code': profile.postalCode,
+  };
+
+  for (const [id, value] of Object.entries(boxes)) {
+    const box = getElement(id);
+
+    // Keep anything they already typed.
+    if (!box.value) {
+      box.value = value;
+    }
+  }
 }
 
 // ----- Shipping choice and payment -----
@@ -203,6 +231,7 @@ function showCartPage() {
         <div>${deliveryFormHtml()}</div>
       </div>`;
     addFormEvents();
+    fillSavedDetails();
   }
 
   showCartLines();
