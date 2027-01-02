@@ -92,8 +92,8 @@ export const products = [
     offRoad: false,
     price: 435,
     sale: null,
-    weightKg: 3,
-    boxCm: { length: 60, width: 40, height: 25 },
+    weightKg: 6.1,
+    boxCm: { length: 55, width: 33, height: 31 },
     hasWarranty: true,
     shortText: 'A pair of black 3 inch long tube intakes, one for each throttle body.',
     description: [
