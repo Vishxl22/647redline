@@ -295,10 +295,10 @@ export const products = [
     shortText: 'Wireless CarPlay on the screens already in your Q50 or Q60.',
     description: [
       'Maps, music, calls and Siri on the upper screen. The lower screen keeps the factory controls.',
-      'There are two versions. Pick the month your car was built and we will show you which one you need.',
+      'There are two versions. Pick the year your car is registered as and we will show you which one you need.',
     ],
     goodToKnow: [
-      'Is your car a 2015 or a 2020? Please contact us before you order, because those years can vary.',
+      'Is your car registered as a 2015 or a 2020? Please contact us before you order, because those years can vary.',
       'We check a photo of your dash before we ship.',
       'The dash trim has to come off to install it. We recommend a shop if you have not done that before.',
     ],
@@ -336,24 +336,25 @@ export const products = [
       { model: 'Q60', from: 2020, to: 2020, engine: '*', sure: false },
     ],
     needsFitCheck: true,
-    // Built before the cutoff month: beforeChoice. Built in that month or later: afterChoice.
-    // Cars built in a contact year can vary, so the site also asks them to contact us.
-    buildDateCheck: {
-      question: 'When was your car built?',
-      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
-      cutoffYear: 2015,
-      cutoffMonth: 7,
-      beforeChoice: 'wzin-4',
-      afterChoice: 'wzin-1',
-      contactYears: [2015, 2020],
-      labelPhoto: '',
+    // Goes by the year on the registration. Older than the changeover year: olderChoice.
+    // Newer: newerChoice. Years with a contact note ask people to contact us first.
+    yearCheck: {
+      question: 'What year is your car registered as?',
+      years: [2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      changeoverYear: 2015,
+      olderChoice: 'wzin-4',
+      newerChoice: 'wzin-1',
+      contactNotes: {
+        2015: "A 2015 can take either version. Send us the build date on your driver's door label and we will tell you which one.",
+        2020: 'You most likely need WZIN-1, but many 2020 cars already have CarPlay from the factory.',
+      },
     },
     optionGroups: [
       {
         name: 'Version',
         choices: [
-          { id: 'wzin-1', name: 'WZIN-1, built July 2015 or later', photo: '' },
-          { id: 'wzin-4', name: 'WZIN-4, built before July 2015', photo: '' },
+          { id: 'wzin-1', name: 'WZIN-1, for 2016 and newer', photo: '' },
+          { id: 'wzin-4', name: 'WZIN-4, for 2014 cars', photo: '' },
         ],
       },
     ],

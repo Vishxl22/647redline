@@ -6,12 +6,12 @@
 // appliesTo  (product) => true when the check makes sense for that part
 // run        (product, shop) => throws an error when something is wrong
 
-import { buildDateCheck } from './build-date.js';
 import { buyingCheck } from './buying.js';
 import { carsCheck } from './cars.js';
 import { detailsCheck } from './details.js';
 import { filesCheck } from './files.js';
 import { pageCheck } from './page.js';
+import { registeredYearCheck } from './registered-year.js';
 import { saleCheck } from './sale.js';
 import { sampleCheck } from './sample.js';
 
@@ -23,5 +23,5 @@ export const checks = [
   pageCheck,
   buyingCheck,
   sampleCheck,
-  buildDateCheck,
+  registeredYearCheck,
 ];

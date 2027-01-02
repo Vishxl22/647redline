@@ -1,4 +1,4 @@
-// The maths behind the power and dyno charts, and the month check.
+// The maths behind the power and dyno charts, and the year check.
 
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
@@ -38,13 +38,12 @@ test('the engine sound only ever goes up in RPM', () => {
   }
 });
 
-test('the build month picks the version before and after the change', () => {
-  const check = { cutoffYear: 2015, cutoffMonth: 7, beforeChoice: 'old', afterChoice: 'new' };
+test('the registered year picks the version before and after the change', () => {
+  const check = { changeoverYear: 2015, olderChoice: 'old', newerChoice: 'new' };
 
-  assert.equal(pickVersion(check, 2015, 6), 'old');
-  assert.equal(pickVersion(check, 2014, 12), 'old');
-  assert.equal(pickVersion(check, 2015, 8), 'new');
-  assert.equal(pickVersion(check, 2016, 1), 'new');
+  assert.equal(pickVersion(check, 2014), 'old');
+  assert.equal(pickVersion(check, 2015), '');
+  assert.equal(pickVersion(check, 2016), 'new');
 });
 
 // These run for every engine in data/power-estimates.js, including ones you add later.

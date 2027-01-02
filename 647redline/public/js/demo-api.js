@@ -37,7 +37,7 @@ function demoOrder(data) {
       {
         productId: 'q50-carplay',
         name: '647 CarPlay Kit',
-        optionText: 'Version: WZIN-4, built before July 2015',
+        optionText: 'Version: WZIN-4, for 2014 cars',
         quantity: 1,
       },
     ],
