@@ -177,7 +177,7 @@ export const products = [
     sounds: [],
     installPdf: 'media/pdfs/647redline-long-tube-intakes-install.pdf',
     installTime: '',
-    sampleStock: 3,
+    sampleStock: 1,
   },
 
   {
