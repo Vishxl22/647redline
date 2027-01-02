@@ -198,7 +198,7 @@ export const products = [
       'There are two versions. Pick the month your car was built and we will show you which one you need.',
     ],
     goodToKnow: [
-      'Is your car a 2015? Please contact us before you order, because that year can take either version.',
+      'Is your car a 2015 or a 2020? Please contact us before you order, because those years can vary.',
       'We check a photo of your dash before we ship.',
       'The dash trim has to come off to install it. We recommend a shop if you have not done that before.',
     ],
@@ -231,17 +231,19 @@ export const products = [
       { model: 'Q50', from: 2014, to: 2014, engine: '*', sure: true },
       { model: 'Q50', from: 2015, to: 2015, engine: '*', sure: false },
       { model: 'Q50', from: 2016, to: 2019, engine: '*', sure: true },
+      { model: 'Q50', from: 2020, to: 2020, engine: '*', sure: false },
     ],
     needsFitCheck: true,
     // Built before the cutoff month: beforeChoice. Built in that month or later: afterChoice.
-    // Cars built in the cutoff year can take either one, so the site also asks them to contact us.
+    // Cars built in a contact year can vary, so the site also asks them to contact us.
     buildDateCheck: {
       question: 'When was your Q50 built?',
-      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019],
+      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
       cutoffYear: 2015,
       cutoffMonth: 7,
       beforeChoice: 'wzin-4',
       afterChoice: 'wzin-1',
+      contactYears: [2015, 2020],
       labelPhoto: '',
     },
     optionGroups: [
@@ -254,11 +256,15 @@ export const products = [
       },
     ],
     photos: [
+      {
+        file: 'media/products/carplay-in-car.jpg',
+        label: 'CarPlay running on the upper screen',
+        points: [],
+      },
       { file: 'media/products/carplay-module.jpg', label: 'CarPlay module', points: [] },
       { file: 'media/products/carplay-box.jpg', label: 'What comes with the module', points: [] },
-      { file: '', label: 'CarPlay running on the upper screen', points: [] },
     ],
-    beforeAfter: { before: '', after: '', label: 'dash screen' },
+    beforeAfter: null,
     dyno: null,
     sounds: [],
     installPdf: 'media/pdfs/647redline-q50-carplay-install.pdf',

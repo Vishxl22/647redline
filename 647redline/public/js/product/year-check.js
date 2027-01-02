@@ -1,7 +1,6 @@
 // Helps people pick the right version from the month their car was built.
 
 import { escapeHtml, getElement, photoHtml, showMessage } from '../helpers.js';
-import { settings } from '../settings.js';
 
 const MONTHS = [
   'January',
@@ -32,13 +31,12 @@ export function showYearCheck(product, onPick) {
   const monthOptions = MONTHS.map(
     (month, index) => `<option value="${index + 1}">${month}</option>`,
   ).join('');
-  const hasPhoto = check.labelPhoto || settings.showEmptySlots;
 
   getElement('year-check').innerHTML = `
     <fieldset class="year-check">
       <legend>${escapeHtml(check.question)}</legend>
       <p>Open the driver's door and look for the label on the door frame. It shows the month and year the car was built.</p>
-      ${hasPhoto ? `<div class="label-photo">${photoHtml(check.labelPhoto, 'door label with the build date circled')}</div>` : ''}
+      ${check.labelPhoto ? `<div class="label-photo">${photoHtml(check.labelPhoto, 'door label with the build date circled')}</div>` : ''}
       <div class="year-row">
         <label>Month <select id="built-month"><option value="">Month</option>${monthOptions}</select></label>
         <label>Year <select id="built-year"><option value="">Year</option>${yearOptions}</select></label>
@@ -61,7 +59,7 @@ export function showYearCheck(product, onPick) {
 
     onPick(choiceId);
 
-    if (year === check.cutoffYear) {
+    if (check.contactYears.includes(year)) {
       showMessage(
         message,
         `You most likely need: ${choice.name}. Cars from ${year} can vary.`,
