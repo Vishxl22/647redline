@@ -72,6 +72,12 @@ test('"Shop for this car" picks the car for the store', async () => {
   assert.equal(JSON.parse(localStorage.getItem('redline-car')).model, '350Z');
 });
 
+test('a car without photos shows the default picture of its model', async () => {
+  const page = await openCar({ model: 'G35 sedan', year: 2005 });
+  assert.match(page.find('#car-photo img').getAttribute('src'), /g35-sedan-2003\.jpg$/);
+  assert.match(page.text('main'), /This is a default picture/);
+});
+
 test('deleting a car goes back to the garage', async () => {
   const page = await openCar();
   page.click('#delete-car');
@@ -174,7 +180,7 @@ describe('add more power', () => {
 
 describe('photos', () => {
   test('a photo is drawn again and made smaller before it is sent', async () => {
-    const page = await openCar();
+    const page = await openCar({ model: 'G35 sedan' });
     assert.match(page.text('#car-photos'), /default picture/);
 
     page.addPhoto('#car-photo-file', { size: 9 * 1024 * 1024 }); // over the limit, until it is shrunk

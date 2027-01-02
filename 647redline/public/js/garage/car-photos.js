@@ -10,6 +10,7 @@ const MOST_PHOTOS = 6; // the server checks this too
 // onChange(garage) runs after a photo is added or deleted.
 export function showCarPhotos(container, car, onChange) {
   const label = describeCar(car);
+  const defaultPicture = getDefaultPicture(car);
   const thumbnails = car.photos
     .map(
       (photo, index) => `
@@ -21,9 +22,9 @@ export function showCarPhotos(container, car, onChange) {
   let shown = 0;
 
   container.innerHTML = `
-    <div class="big-photo car-photo" id="car-photo">${photoHtml(car.photos[0]?.link || getDefaultPicture(car), label)}</div>
+    <div class="big-photo car-photo" id="car-photo">${photoHtml(car.photos[0]?.link || defaultPicture, label)}</div>
     ${car.photos.length > 1 ? `<div class="thumbnails">${thumbnails}</div>` : ''}
-    ${car.photos.length === 0 ? '<p class="small">This is a default picture. Add a photo to show your own car.</p>' : ''}
+    ${car.photos.length === 0 && defaultPicture ? '<p class="small">This is a default picture. Add a photo to show your own car.</p>' : ''}
     <div class="photo-buttons">
       <label class="button plain" id="add-photo-label" ${car.photos.length >= MOST_PHOTOS ? 'hidden' : ''}>Add a photo
         <input id="car-photo-file" class="hidden-input" type="file" accept="image/jpeg,image/png,image/webp">

@@ -148,6 +148,9 @@ car shows its estimated power, the parts it could add, the total price and the p
 every number. A mod with a `productId` uses the price in `products.js`, including sales. A mod with `askUs: true` has no
 price and shows a "Message us" link, like the tune. `note` is the text people see with the mod.
 
+**Change a default car picture:** put it in `public/media/cars` and set `picture` in `public/data/cars.js`. Write where it
+is from in the `README.txt` of that folder.
+
 **Add an engine:** copy one of the blocks in that file, then add it to the list at the bottom. Cars with an engine that
 is not there still work, but have no chart.
 
