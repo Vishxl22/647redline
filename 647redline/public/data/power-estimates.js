@@ -14,8 +14,9 @@
 // askUs        true for a mod without a price. People get a "Message us" link instead.
 // note         A short text shown with the mod on the product page and in My Garage.
 
+// The sources below name the tuning software, but the site only says "a tune".
 const TUNE_NOTE =
-  'Estimated power with an EcuTek tune. Message us and we can try to find a local tuner for you.';
+  'Estimated power with a tune. Message us and we can try to find a local tuner for you.';
 
 // We found no published dyno run of a single exit against a dual exit, so it adds no extra hp here.
 const CAT_BACK_NOTE =

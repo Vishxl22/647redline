@@ -18,7 +18,7 @@ function priceText({ product, price }) {
     return 'ask us for the price';
   }
   if (!product) {
-    return `about ${formatPrice(price)}`;
+    return `estimated ${formatPrice(price)}`;
   }
   return formatPrice(price) + (product.sample ? ' (sample price)' : '');
 }
