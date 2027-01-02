@@ -1,28 +1,39 @@
 // POST /api/stripe-webhook
 // Stripe calls this when someone pays, or when a payment page runs out of time.
 
-import { cancelUnpaidOrder, markOrderPaid, saveStripeFee } from '../../services/database.js';
+import { settings } from '../../public/js/settings.js';
+import {
+  cancelUnpaidOrder,
+  getOrder,
+  markOrderPaid,
+  saveStripeFee,
+} from '../../services/database.js';
 import { emailShop, sendEmail } from '../../services/email.js';
+import { makeThankYouEmail } from '../../services/order-email.js';
 import { getStripeFee, readStripeMessage } from '../../services/payments.js';
 import { sendJson } from '../../services/replies.js';
 
-async function sendOrderEmails(env, orderNumber, customerEmail) {
-  const orderPage = `${env.SITE_ADDRESS}/order.html`;
-
-  await sendEmail(env, {
-    to: customerEmail,
-    subject: `We got your order ${orderNumber}`,
-    text: `Thanks for your order.\n\nOrder number: ${orderNumber}\nCheck its status, or send a fit photo if we asked for one: ${orderPage}`,
+async function sendOrderEmails(env, order, session) {
+  const email = makeThankYouEmail(order, {
+    totalPaid: session.amount_total / 100,
+    tax: (session.total_details?.amount_tax ?? 0) / 100,
+    siteAddress: env.SITE_ADDRESS,
   });
+
+  // EMAIL_FROM may not have an inbox, so replies go to the shop's own email.
+  await sendEmail(env, { ...email, to: order.email, replyTo: settings.contactEmail });
   await emailShop(
     env,
-    `New order ${orderNumber}`,
-    `Open the orders table in Supabase to see order ${orderNumber}.`,
+    `New order ${order.order_number}`,
+    `Open the orders table in Supabase to see order ${order.order_number}.`,
   );
 }
 
 async function handlePaidOrder(env, session) {
   const orderNumber = session.metadata.order_number;
+
+  // Read the order first. If that fails, Stripe tries again and the email is not lost.
+  const order = await getOrder(env, orderNumber);
   const isNew = await markOrderPaid(
     env,
     orderNumber,
@@ -34,7 +45,7 @@ async function handlePaidOrder(env, session) {
     return; // Stripe sent this message before
   }
 
-  await sendOrderEmails(env, orderNumber, session.customer_details.email);
+  await sendOrderEmails(env, order, session);
 
   const fee = await getStripeFee(env, session.payment_intent);
   if (fee !== null) {

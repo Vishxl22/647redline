@@ -1,8 +1,8 @@
 // Account page: sign up, log in, forgotten passwords and saved details.
 
 import assert from 'node:assert/strict';
-import { after, before, beforeEach, test } from 'node:test';
-import { openCart } from '../helpers/shopping.js';
+import { after, before, beforeEach, describe, test } from 'node:test';
+import { fillDelivery, openCart } from '../helpers/shopping.js';
 import { addPart } from '../helpers/test-data.js';
 import { openPage } from '../helpers/test-page.js';
 import { TestShop } from '../helpers/test-shop.js';
@@ -92,6 +92,56 @@ test('a guest can still use the cart', async () => {
   await shop.database.setStock('test-part', 3);
   const page = await openCart([{ sku: 'test-part', quantity: 1 }]);
   assert.equal(page.find('#full-name').value, '');
+
+  await fillDelivery(page);
+  assert.equal(page.findAll('#save-details').length, 0);
+});
+
+describe('saving the delivery details at checkout', () => {
+  async function openCartLoggedIn() {
+    await signUp();
+    await shop.database.setStock('test-part', 3);
+    localStorage.setItem('redline-cart', JSON.stringify([{ sku: 'test-part', quantity: 1 }]));
+
+    const cart = await openPage('cart.html');
+    await cart.waitUntilShown('#full-name');
+    await cart.waitFor(() => cart.find('#full-name').value !== '', 'the saved name');
+    await fillDelivery(cart, { phone: '647-555-0199', street: '9 New Road' });
+    return cart;
+  }
+
+  async function pay(cart) {
+    cart.click('#pay-button');
+    await cart.waitFor(() => cart.address.startsWith('https://checkout.stripe.com'), 'Stripe');
+    return shop.database.getOne('select * from customers where email = $1', [EMAIL]);
+  }
+
+  test('keeps the phone and address for next time', async () => {
+    const customer = await pay(await openCartLoggedIn());
+
+    assert.equal(customer.phone, '647-555-0199');
+    assert.equal(customer.street, '9 New Road');
+    assert.equal(customer.city, 'Toronto');
+    assert.equal(customer.province, 'ON');
+    assert.equal(customer.postal_code, 'M5V 2T6');
+  });
+
+  test('saves nothing when the customer unticks it', async () => {
+    const cart = await openCartLoggedIn();
+    cart.click('#save-details');
+    const customer = await pay(cart);
+
+    assert.equal(customer.phone, '');
+    assert.equal(customer.street, '');
+  });
+
+  test('a login that ran out does not stop the payment', async () => {
+    const cart = await openCartLoggedIn();
+    shop.cookies.empty();
+    const customer = await pay(cart);
+
+    assert.equal(customer.street, '');
+  });
 });
 
 test('logging out goes home and shows the login again', async () => {
