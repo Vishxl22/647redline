@@ -25,12 +25,14 @@ async function openCar(changes) {
   return page;
 }
 
-function addMod(page, { kind, brand = 'Another brand', name }) {
-  page.choose('#mod-kind', kind);
+function pickKind(page, kind) {
+  page.click(`[name="mod-kind"][value="${kind}"]`);
+}
+
+function addMod(page, { kind, brand = '', name = '' }) {
+  pickKind(page, kind);
   page.type('#mod-brand', brand);
-  if (name) {
-    page.type('#mod-name', name);
-  }
+  page.type('#mod-name', name);
   page.click('#add-mod-button');
 }
 
@@ -86,14 +88,33 @@ test('deleting a car goes back to the garage', async () => {
 });
 
 describe('mods', () => {
-  test('the published numbers are filled in, and a changed number becomes a guess', async () => {
+  test('the boxes show after picking a kind, and only the ones it needs', async () => {
     const page = await openCar();
-    page.choose('#mod-kind', 'tune');
-    assert.ok(Number(page.find('#mod-high').value) > 0);
-    assert.equal(page.find('#mod-source').value, 'our estimate');
+    assert.equal(page.isShown('#mod-details'), false);
 
-    page.type('#mod-high', '99');
-    assert.equal(page.find('#mod-source').value, 'owner guess');
+    pickKind(page, 'tune');
+    assert.match(page.text('#mod-power-box'), /We count this as \+\d+ to \d+ hp/);
+    assert.equal(page.isShown('#mod-hp'), false);
+
+    pickKind(page, 'carplay');
+    assert.equal(page.isShown('#mod-power-box'), false);
+
+    pickKind(page, 'other');
+    assert.equal(page.text('#mod-name-label'), 'What is it?');
+    assert.ok(page.find('#mod-name').required);
+  });
+
+  test('a power mod uses our estimate, or the number of the owner', async () => {
+    const page = await openCar();
+    addMod(page, { kind: 'tune' });
+    await page.waitForText('.mod-list', 'hp estimated');
+
+    pickKind(page, 'cat-back');
+    page.click('#mod-own-power');
+    page.type('#mod-hp', '14');
+    page.choose('#mod-source', 'dyno sheet');
+    page.click('#add-mod-button');
+    await page.waitForText('.mod-list', '+14 hp from a dyno sheet');
   });
 
   test('a mod moves from the parts to add to the car, and back', async () => {
@@ -101,8 +122,8 @@ describe('mods', () => {
     const before = page.text('.power-now');
     assert.ok(page.isShown('[data-upgrade][value="tune"]'));
 
-    addMod(page, { kind: 'tune' });
-    await page.waitForText('#car-mods', 'Another brand');
+    addMod(page, { kind: 'tune', brand: 'Another brand', name: 'Stage 1' });
+    await page.waitForText('#car-mods', 'Another brand Stage 1');
     assert.notEqual(page.text('.power-now'), before);
     assert.equal(page.isShown('[data-upgrade][value="tune"]'), false);
 
@@ -111,35 +132,32 @@ describe('mods', () => {
     assert.equal(page.text('.power-now'), before);
   });
 
-  test('CarPlay has no hp to fill in, and shows on the car and its card', async () => {
+  test('CarPlay adds no power, and shows on the car and its card', async () => {
     const page = await openCar();
     const power = page.text('.power-now');
-    page.choose('#mod-kind', 'carplay');
-    assert.equal(page.isShown('#mod-hp-row'), false);
 
-    addMod(page, { kind: 'carplay', name: 'Wireless CarPlay' });
-    await page.waitForText('.mod-list', 'CarPlay or screen');
-    assert.match(page.text('#car-mods'), /Looks, handling and interior/);
-    assert.match(page.text('#mod-names'), /Wireless CarPlay/);
+    addMod(page, { kind: 'carplay', name: 'Wireless' });
+    await page.waitForText('.mod-list', 'Wireless');
+    assert.doesNotMatch(page.text('.mod-list'), /hp/);
+    assert.match(page.text('#mod-names'), /CarPlay/);
     assert.equal(page.text('.power-now'), power);
 
     const garage = await openPage('garage.html');
-    await garage.waitForText('.card', 'Mods: Wireless CarPlay');
+    await garage.waitForText('.card', 'Mods: CarPlay');
   });
 
-  test('power mods and other mods are in their own lists', async () => {
+  test('something else can be any part, with or without power', async () => {
     const page = await openCar();
-    addMod(page, { kind: 'tune' });
-    await page.waitForText('.mod-list', 'Tune');
-    addMod(page, { kind: 'wheels', name: 'Gold wheels' });
-    await page.waitForText('#mod-names', 'Tune, Gold wheels');
-    assert.equal(page.findAll('.mod-list').length, 2);
-  });
+    addMod(page, { kind: 'other', name: 'Roof rack' });
+    await page.waitForText('#mod-names', 'Roof rack');
 
-  test('something else can be any part, even with 0 hp', async () => {
-    const page = await openCar();
-    addMod(page, { kind: 'other', name: 'Coilovers' });
-    await page.waitForText('.mod-list', 'No hp added');
+    pickKind(page, 'other');
+    page.type('#mod-name', 'Supercharger');
+    page.click('#mod-own-power');
+    page.type('#mod-hp', '120');
+    page.click('#add-mod-button');
+    await page.waitForText('.mod-list', 'Supercharger');
+    assert.match(page.text('.mod'), /Supercharger.*\+120 hp/); // the most power comes first
   });
 });
 

@@ -66,8 +66,8 @@ export function readMod(data) {
 
   return {
     kind: readText(data.kind, 'kind of part', 30),
-    brand: readText(data.brand, 'brand', 60),
-    part_name: readText(data.name, 'part name', 100),
+    brand: readText(data.brand, 'brand', 60, false),
+    part_name: readText(data.name, 'name of the part', 100, data.kind === 'other'),
     estimated_hp_low: low,
     estimated_hp_high: high,
     estimate_source: data.source,

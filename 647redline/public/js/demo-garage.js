@@ -16,8 +16,8 @@ const EXAMPLE_CAR = {
     {
       id: 2,
       kind: 'cat-back',
-      brand: 'Another brand',
-      name: 'Cat-back exhaust',
+      brand: '',
+      name: 'Single exit',
       low: 3,
       high: 12,
       source: 'our estimate',
@@ -25,8 +25,8 @@ const EXAMPLE_CAR = {
     {
       id: 3,
       kind: 'carplay',
-      brand: 'Another brand',
-      name: 'Wireless CarPlay',
+      brand: '',
+      name: 'Wireless',
       low: 0,
       high: 0,
       source: 'owner guess',

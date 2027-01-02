@@ -1,147 +1,174 @@
-// The list of mods on one car, and the form to add one from any brand.
+// The mods on one car, and the form to add one from any brand.
 
 import { styleKinds } from '../../data/mod-kinds.js';
 import { addMod, deleteMod } from '../api.js';
 import { escapeHtml, getElement, runWithButton } from '../helpers.js';
 import { getKnownMods } from '../power-math.js';
-import { settings } from '../settings.js';
 import { rangeText } from './car-card.js';
+import { getKindName, getModDetails } from './mod-names.js';
 
+// Where a power number can come from.
 const SOURCES = {
-  'our estimate': 'Published range',
-  'dyno sheet': 'Dyno sheet',
-  'maker claim': 'The maker says so',
-  'owner guess': 'My guess',
+  'our estimate': 'estimated',
+  'dyno sheet': 'from a dyno sheet',
+  'maker claim': 'from the maker',
+  'owner guess': 'my guess',
 };
 
-// Power mods show their hp. The others show what kind of part they are.
-function aboutHtml(mod) {
-  if (mod.high > 0) {
-    return `+${rangeText(mod)} hp <span class="small">${SOURCES[mod.source]}</span>`;
-  }
-  return escapeHtml(styleKinds.find((kind) => kind.id === mod.kind)?.name ?? 'No hp added');
-}
+// ----- The mods on the car -----
 
 function modHtml(mod) {
+  const title = getKindName(mod.kind) || mod.name;
+  const details = getKindName(mod.kind) ? getModDetails(mod) : mod.brand;
+  const power =
+    mod.high > 0
+      ? `<p class="mod-power"><b>+${rangeText(mod)} hp</b> ${SOURCES[mod.source]}</p>`
+      : '';
+
   return `
-    <li class="mod-row">
-      <div>
-        <b>${escapeHtml(mod.name)}</b>
-        <span class="small">${escapeHtml(mod.brand)}</span>
-      </div>
-      <div>${aboutHtml(mod)}</div>
-      <button type="button" class="link-button" data-delete-mod="${mod.id}" aria-label="Remove ${escapeHtml(mod.name)}">Remove</button>
+    <li class="mod">
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(details)}</p>
+      ${power}
+      <button type="button" class="link-button" data-delete-mod="${mod.id}" aria-label="Remove ${escapeHtml(title)}">Remove</button>
     </li>`;
 }
 
-function listHtml(title, mods) {
-  return mods.length > 0
-    ? `<h3>${title}</h3><ul class="mod-list">${mods.map(modHtml).join('')}</ul>`
-    : '';
+function listHtml(mods) {
+  if (mods.length === 0) {
+    return '<p>No mods yet. Pick the first one below.</p>';
+  }
+
+  const powerFirst = [...mods].sort((a, b) => b.high - a.high);
+  return `<ul class="mod-list">${powerFirst.map(modHtml).join('')}</ul>`;
 }
 
-function optionsHtml(kinds) {
-  return kinds
-    .map((kind) => `<option value="${kind.id}">${escapeHtml(kind.name)}</option>`)
-    .join('');
-}
+// ----- The form -----
 
-// Power mods the car already has are left out, so their power is not counted twice.
-function kindOptions(car) {
-  const powerKinds = getKnownMods(car.engine).filter(
-    (known) => !car.mods.some((mod) => mod.kind === known.id),
+function choicesHtml(title, kinds) {
+  const buttons = kinds.map(
+    (kind) => `
+      <label class="choice">
+        <input type="radio" name="mod-kind" value="${kind.id}">
+        <span>${escapeHtml(kind.shortName ?? kind.name)}</span>
+      </label>`,
   );
 
   return `
-    ${powerKinds.length > 0 ? `<optgroup label="Power">${optionsHtml(powerKinds)}</optgroup>` : ''}
-    <optgroup label="Looks, handling and interior">${optionsHtml(styleKinds)}</optgroup>
-    <option value="other">Something else</option>`;
+    <fieldset>
+      <legend>${title}</legend>
+      <div class="choices">${buttons.join('')}</div>
+    </fieldset>`;
 }
 
-function formHtml(car) {
-  const sources = Object.entries(SOURCES)
-    .map(([value, name]) => `<option value="${value}">${name}</option>`)
-    .join('');
-
+function formHtml(powerKinds) {
   return `
     <form id="mod-form">
-      <label>Kind of part
-        <select id="mod-kind">${kindOptions(car)}</select>
-      </label>
-      <div class="columns two">
-        <label>Brand <input id="mod-brand" maxlength="60" list="brands" placeholder="Any brand" required></label>
-        <label>Part name <input id="mod-name" maxlength="100" required></label>
+      ${powerKinds.length > 0 ? choicesHtml('Power', powerKinds) : ''}
+      ${choicesHtml('Looks, handling and interior', [...styleKinds, { id: 'other', name: 'Something else' }])}
+
+      <div id="mod-details" hidden>
+        <div class="columns two">
+          <label><span id="mod-name-label"></span> <input id="mod-name" maxlength="100"></label>
+          <label>Brand (optional) <input id="mod-brand" maxlength="60"></label>
+        </div>
+        <div id="mod-power-box">
+          <p id="mod-estimate"></p>
+          <label class="tick"><input type="checkbox" id="mod-own-power"> <span id="mod-power-label"></span></label>
+          <div class="columns two" id="mod-own-box">
+            <label>Power it adds, in hp <input id="mod-hp" type="number" min="1" max="1000" step="1"></label>
+            <label>Where is that number from?
+              <select id="mod-source">
+                <option value="dyno sheet">A dyno sheet</option>
+                <option value="maker claim">The maker</option>
+                <option value="owner guess">My guess</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <button type="submit" id="add-mod-button">Add to my car</button>
       </div>
-      <datalist id="brands"><option value="${escapeHtml(settings.shopName)}"></datalist>
-      <div class="form-row" id="mod-hp-row">
-        <label>Where the hp number is from <select id="mod-source">${sources}</select></label>
-        <label>Lowest hp <input id="mod-low" type="number" min="0" max="1000" step="1" required></label>
-        <label>Highest hp <input id="mod-high" type="number" min="0" max="1000" step="1" required></label>
-      </div>
-      <button type="submit" id="add-mod-button">Add this mod</button>
       <p class="message" id="mod-message" role="status"></p>
     </form>`;
 }
 
 // onChange(garage) runs after a mod is added or removed.
 export function showCarMods(container, car, onChange) {
-  const powerMods = car.mods.filter((mod) => mod.high > 0);
-  const otherMods = car.mods.filter((mod) => mod.high === 0);
+  // Power mods the car already has are left out, so their power is not counted twice.
+  const powerKinds = getKnownMods(car.engine).filter(
+    (known) => !car.mods.some((mod) => mod.kind === known.id),
+  );
 
   container.innerHTML = `
     <h2>Mods on this car</h2>
-    ${car.mods.length === 0 ? '<p>No mods yet. Add the first one below.</p>' : ''}
-    ${listHtml('Power', powerMods)}
-    ${listHtml('Looks, handling and interior', otherMods)}
+    ${listHtml(car.mods)}
     <p class="message" id="mod-list-message" role="status"></p>
-    <h3>Add a mod</h3>
-    ${formHtml(car)}`;
+    <h2 class="add-mod-title">Add a mod</h2>
+    <p>Pick what you changed.</p>
+    ${formHtml(powerKinds)}`;
 
-  const kindBox = getElement('mod-kind');
-  const sourceBox = getElement('mod-source');
-  const lowBox = getElement('mod-low');
-  const highBox = getElement('mod-high');
+  const form = getElement('mod-form');
+  const ownPowerBox = getElement('mod-own-power');
+  const getKindId = () => form.querySelector('[name="mod-kind"]:checked').value;
 
-  // Fills in the published numbers for the chosen kind. They can still be changed.
-  function fillKnownNumbers() {
-    const known = getKnownMods(car.engine).find((mod) => mod.id === kindBox.value);
-
-    // A wrap or CarPlay has no hp to fill in.
-    getElement('mod-hp-row').hidden = styleKinds.some((kind) => kind.id === kindBox.value);
-    getElement('mod-name').value = known?.name ?? '';
-    lowBox.value = known?.low ?? 0;
-    highBox.value = known?.high ?? 0;
-    sourceBox.options[0].disabled = !known;
-    sourceBox.value = known ? 'our estimate' : 'owner guess';
+  function showOwnPower() {
+    getElement('mod-own-box').hidden = !ownPowerBox.checked;
+    getElement('mod-hp').required = ownPowerBox.checked;
   }
 
-  // A changed number is no longer the published one.
-  function numberChanged() {
-    if (sourceBox.value === 'our estimate') {
-      sourceBox.value = 'owner guess';
+  // Shows only the boxes that matter for the picked kind.
+  function showDetails() {
+    const kindId = getKindId();
+    const isOther = kindId === 'other';
+    const powerKind = powerKinds.find((kind) => kind.id === kindId);
+    const styleKind = styleKinds.find((kind) => kind.id === kindId);
+
+    getElement('mod-details').hidden = false;
+    getElement('mod-name-label').textContent = isOther
+      ? 'What is it?'
+      : 'Model or details (optional)';
+    getElement('mod-name').required = isOther;
+    getElement('mod-name').placeholder = styleKind ? `For example: ${styleKind.example}` : '';
+
+    getElement('mod-power-box').hidden = Boolean(styleKind);
+    getElement('mod-estimate').textContent = powerKind
+      ? `We count this as +${rangeText(powerKind)} hp, estimated.`
+      : '';
+    getElement('mod-power-label').textContent = powerKind
+      ? 'Use my own number instead'
+      : 'It adds power';
+    ownPowerBox.checked = false;
+    showOwnPower();
+  }
+
+  // The power to save: the owner's number, our estimate, or none.
+  function readPower() {
+    const powerKind = powerKinds.find((kind) => kind.id === getKindId());
+
+    if (ownPowerBox.checked) {
+      const hp = getElement('mod-hp').value;
+      return { low: hp, high: hp, source: getElement('mod-source').value };
     }
+    if (powerKind) {
+      return { low: powerKind.low, high: powerKind.high, source: 'our estimate' };
+    }
+    return { low: 0, high: 0, source: 'owner guess' };
   }
 
-  fillKnownNumbers();
-  kindBox.addEventListener('change', fillKnownNumbers);
-  lowBox.addEventListener('input', numberChanged);
-  highBox.addEventListener('input', numberChanged);
+  for (const choice of form.querySelectorAll('[name="mod-kind"]')) {
+    choice.addEventListener('change', showDetails);
+  }
+  ownPowerBox.addEventListener('change', showOwnPower);
 
-  getElement('mod-form').addEventListener('submit', (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
     runWithButton(getElement('add-mod-button'), getElement('mod-message'), async () => {
-      if (Number(highBox.value) < Number(lowBox.value)) {
-        throw new Error('The highest hp cannot be below the lowest.');
-      }
-
       onChange(
         await addMod(car.id, {
-          kind: kindBox.value,
+          kind: getKindId(),
           brand: getElement('mod-brand').value.trim(),
           name: getElement('mod-name').value.trim(),
-          low: lowBox.value,
-          high: highBox.value,
-          source: sourceBox.value,
+          ...readPower(),
         }),
       );
     });

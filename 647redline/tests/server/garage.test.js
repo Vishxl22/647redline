@@ -116,6 +116,12 @@ describe('mods', () => {
     assert.equal((await getCars())[0].mods.length, 5);
   });
 
+  test('brand and name can be empty, but "other" needs a name', async () => {
+    const empty = { carId: car.id, ...MOD, brand: '', name: '' };
+    assert.equal((await shop.send('add-mod', { ...empty, kind: 'wheels' })).status, 200);
+    assert.equal((await shop.send('add-mod', { ...empty, kind: 'other' })).status, 400);
+  });
+
   test('hp numbers must make sense', async () => {
     const wrong = [{ low: 20, high: 10 }, { low: -5 }, { high: 5000 }, { low: 'lots' }];
     for (const change of [...wrong, { source: 'a friend' }]) {

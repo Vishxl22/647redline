@@ -12,6 +12,7 @@
 // usualPrice   For mods we do not sell: about what it costs elsewhere, in Canadian dollars.
 //              Check these prices now and then. They were last checked in January 2027.
 // askUs        true for a mod without a price. People get a "Message us" link instead.
+// shortName    The name for the same kind of part from any brand, used in the list of mods on a car.
 // note         A short text shown with the mod on the product page and in My Garage.
 
 // The sources below name the tuning software, but the site only says "a tune".
@@ -62,6 +63,7 @@ export const vq35deEstimate = {
       id: 'spacer',
       productId: 'plenum-spacer',
       name: '5/16" plenum spacer',
+      shortName: 'Plenum spacer',
       low: 4,
       high: 11,
       source:
@@ -170,6 +172,7 @@ export const vq37vhrEstimate = {
       id: 'intakes',
       productId: 'vq37-intake',
       name: '3 inch long tube intakes',
+      shortName: 'Intakes',
       low: 5,
       high: 15,
       source:
@@ -247,6 +250,7 @@ export const vq35hrEstimate = {
       id: 'intakes',
       productId: 'vq37-intake',
       name: '3 inch long tube intakes',
+      shortName: 'Intakes',
       low: 5,
       high: 15,
       source:
