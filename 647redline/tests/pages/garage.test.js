@@ -102,6 +102,18 @@ describe('mods', () => {
     pickKind(page, 'other');
     assert.equal(page.text('#mod-name-label'), 'What is it?');
     assert.ok(page.find('#mod-name').required);
+    assert.equal(page.isShown('#mod-power-box'), false);
+  });
+
+  test('only power mods ask about power', async () => {
+    const page = await openCar();
+
+    for (const choice of page.findAll('[name="mod-kind"]')) {
+      const column = choice.closest('fieldset').querySelector('legend').textContent;
+      pickKind(page, choice.value);
+      assert.equal(page.isShown('#mod-power-box'), column === 'Power', choice.value);
+      assert.equal(page.find('#mod-hp').required, choice.value === 'other-power', choice.value);
+    }
   });
 
   test('a power mod uses our estimate, or the number of the owner', async () => {
@@ -128,7 +140,7 @@ describe('mods', () => {
     assert.equal(page.isShown('[data-upgrade][value="tune"]'), false);
 
     page.click('[data-delete-mod]');
-    await page.waitForText('#car-mods', 'No mods yet');
+    await page.waitForText('#mod-names', 'none yet');
     assert.equal(page.text('.power-now'), before);
   });
 
@@ -138,7 +150,7 @@ describe('mods', () => {
 
     addMod(page, { kind: 'carplay', name: 'Wireless' });
     await page.waitForText('.mod-list', 'Wireless');
-    assert.doesNotMatch(page.text('.mod-list'), /hp/);
+    assert.match(page.text('#mods-on-car'), /Power None yet/);
     assert.match(page.text('#mod-names'), /CarPlay/);
     assert.equal(page.text('.power-now'), power);
 
@@ -151,13 +163,16 @@ describe('mods', () => {
     addMod(page, { kind: 'other', name: 'Roof rack' });
     await page.waitForText('#mod-names', 'Roof rack');
 
-    pickKind(page, 'other');
+    pickKind(page, 'other-power');
     page.type('#mod-name', 'Supercharger');
-    page.click('#mod-own-power');
     page.type('#mod-hp', '120');
     page.click('#add-mod-button');
     await page.waitForText('.mod-list', 'Supercharger');
-    assert.match(page.text('.mod'), /Supercharger.*\+120 hp/); // the most power comes first
+
+    const [power, style] = page.findAll('#mods-on-car > div').map((column) => column.textContent);
+    assert.match(power, /Supercharger[^]*\+120 hp/);
+    assert.match(style, /Roof rack/);
+    assert.doesNotMatch(style, /hp/);
   });
 });
 
