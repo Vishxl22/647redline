@@ -37,7 +37,6 @@ export const settings = {
 
   // Shown on the policies page and product pages.
   returnDays: 30,
-  intakeWarranty: '1 year', // While empty, the site says "length to be confirmed".
 
   offRoadParts: {
     // false hides test pipes and downpipes everywhere and blocks their checkout.

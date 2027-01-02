@@ -52,8 +52,8 @@ Still look at the page, and do the test card purchase in step 9 below before you
 
 | To change | Open |
 | --- | --- |
-| Phone, email, shipping prices, returns, warranty, on/off switches | `public/js/settings.js` |
-| Parts, prices, sales, colours, photos, box sizes and weights | `public/data/products.js` |
+| Phone, email, shipping prices, returns, on/off switches | `public/js/settings.js` |
+| Parts, prices, sales, warranty, colours, photos, box sizes and weights | `public/data/products.js` |
 | Cars in the picker and garage | `public/data/cars.js` |
 | Estimated power, and prices of parts we do not sell | `public/data/power-estimates.js` |
 | Colours of the site | `public/css/colours.css` |
