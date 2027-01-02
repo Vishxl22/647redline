@@ -399,6 +399,116 @@ export const products = [
     sampleStock: 4,
   },
 
+  // AUDI AND VW PARTS (MQB)
+  // Drafts. The price, box size, weight, stock and fit are placeholders until the real kits are checked.
+  {
+    id: 'mqb-charge-pipes',
+    name: '647 MQB Charge Pipes',
+    category: 'performance',
+    sample: true,
+    offRoad: false,
+    price: 300,
+    sale: null,
+    weightKg: 4,
+    boxCm: { length: 60, width: 35, height: 20 },
+    shortText: 'Charge pipes for turbo Audi and VW cars on the MQB platform.',
+    description: [
+      'Charge pipes carry the boosted air from the turbo to the intercooler, and from the intercooler to the engine. These replace the factory pipes.',
+    ],
+    goodToKnow: [
+      'Please check the fit with us before you order.',
+      'Not for diesel, hybrid or 1.4T cars.',
+    ],
+    inTheBox: ['Charge pipes', 'Couplers and clamps (to confirm)'],
+    specs: [
+      ['Pipe size', ''],
+      ['Material', ''],
+      ['Works with the factory intake', ''],
+      ['Tune', ''],
+    ],
+    // A starting point from what other makers list for the same kind of part.
+    // Set sure: true on a car once the supplier or a test fit confirms it.
+    fits: [
+      { model: 'A3', from: 2015, to: 2020, engine: '2.0T', sure: false },
+      { model: 'A3', from: 2015, to: 2020, engine: '1.8T', sure: false },
+      { model: 'S3', from: 2015, to: 2020, engine: '2.0T', sure: false },
+      { model: 'TT', from: 2016, to: 2023, engine: '2.0T', sure: false },
+      { model: 'TTS', from: 2016, to: 2023, engine: '2.0T', sure: false },
+      { model: 'GTI', from: 2015, to: 2021, engine: '2.0T', sure: false },
+      { model: 'Golf R', from: 2015, to: 2019, engine: '2.0T', sure: false },
+      { model: 'Golf', from: 2015, to: 2018, engine: '1.8T', sure: false },
+      { model: 'Golf SportWagen', from: 2015, to: 2019, engine: '1.8T', sure: false },
+      { model: 'Golf Alltrack', from: 2017, to: 2019, engine: '1.8T', sure: false },
+      { model: 'Jetta GLI', from: 2019, to: 2021, engine: '2.0T', sure: false },
+    ],
+    optionGroups: [],
+    photos: [
+      { file: '', label: 'Everything in the kit', points: [] },
+      { file: '', label: 'Installed', points: [] },
+      { file: '', label: 'Close-up of the pipe ends', points: [] },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [],
+    installPdf: '',
+    installTime: '',
+    sampleStock: 3,
+  },
+
+  {
+    id: 'mqb-intake',
+    name: '647 MQB Intake',
+    category: 'performance',
+    sample: true,
+    offRoad: false,
+    price: 300,
+    sale: null,
+    weightKg: 4,
+    boxCm: { length: 55, width: 35, height: 30 },
+    shortText: 'An intake for turbo Audi and VW cars on the MQB platform.',
+    description: ['This replaces the factory airbox and the pipe that leads to the turbo.'],
+    goodToKnow: [
+      'Please check the fit with us before you order.',
+      'Some of these cars have secondary air injection, which needs its own hose connection on the intake. Ask us about your car.',
+      'Not for diesel, hybrid or 1.4T cars.',
+    ],
+    inTheBox: ['Intake pipe', 'Air filter', 'Couplers and clamps (to confirm)'],
+    specs: [
+      ['Pipe size', ''],
+      ['Material', ''],
+      ['Filter type', ''],
+      ['Secondary air connection', ''],
+      ['Tune', ''],
+    ],
+    // A starting point from what other makers list for the same kind of part.
+    // Set sure: true on a car once the supplier or a test fit confirms it.
+    fits: [
+      { model: 'A3', from: 2015, to: 2020, engine: '2.0T', sure: false },
+      { model: 'A3', from: 2015, to: 2020, engine: '1.8T', sure: false },
+      { model: 'S3', from: 2015, to: 2020, engine: '2.0T', sure: false },
+      { model: 'TT', from: 2016, to: 2023, engine: '2.0T', sure: false },
+      { model: 'TTS', from: 2016, to: 2023, engine: '2.0T', sure: false },
+      { model: 'GTI', from: 2015, to: 2021, engine: '2.0T', sure: false },
+      { model: 'Golf R', from: 2015, to: 2019, engine: '2.0T', sure: false },
+      { model: 'Golf', from: 2015, to: 2018, engine: '1.8T', sure: false },
+      { model: 'Golf SportWagen', from: 2015, to: 2019, engine: '1.8T', sure: false },
+      { model: 'Golf Alltrack', from: 2017, to: 2019, engine: '1.8T', sure: false },
+      { model: 'Jetta GLI', from: 2019, to: 2021, engine: '2.0T', sure: false },
+    ],
+    optionGroups: [],
+    photos: [
+      { file: '', label: 'Everything in the kit', points: [] },
+      { file: '', label: 'Installed', points: [] },
+      { file: '', label: 'Close-up of the filter', points: [] },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [],
+    installPdf: '',
+    installTime: '',
+    sampleStock: 3,
+  },
+
   // OFF-ROAD PARTS
   // Hidden until offRoadParts.show is true in js/settings.js.
   // Fitment is a starting point. Check it against your real parts.
