@@ -1,5 +1,6 @@
 // DATABASE
-// This is the only file that talks to Supabase. The tables are in database/tables.sql.
+// The store's tables in Supabase. They are made by database/tables.sql.
+// accounts.js (logins) and garage.js (cars) use connect() and getData() from this file.
 //
 // Supabase guide: https://supabase.com/docs/reference/javascript
 
@@ -9,14 +10,15 @@ import { CustomerError } from './replies.js';
 const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const MAX_PHOTO_SIZE = 5 * 1024 * 1024; // 5 MB
 
-function connect(env) {
+export function connect(env, headers = {}) {
   return createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
-    auth: { persistSession: false },
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers },
   });
 }
 
 // Supabase returns { data, error }. This gives back the data or stops with the error.
-function getData({ data, error }) {
+export function getData({ data, error }) {
   if (error) {
     throw new Error(`Database: ${error.message}`);
   }
@@ -134,6 +136,26 @@ export async function savePhoto(env, folder, photo) {
   getData(upload);
 
   return path;
+}
+
+// Makes links that open private photos for one hour. Returns { path: link }.
+export async function getPhotoLinks(env, paths) {
+  if (paths.length === 0) {
+    return {};
+  }
+
+  const rows = getData(
+    await connect(env)
+      .storage.from('customer-photos')
+      .createSignedUrls(paths, 60 * 60),
+  );
+  return Object.fromEntries(rows.map((row) => [row.path, row.signedUrl]));
+}
+
+export async function deletePhotos(env, paths) {
+  if (paths.length > 0) {
+    getData(await connect(env).storage.from('customer-photos').remove(paths));
+  }
 }
 
 export async function saveFitPhoto(env, orderNumber, path) {

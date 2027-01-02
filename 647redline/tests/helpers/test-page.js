@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { addFakeAudio } from './fake-audio.js';
 import { makeFormDataFor } from './fake-form-data.js';
+import { addFakePictures } from './fake-pictures.js';
 
 const PUBLIC = new URL('../../public/', import.meta.url);
 const WEBSITE = 'http://localhost:8788/';
@@ -47,6 +48,7 @@ export async function openPage(address, { width = 1200, keepStorage = true } = {
   const oldStorage = keepStorage ? { ...globalThis.localStorage } : {};
 
   addFakeAudio(window);
+  addFakePictures(window);
   window.HTMLElement.prototype.scrollIntoView = () => {}; // jsdom has no scrolling
 
   for (const name of BROWSER_NAMES) {
@@ -140,8 +142,10 @@ class TestPage {
 
   addPhoto(selector, { name = 'photo.jpg', type = 'image/jpeg', size = 1000 } = {}) {
     const photo = new this.window.File([new Uint8Array(size)], name, { type });
+    const box = this.find(selector);
     // Only a person can pick a file in a browser, so put it in jsdom's own list.
-    getInside(this.find(selector).files).push(getInside(photo));
+    getInside(box.files).push(getInside(photo));
+    box.dispatchEvent(new this.window.Event('change', { bubbles: true }));
   }
 
   // Runs the animation for some seconds without really waiting.

@@ -2,7 +2,8 @@
 // test database, so a wrong table or column name fails here the same way it would live.
 //
 // It knows what services/database.js and the scripts use today:
-//   select, insert, upsert, update, delete, eq, order, limit, range, rpc and photo uploads.
+//   select, insert, upsert, update, delete, eq, order, limit, range, rpc and photos
+//   (upload, delete and private links). Logins are in fake-supabase-login.js.
 // If new code needs more (for example .gt or .in), add it to OPERATORS below.
 
 const OPERATORS = { eq: '=', neq: '<>', gt: '>', gte: '>=', lt: '<', lte: '<=' };
@@ -65,7 +66,7 @@ export class FakeSupabase {
       return Response.json({ message: 'Supabase is broken' }, { status: 500 });
     }
     if (url.pathname.startsWith('/storage/v1/object/')) {
-      return this.savePhoto(url);
+      return this.answerPhotos(request, url);
     }
 
     try {
@@ -221,8 +222,21 @@ export class FakeSupabase {
 
   // ----- Photos -----
 
-  savePhoto(url) {
+  async answerPhotos(request, url) {
     const path = url.pathname.replace('/storage/v1/object/', '');
+
+    if (path.startsWith('sign/')) {
+      const { paths } = await request.json();
+      return Response.json(
+        paths.map((photo) => ({ path: photo, signedURL: `/object/${path}/${photo}?token=test` })),
+      );
+    }
+    if (request.method === 'DELETE') {
+      const { prefixes } = await request.json();
+      const deleted = prefixes.map((photo) => `${path}/${photo}`);
+      this.photos = this.photos.filter((photo) => !deleted.includes(photo));
+      return Response.json([]);
+    }
 
     this.photos.push(path);
     return Response.json({ Key: path });

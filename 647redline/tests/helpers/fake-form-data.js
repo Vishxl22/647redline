@@ -16,13 +16,13 @@ export function makeFormDataFor(window) {
       }
     }
 
-    append(name, value) {
+    append(name, value, ...fileName) {
       if (value instanceof window.File) {
         // Same name, type and size. What is in the picture does not matter to a test.
         const content = new Uint8Array(value.size);
         super.append(name, new NodeFile([content], value.name, { type: value.type }));
       } else {
-        super.append(name, value);
+        super.append(name, value, ...fileName);
       }
     }
   };

@@ -101,13 +101,23 @@ create table reviews (
   unique (order_number, product_id)
 );
 
--- ========== MY GARAGE (next version of the site) ==========
+-- ========== ACCOUNTS AND MY GARAGE ==========
+-- Passwords are not here. Supabase keeps them, see Authentication > Users.
 
 create table customers (
   id uuid primary key,                      -- the same id as the Supabase login
   created_at timestamptz not null default now(),
   name text not null default '',
-  email text not null
+  email text not null,
+
+  -- Saved delivery details, so the cart can fill them in
+  phone text not null default '',
+  street text not null default '',
+  city text not null default '',
+  province text not null default '',
+  postal_code text not null default '',
+
+  reset_email_at timestamptz                -- when we last emailed a password link
 );
 
 create table cars (
@@ -118,26 +128,31 @@ create table cars (
   engine text not null,
   nickname text not null default '',
   description text not null default '',
-  is_shopping_for boolean not null default false,
-  is_public boolean not null default false  -- private unless the owner shares it
+  dyno_hp integer check (dyno_hp between 50 and 2000)  -- wheel hp from the owner's own dyno sheet
 );
 
 create table car_photos (
   id bigint generated always as identity primary key,
   car_id bigint not null references cars (id) on delete cascade,
-  photo text not null
+  photo text not null                       -- where it is in Storage > customer-photos
 );
 
 create table car_mods (
   id bigint generated always as identity primary key,
   car_id bigint not null references cars (id) on delete cascade,
+  kind text not null default 'other',       -- intakes, tune, wheels, carplay... or other
   brand text not null,                      -- 647Redline or any other brand
   part_name text not null,
-  estimated_hp_low integer,
-  estimated_hp_high integer,
+  estimated_hp_low integer not null default 0 check (estimated_hp_low >= 0),
+  estimated_hp_high integer not null default 0 check (estimated_hp_high >= estimated_hp_low),
   estimate_source text not null default 'owner guess'
-    check (estimate_source in ('dyno sheet', 'maker claim', 'owner guess'))
+    check (estimate_source in ('our estimate', 'dyno sheet', 'maker claim', 'owner guess'))
 );
+
+-- One power mod of each kind on a car, so its power is not counted twice.
+-- Parts that add no power, such as lights, can be there more than once.
+create unique index one_mod_of_each_kind
+  on car_mods (car_id, kind) where kind <> 'other' and estimated_hp_high > 0;
 
 -- ========== ACTIONS THE WEBSITE USES ==========
 

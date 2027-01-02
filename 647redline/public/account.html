@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <title>My account | 647Redline</title>
+    <meta name="description" content="Log in or create a 647Redline account.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="css/colours.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/parts.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/garage.css">
+  </head>
+  <body class="evening">
+    <header id="site-header"></header>
+
+    <main class="band account">
+      <h1 id="account-title">My account</h1>
+
+      <div id="log-in-box" hidden>
+        <form id="log-in-form">
+          <label>Email <input id="log-in-email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label>Password <input id="log-in-password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Log in</button>
+          <p class="message" id="log-in-message" role="status"></p>
+        </form>
+        <p><button type="button" class="link-button" data-show="sign-up-box">Create an account</button></p>
+        <p><button type="button" class="link-button" data-show="forgot-box">Forgot your password?</button></p>
+      </div>
+
+      <div id="sign-up-box" hidden>
+        <p>Save your cars and mods, see their estimated power, and check out faster.</p>
+        <form id="sign-up-form">
+          <label>Name <input id="sign-up-name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input id="sign-up-email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label>Password, at least 8 characters <input id="sign-up-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <button type="submit">Create my account</button>
+          <p class="small">See how we use your details in <a href="policies.html">Policies and privacy</a>.</p>
+          <p class="message" role="status"></p>
+        </form>
+        <p><button type="button" class="link-button" data-show="log-in-box">I already have an account</button></p>
+      </div>
+
+      <div id="forgot-box" hidden>
+        <p>We will email you a link to choose a new one.</p>
+        <form id="forgot-form">
+          <label>Email <input id="forgot-email" type="email" autocomplete="email" maxlength="200" required></label>
+          <button type="submit">Send the link</button>
+          <p class="message" role="status"></p>
+        </form>
+        <p><button type="button" class="link-button" data-show="log-in-box">Back to log in</button></p>
+      </div>
+
+      <div id="reset-box" hidden>
+        <form id="reset-form">
+          <label>New password, at least 8 characters <input id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <button type="submit">Save and log in</button>
+          <p class="message" role="status"></p>
+        </form>
+        <p><button type="button" class="link-button" data-show="forgot-box">Send me a new link</button></p>
+      </div>
+
+      <div id="details-box" hidden>
+        <p><a class="button" href="garage.html">Open my garage</a></p>
+        <form id="details-form">
+          <h2>My details</h2>
+          <p>Logged in as <b id="my-email"></b>. The cart fills these in for you.</p>
+          <label>Name <input id="my-name" autocomplete="name" maxlength="100" required></label>
+          <label>Phone <input id="my-phone" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label>Street address <input id="my-street" autocomplete="street-address" maxlength="200"></label>
+          <div class="form-row">
+            <label>City <input id="my-city" autocomplete="address-level2" maxlength="100"></label>
+            <label>Province <select id="my-province" autocomplete="address-level1"><option value=""></option><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option>SK</option><option>YT</option></select></label>
+            <label>Postal code <input id="my-postal-code" autocomplete="postal-code" maxlength="7"></label>
+          </div>
+          <button type="submit">Save</button>
+          <p class="message" role="status"></p>
+        </form>
+        <p><button type="button" class="button plain" id="log-out">Log out</button></p>
+        <p class="message" id="log-out-message" role="status"></p>
+        <details>
+          <summary>Delete my account</summary>
+          <p>This deletes your account, cars, mods and photos. You cannot undo it. We keep order records as long as tax rules require.</p>
+          <form id="delete-form">
+            <label>Your password <input id="delete-password" type="password" autocomplete="current-password" required></label>
+            <button type="submit">Delete my account</button>
+            <p class="message" role="status"></p>
+          </form>
+        </details>
+      </div>
+    </main>
+
+
+    <footer id="site-footer"></footer>
+    <script type="module" src="js/pages/account.js"></script>
+  </body>
+</html>

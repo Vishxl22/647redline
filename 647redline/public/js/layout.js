@@ -16,6 +16,7 @@ function headerHtml() {
       <nav aria-label="Main">
         <a href="index.html#parts">Parts</a>
         <a href="order.html">My order</a>
+        <a href="garage.html">My garage</a>
         <a href="contact.html">Contact</a>
       </nav>
       <a class="cart-link" href="cart.html">Cart <b id="cart-count">0</b></a>
@@ -41,6 +42,7 @@ function footerHtml() {
     <div class="footer-links">
       <a href="contact.html">Contact</a>
       <a href="order.html">Track an order</a>
+      <a href="account.html">My account</a>
       <a href="contact.html?topic=warranty">Returns and warranty</a>
       <a href="policies.html">Policies and privacy</a>
       ${socialLinksHtml()}

@@ -4,7 +4,21 @@
 import { findBySku, getPrice } from '../public/js/shop-rules.js';
 import { CustomerError, readEmail, readText } from './replies.js';
 
-const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
+export const PROVINCES = [
+  'AB',
+  'BC',
+  'MB',
+  'NB',
+  'NL',
+  'NS',
+  'NT',
+  'NU',
+  'ON',
+  'PE',
+  'QC',
+  'SK',
+  'YT',
+];
 
 export function readItems(items) {
   if (!Array.isArray(items) || items.length === 0 || items.length > 20) {

@@ -4,7 +4,7 @@
 
 SITE_ADDRESS=http://localhost:8788
 
-# Supabase > Project Settings > API Keys
+# Supabase > Project Settings > API Keys. Use the secret key that starts with sb_secret_
 SUPABASE_URL=
 SUPABASE_SECRET_KEY=
 

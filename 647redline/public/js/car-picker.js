@@ -39,6 +39,37 @@ function fillDropdown(dropdown, choices, firstLine, selected) {
   }
 }
 
+// Connects three dropdowns: the model decides the years, and the year decides the engines.
+// Returns a function that reads the chosen car. My Garage uses this too.
+export function connectCarDropdowns(modelDropdown, yearDropdown, engineDropdown, car) {
+  function updateDropdowns(model, year, engine) {
+    fillDropdown(modelDropdown, getModels(), 'Model', model);
+    fillDropdown(yearDropdown, getYears(modelDropdown.value), 'Year', year);
+    fillDropdown(
+      engineDropdown,
+      getEngines(modelDropdown.value, Number(yearDropdown.value)),
+      'Engine',
+      engine,
+    );
+  }
+
+  updateDropdowns(car?.model, car?.year, car?.engine);
+
+  modelDropdown.addEventListener('change', () => updateDropdowns(modelDropdown.value));
+  yearDropdown.addEventListener('change', () => {
+    updateDropdowns(modelDropdown.value, Number(yearDropdown.value));
+  });
+
+  return {
+    clear: () => updateDropdowns(),
+    getCar: () => ({
+      model: modelDropdown.value,
+      year: Number(yearDropdown.value),
+      engine: engineDropdown.value,
+    }),
+  };
+}
+
 // container: the element to draw in. onChange: runs after a car is saved or cleared.
 export function showCarPicker(container, onChange) {
   const savedCar = getCar();
@@ -53,42 +84,23 @@ export function showCarPicker(container, onChange) {
     </form>
   `;
 
-  const modelDropdown = getElement('car-model');
-  const yearDropdown = getElement('car-year');
-  const engineDropdown = getElement('car-engine');
-
-  function updateDropdowns(model, year, engine) {
-    fillDropdown(modelDropdown, getModels(), 'Model', model);
-    fillDropdown(yearDropdown, getYears(modelDropdown.value), 'Year', year);
-    fillDropdown(
-      engineDropdown,
-      getEngines(modelDropdown.value, Number(yearDropdown.value)),
-      'Engine',
-      engine,
-    );
-  }
-
-  updateDropdowns(savedCar?.model, savedCar?.year, savedCar?.engine);
-
-  modelDropdown.addEventListener('change', () => updateDropdowns(modelDropdown.value));
-  yearDropdown.addEventListener('change', () => {
-    updateDropdowns(modelDropdown.value, Number(yearDropdown.value));
-  });
+  const dropdowns = connectCarDropdowns(
+    getElement('car-model'),
+    getElement('car-year'),
+    getElement('car-engine'),
+    savedCar,
+  );
 
   getElement('car-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    saveCar({
-      model: modelDropdown.value,
-      year: Number(yearDropdown.value),
-      engine: engineDropdown.value,
-    });
+    saveCar(dropdowns.getCar());
     getElement('car-clear').hidden = false;
     onChange();
   });
 
   getElement('car-clear').addEventListener('click', () => {
     saveCar(null);
-    updateDropdowns();
+    dropdowns.clear();
     getElement('car-clear').hidden = true;
     onChange();
   });
