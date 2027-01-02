@@ -20,8 +20,8 @@ Then open http://localhost:8788.
 
 | To change | Open |
 | --- | --- |
-| Phone, email, shipping prices, returns, warranty, on/off switches | `public/js/settings.js` |
-| Parts, prices, sales, colours, photos, box sizes and weights | `public/data/products.js` |
+| Phone, email, shipping prices, returns, on/off switches | `public/js/settings.js` |
+| Parts, prices, sales, warranty, colours, photos, box sizes and weights | `public/data/products.js` |
 | Cars in the picker | `public/data/cars.js` |
 | Colours of the site | `public/css/colours.css` |
 | Header and footer | `public/js/layout.js` |

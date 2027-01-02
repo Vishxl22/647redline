@@ -6,10 +6,11 @@
 // sale                null, or { price: 150, starts: '2027-01-01', ends: '2027-01-31' }
 // fits[].engine       '*' means any engine
 // fits[].sure         false shows "Check fit first" instead of "Fits"
+// features            Optional list of what the part can do. Leave it out if there is none.
 // photos[].file       Leave '' until you have the photo. Example: 'media/products/spacer-front.jpg'
 // photos[].points     Dots people can tap: { x: 40, y: 60, title: '', text: '' } (x and y are percents)
 // weightKg, boxCm     The packed box. Used for live shipping rates.
-// hasWarranty         true shows the warranty line on the product page
+// warranty            How long it is covered, for example '1 year'. Leave it out for no warranty.
 // installPdf          Example: 'media/pdfs/spacer-install.pdf'. The button is hidden while this is ''.
 
 export const products = [
@@ -94,7 +95,7 @@ export const products = [
     sale: null,
     weightKg: 6.1,
     boxCm: { length: 55, width: 33, height: 31 },
-    hasWarranty: true,
+    warranty: '1 year',
     shortText: 'A pair of black 3 inch long tube intakes, one for each throttle body.',
     description: [
       'These replace both factory intakes. The long tubes move the filters forward, behind the front bumper, away from the heat of the engine.',
@@ -184,19 +185,21 @@ export const products = [
     id: 'q50-carplay',
     name: 'Q50 module for Apple CarPlay',
     category: 'tech',
-    sample: true,
+    sample: false,
     offRoad: false,
-    price: 420,
+    price: 385,
     sale: null,
-    weightKg: 1,
-    boxCm: { length: 30, width: 22, height: 10 },
+    weightKg: 1, // not measured yet
+    boxCm: { length: 30, width: 22, height: 10 }, // not measured yet
+    warranty: '6 months',
     shortText: 'Wireless CarPlay on the screens already in your Q50.',
     description: [
       'Use Maps, Waze, music, calls and Siri from your iPhone without changing the look of the dash.',
       'CarPlay shows on the upper screen. The lower screen keeps the factory controls, and you can switch back to the factory system at any time.',
-      'There are two versions. The right one depends on the month your car was built, not only on its model year.',
+      'There are two versions, WZIN-1 and WZIN-4. Pick the month your car was built and we will show you which one you need.',
     ],
     goodToKnow: [
+      'Is your car a 2015? Please contact us before you order, because that year can take either version.',
       'We check a photo of your dash before we ship, because layouts differ between trims.',
       'The 2020 and newer Q50 has CarPlay from the factory, so it does not need this.',
       'The dash trim has to come off to install it. We recommend a shop if you have not done that before.',
@@ -204,40 +207,55 @@ export const products = [
     ],
     inTheBox: [
       'CarPlay module',
-      'Screen adapter board and ribbon cable',
-      'Power cables',
-      'AUX cable',
+      'Screen switch board and ribbon cables',
+      'Power cable',
+      'Screen cable',
       'USB cable',
+      'Audio USB adapter',
       'WiFi antenna',
       'Microphone',
     ],
+    features: [
+      'Wireless CarPlay, or wired with the USB cable',
+      'Wireless or wired Android Auto',
+      'AirPlay and MiraCast screen mirroring',
+      'Touchscreen control',
+      'Apple Maps, Google Maps and Waze',
+      'Calls and Siri, with a microphone included',
+      'Music, photos and videos from a USB stick. Watch only while parked.',
+      'Hold the factory BACK button to switch between CarPlay and the factory system',
+      'Keeps the factory backup camera and steering wheel buttons',
+      'Inputs for an added front or rear camera',
+    ],
     specs: [
-      ['Connection', 'Wireless or USB'],
-      ['Android Auto', 'Yes'],
-      ['Sound', 'Through the factory AUX input'],
-      ['Factory backup camera', 'Still works'],
-      ['Steering wheel buttons', 'Still work'],
+      ['Works with', 'iPhone and Android'],
+      ['Shows on', 'Upper screen'],
+      ['Sound', 'Factory speakers'],
       ['Wire cutting', 'None'],
     ],
-    fits: [{ model: 'Q50', from: 2014, to: 2019, engine: '*', sure: false }],
+    fits: [
+      { model: 'Q50', from: 2014, to: 2014, engine: '*', sure: true },
+      { model: 'Q50', from: 2015, to: 2015, engine: '*', sure: false },
+      { model: 'Q50', from: 2016, to: 2019, engine: '*', sure: true },
+    ],
     needsFitCheck: true,
-    // Built before this month: early version. Built after it: later version.
-    // Built in this month: ask the customer to contact us.
+    // Built before the cutoff month: beforeChoice. Built in that month or later: afterChoice.
+    // Cars built in the cutoff year can take either one, so the site also asks them to contact us.
     buildDateCheck: {
       question: 'When was your Q50 built?',
       years: [2013, 2014, 2015, 2016, 2017, 2018, 2019],
       cutoffYear: 2015,
-      cutoffMonth: 4,
-      beforeChoice: 'early',
-      afterChoice: 'later',
+      cutoffMonth: 7,
+      beforeChoice: 'wzin-4',
+      afterChoice: 'wzin-1',
       labelPhoto: '',
     },
     optionGroups: [
       {
         name: 'Version',
         choices: [
-          { id: 'early', name: 'Early, built before April 2015', photo: '' },
-          { id: 'later', name: 'Later, built after April 2015', photo: '' },
+          { id: 'wzin-1', name: 'WZIN-1, built July 2015 or later', photo: '' },
+          { id: 'wzin-4', name: 'WZIN-4, built before July 2015', photo: '' },
         ],
       },
     ],

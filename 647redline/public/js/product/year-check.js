@@ -18,18 +18,12 @@ const MONTHS = [
   'December',
 ];
 
-// Returns the id of the right choice, or '' when the date is in the cutoff month.
+// Returns the id of the right choice.
 export function pickVersion(check, year, month) {
   const builtMonths = year * 12 + month;
   const cutoffMonths = check.cutoffYear * 12 + check.cutoffMonth;
 
-  if (builtMonths < cutoffMonths) {
-    return check.beforeChoice;
-  }
-  if (builtMonths > cutoffMonths) {
-    return check.afterChoice;
-  }
-  return '';
+  return builtMonths < cutoffMonths ? check.beforeChoice : check.afterChoice;
 }
 
 export function showYearCheck(product, onPick) {
@@ -62,20 +56,25 @@ export function showYearCheck(product, onPick) {
     }
 
     const choiceId = pickVersion(check, year, month);
+    const choice = product.optionGroups[0].choices.find((item) => item.id === choiceId);
     const message = getElement('year-message');
 
-    if (!choiceId) {
+    onPick(choiceId);
+
+    if (year === check.cutoffYear) {
       showMessage(
         message,
-        'That is the month the parts changed. Contact us before you order.',
+        `You most likely need: ${choice.name}. Cars from ${year} can vary.`,
         'bad',
+      );
+      message.insertAdjacentHTML(
+        'beforeend',
+        ` <a href="contact.html?topic=part&part=${product.id}">Contact us before you order</a>`,
       );
       return;
     }
 
-    const choice = product.optionGroups[0].choices.find((item) => item.id === choiceId);
     showMessage(message, `You need: ${choice.name}. We picked it for you.`);
-    onPick(choiceId);
   }
 
   getElement('built-month').addEventListener('change', updateResult);
