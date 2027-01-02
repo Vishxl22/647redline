@@ -36,7 +36,7 @@ function demoOrder(data) {
     items: [
       {
         productId: 'q50-carplay',
-        name: 'Q50 and Q60 module for Apple CarPlay',
+        name: '647 CarPlay Kit',
         optionText: 'Version: WZIN-4, built before July 2015',
         quantity: 1,
       },

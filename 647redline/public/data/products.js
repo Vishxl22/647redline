@@ -1,6 +1,8 @@
 // PRODUCTS
 // Copy one block to add a part. Stock counts are NOT here, they live in the database.
 //
+// name                Starts with 647. The site adds the cars and the engine by itself, from fits.
+// madeBy              The brand, when another company makes the part. Leave it out for our own parts.
 // sample: true        The price is made up. The site labels it and blocks real checkout.
 // category            'performance' (dark night look) or 'tech' (lighter evening look)
 // sale                null, or { price: 150, starts: '2027-01-01', ends: '2027-01-31' }
@@ -16,7 +18,7 @@
 export const products = [
   {
     id: 'plenum-spacer',
-    name: 'VQ35DE plenum spacer',
+    name: '647 Plenum Spacer',
     category: 'performance',
     sample: false,
     offRoad: false,
@@ -87,7 +89,7 @@ export const products = [
 
   {
     id: 'vq37-intake',
-    name: 'VQ37VHR 3 inch long tube intakes',
+    name: '647 3 Inch Long Tube Intakes',
     category: 'performance',
     sample: false,
     offRoad: false,
@@ -183,7 +185,7 @@ export const products = [
 
   {
     id: 'short-intake',
-    name: 'VQ37VHR and VQ35HR short ram intakes',
+    name: '647 Short Ram Intakes',
     category: 'performance',
     sample: false,
     offRoad: false,
@@ -280,7 +282,8 @@ export const products = [
 
   {
     id: 'q50-carplay',
-    name: 'Q50 and Q60 module for Apple CarPlay',
+    name: '647 CarPlay Kit',
+    madeBy: 'JoyeAuto',
     category: 'tech',
     sample: false,
     offRoad: false,
@@ -400,7 +403,7 @@ export const products = [
   // Fitment is a starting point. Check it against your real parts.
   {
     id: 'vq37-test-pipes',
-    name: 'VQ37VHR test pipes',
+    name: '647 Test Pipes',
     category: 'performance',
     sample: true,
     offRoad: true,
@@ -451,7 +454,7 @@ export const products = [
 
   {
     id: 'vr30-downpipes',
-    name: 'VR30DDTT downpipes',
+    name: '647 Downpipes',
     category: 'performance',
     sample: true,
     offRoad: true,

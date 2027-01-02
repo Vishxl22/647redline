@@ -205,6 +205,27 @@ legend + * {
   text-decoration: underline;
 }
 
+/* '/ 350Z, G35' after a part's name, and 'For VQ35DE' under it */
+.title-cars {
+  color: var(--quiet-text);
+  font:
+    500 0.65em/1.3 Archivo,
+    Arial,
+    sans-serif;
+  text-transform: none;
+}
+
+h1 .title-cars {
+  font-size: max(0.45em, 16px);
+}
+
+.under-title {
+  margin: 0 0 8px;
+  color: var(--quiet-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .price {
   margin: 12px 0 6px;
   font-size: 26px;
