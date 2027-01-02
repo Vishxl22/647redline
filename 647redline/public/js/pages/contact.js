@@ -51,6 +51,7 @@ function updateTopic() {
 function fillFromAddress() {
   const topic = getFromAddress('topic');
   const product = findProduct(getFromAddress('part'));
+  const note = getFromAddress('note');
   const car = getCar();
 
   if (INTROS[topic]) {
@@ -58,6 +59,9 @@ function fillFromAddress() {
   }
   if (product) {
     getElement('part').value = product.name;
+  }
+  if (note) {
+    getElement('message').value = note; // the power chart sends the chosen setup here
   }
   if (car) {
     getElement('car').value = describeCar(car);
