@@ -32,8 +32,8 @@ function demoOrder(data) {
     items: [
       {
         productId: 'q50-carplay',
-        name: 'CarPlay-compatible module for Q50',
-        optionText: 'Version: Early, built before July 2015',
+        name: 'Q50 module for Apple CarPlay',
+        optionText: 'Version: Early, built before April 2015',
         quantity: 1,
       },
     ],
