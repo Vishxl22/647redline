@@ -259,12 +259,36 @@ export const products = [
     ],
     photos: [
       {
-        file: 'media/products/carplay-in-car.jpg',
-        label: 'CarPlay running on the upper screen',
+        file: 'media/products/carplay-title.jpg',
+        label: 'CarPlay on the Q50 screens, with the module (rendering)',
         points: [],
       },
-      { file: 'media/products/carplay-module.jpg', label: 'CarPlay module', points: [] },
-      { file: 'media/products/carplay-box.jpg', label: 'What comes with the module', points: [] },
+      {
+        file: 'media/products/carplay-in-car.jpg',
+        label: 'CarPlay running in our own car',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-module.jpg',
+        label: 'CarPlay module (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-ports.jpg',
+        label: 'Ports on the back (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-plugs.jpg',
+        label: 'Power plug, close up (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-kit.jpg',
+        label: 'Everything in the box (rendering)',
+        points: [],
+      },
+      { file: 'media/products/carplay-box.jpg', label: 'What each part is', points: [] },
     ],
     beforeAfter: null,
     dyno: null,
