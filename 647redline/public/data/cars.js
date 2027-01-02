@@ -10,7 +10,9 @@ export const cars = [
   { model: 'G35 coupe', from: 2003, to: 2007, engines: ['VQ35DE'] },
   { model: 'G37 coupe', from: 2008, to: 2013, engines: ['VQ37VHR'] },
   { model: 'G37 sedan', from: 2009, to: 2013, engines: ['VQ37VHR'] },
+  { model: 'Q40', from: 2015, to: 2015, engines: ['VQ37VHR'] },
   { model: 'Q50', from: 2014, to: 2015, engines: ['VQ37VHR', 'Hybrid or not sure'] },
   { model: 'Q50', from: 2016, to: 2024, engines: ['VR30DDTT', 'Other or not sure'] },
+  { model: 'Q60', from: 2014, to: 2015, engines: ['VQ37VHR'] },
   { model: 'Q60', from: 2017, to: 2022, engines: ['VR30DDTT', 'Other or not sure'] },
 ];

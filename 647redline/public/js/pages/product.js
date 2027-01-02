@@ -36,7 +36,8 @@ function fitmentHtml(product) {
     .map((fit) => {
       const engine = fit.engine === '*' ? '' : `, ${fit.engine}`;
       const note = fit.sure ? '' : ' (check with us first)';
-      return `<li>${escapeHtml(`${fit.from} to ${fit.to} ${fit.model}${engine}${note}`)}</li>`;
+      const years = fit.from === fit.to ? fit.from : `${fit.from} to ${fit.to}`;
+      return `<li>${escapeHtml(`${years} ${fit.model}${engine}${note}`)}</li>`;
     })
     .join('');
 }

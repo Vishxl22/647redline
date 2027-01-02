@@ -31,7 +31,7 @@ export function getPrice(product, today = getToday()) {
 }
 
 // A SKU is the code for one exact version of a part.
-// Example: vq37-intake--red--black
+// Example: vq37-intake--red
 export function makeSku(product, choiceIds) {
   return [product.id, ...choiceIds].join('--');
 }

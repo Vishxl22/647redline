@@ -2,15 +2,17 @@
 // Used by the "Estimated power" chart. These are not 647Redline dyno runs.
 // They come from runs and claims published online, so keep the source with every number.
 //
-// stockCurve   A smooth line drawn to match stock 2003 to 2006 cars that made about 222 to 242 wheel hp.
+// stockCurve   The line for a stock car.
 // products     The ids of the parts that show this chart.
 // setups       The buttons above the chart. Each one lists the mods it includes.
 // low, high    The gain in wheel horsepower at the top of the curve.
+// hasEngineSound  true plays the VQ35DE recording. Leave it out for other engines.
 // offRoad      true adds an "off-road use only" note.
 
 export const vq35deEstimate = {
   engine: 'VQ35DE',
   products: ['plenum-spacer'],
+  hasEngineSound: true,
 
   setups: [
     { name: 'Spacer only', mods: ['spacer'] },
@@ -19,7 +21,7 @@ export const vq35deEstimate = {
     { name: 'Spacer + test pipes + tune', mods: ['spacer', 'test-pipes', 'tune'] },
   ],
 
-  // [rpm, wheel horsepower]
+  // [rpm, wheel horsepower]. Stock 2003 to 2006 cars made about 222 to 242.
   stockCurve: [
     [4000, 163],
     [4500, 187],
@@ -90,3 +92,79 @@ export const vq35deEstimate = {
     'https://my350z.com/forum/engine-and-drivetrain/611182-2003-de-bolt-ons-how-much-power.html',
   ],
 };
+
+export const vq37vhrEstimate = {
+  engine: 'VQ37VHR',
+  products: ['vq37-intake'],
+
+  setups: [
+    { name: 'Intakes only', mods: ['intakes'] },
+    { name: 'Intakes + tune', mods: ['intakes', 'tune'] },
+    { name: 'Intakes + tune + cat-back exhaust', mods: ['intakes', 'tune', 'cat-back'] },
+  ],
+
+  // [rpm, wheel horsepower]. MotoIQ measured 277 on a stock 370Z. The lower points are estimates.
+  // https://motoiq.com/stillens-gen-3-nissan-370z-air-intake-tested/2/
+  stockCurve: [
+    [4000, 154],
+    [4500, 173],
+    [5000, 193],
+    [5500, 212],
+    [6000, 231],
+    [6500, 248],
+    [7000, 264],
+    [7500, 277],
+  ],
+
+  lowestPower: 150,
+  highestPower: 330,
+
+  mods: [
+    {
+      id: 'intakes',
+      name: '3 inch long tube intakes',
+      low: 5,
+      high: 15,
+      source:
+        'A 370Z guide lists 5 to 15 for the Z1 3 inch kit. MotoIQ measured 9 with a Stillen long tube kit. Stillen claims 17.5 for it.',
+      links: [
+        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+        ['MotoIQ dyno', 'https://motoiq.com/stillens-gen-3-nissan-370z-air-intake-tested/2/'],
+        [
+          'Maker claim',
+          'https://stillen.com/products/2009-2019-nissan-370z-air-intake-gen-3-dual-hi-flow-ultra-long-tube-z34-oil-filter-402852',
+        ],
+      ],
+    },
+    {
+      id: 'tune',
+      name: 'Tune',
+      low: 5,
+      high: 15,
+      source: 'The same guide lists 5 to 15 on 93 octane for a car close to stock.',
+      links: [
+        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+      ],
+    },
+    {
+      id: 'cat-back',
+      name: 'Cat-back exhaust',
+      low: 3,
+      high: 12,
+      source: 'The same guide lists 3 to 12 on 93 octane.',
+      links: [
+        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+      ],
+    },
+  ],
+
+  // Soho Motorsports got up to 25 on a tuned G37 with its own intakes.
+  shareOfExtraMods: 0.75,
+  totalSource: [
+    'Tuned G37 with intakes',
+    'https://sohomotorsports.com/blogs/news/soho-motorsports-370z-g37-cold-air-intake-kit-69-mm',
+  ],
+};
+
+// Add new engines to this list.
+export const powerEstimates = [vq35deEstimate, vq37vhrEstimate];

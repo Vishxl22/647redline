@@ -13,10 +13,7 @@ function demoStock() {
     }
   }
 
-  // Two examples, so you can see a sold-out version and the "sold" label.
-  if (stock['vq37-intake--red--white']) {
-    stock['vq37-intake--red--white'].inStock = 0;
-  }
+  // An example, so you can see the "sold" label.
   stock['plenum-spacer'].sold = 12;
 
   return stock;
