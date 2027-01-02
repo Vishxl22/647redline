@@ -50,9 +50,9 @@ function pickCar(model, year, engine) {
 }
 
 test('puts each part in its section', () => {
-  assert.deepEqual(getNames('#performance-list'), ['Z part']);
-  assert.deepEqual(getNames('#tech-list'), ['Q part']);
-  assert.deepEqual(getNames('#sale-list'), ['Q part']);
+  assert.deepEqual(getNames('#performance-list'), ['Z part / 350Z']);
+  assert.deepEqual(getNames('#tech-list'), ['Q part / Q50']);
+  assert.deepEqual(getNames('#sale-list'), ['Q part / Q50']);
 });
 
 test('shows the stock of each part', () => {

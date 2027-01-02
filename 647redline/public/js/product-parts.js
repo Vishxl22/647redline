@@ -1,9 +1,48 @@
 // Pieces of a product that appear on both the home page and the product page.
 
+import { cars } from '../data/cars.js';
 import { settings } from './settings.js';
 import { checkFit, getPrice, getVersions, isOnSale } from './shop-rules.js';
 import { getCar } from './storage.js';
 import { describeCar, escapeHtml, formatPrice, photoHtml } from './helpers.js';
+
+// The cars a part fits, for its title: '350Z, G35'.
+// A part that fits only the G35 sedan says 'G35 sedan', so coupe owners do not buy it.
+export function carsText(product) {
+  const models = new Set(product.fits.map((fit) => fit.model));
+
+  const names = [...models].map((model) => {
+    const shortName = model.replace(/ (sedan|coupe)$/, '');
+    const bodyStyles = cars.map((car) => car.model).filter((name) => name.startsWith(shortName));
+
+    return bodyStyles.every((name) => models.has(name)) ? shortName : model;
+  });
+
+  return [...new Set(names)].join(', ');
+}
+
+// '647 Plenum Spacer / 350Z, G35', with the cars in smaller text.
+export function titleHtml(product) {
+  const carNames = escapeHtml(carsText(product));
+  return `${escapeHtml(product.name)} <small class="title-cars">/ ${carNames}</small>`;
+}
+
+// The small line under a title: 'For VQ35DE' or 'Made by JoyeAuto'.
+export function underTitleHtml(product) {
+  const sureFits = product.fits.filter((fit) => fit.sure);
+  const fits = sureFits.length > 0 ? sureFits : product.fits;
+  const engines = [...new Set(fits.map((fit) => fit.engine))].filter((engine) => engine !== '*');
+  const lines = [];
+
+  if (engines.length > 0) {
+    lines.push(`For ${engines.join(' and ')}`);
+  }
+  if (product.madeBy) {
+    lines.push(`Made by ${product.madeBy}`);
+  }
+
+  return lines.map((line) => `<p class="under-title">${escapeHtml(line)}</p>`).join('');
+}
 
 export function priceHtml(product) {
   const sampleNote = product.sample ? '<small>Sample price</small>' : '';
@@ -78,7 +117,8 @@ export function productCardHtml(product, stock) {
         ${photoHtml(product.photos[0].file, product.photos[0].label)}
       </a>
       <div class="card-text">
-        <h3><a href="${address}">${escapeHtml(product.name)}</a></h3>
+        <h3><a href="${address}">${titleHtml(product)}</a></h3>
+        ${underTitleHtml(product)}
         <p>${escapeHtml(product.shortText)}</p>
         ${offRoadNote}
         ${fitHtml(product)}

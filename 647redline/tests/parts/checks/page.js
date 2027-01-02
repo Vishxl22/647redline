@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { escapeHtml, formatPrice } from '../../../public/js/helpers.js';
+import { carsText } from '../../../public/js/product-parts.js';
 import { getPrice } from '../../../public/js/shop-rules.js';
 import { openPage } from '../../helpers/test-page.js';
 
@@ -14,7 +15,7 @@ export const pageCheck = {
     await page.waitUntilShown('#stock-text');
     const html = page.find('#product-page').innerHTML;
 
-    assert.equal(page.find('h1').textContent, product.name);
+    assert.equal(page.find('h1').textContent, `${product.name} / ${carsText(product)}`);
     assert.ok(page.text('#price').includes(formatPrice(getPrice(product))), 'the price is missing');
     assert.equal(page.findAll('.thumbnails button').length, product.photos.length);
     assert.equal(page.isShown('a[download]'), Boolean(product.installPdf));

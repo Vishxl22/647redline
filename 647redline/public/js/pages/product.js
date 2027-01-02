@@ -6,7 +6,7 @@ import { showCarPicker } from '../car-picker.js';
 import { escapeHtml, getElement } from '../helpers.js';
 import { showLayout } from '../layout.js';
 import { getFromAddress } from '../navigation.js';
-import { fitHtml, priceHtml } from '../product-parts.js';
+import { carsText, fitHtml, priceHtml, titleHtml, underTitleHtml } from '../product-parts.js';
 import { settings } from '../settings.js';
 import { findProduct } from '../shop-rules.js';
 import { showBeforeAfter } from '../product/before-after.js';
@@ -82,7 +82,8 @@ function pageHtml(product) {
       <div id="photos"></div>
       <div class="buy-column">
         <a class="back-link" href="index.html#parts">All parts</a>
-        <h1>${escapeHtml(product.name)}</h1>
+        <h1>${titleHtml(product)}</h1>
+        ${underTitleHtml(product)}
         <p class="lead">${escapeHtml(product.shortText)}</p>
         ${product.offRoad ? '<p class="off-road-notice">Off-road use only. Removes emissions equipment and is not legal on public roads.</p>' : ''}
         <div id="price">${priceHtml(product)}</div>
@@ -155,7 +156,7 @@ async function startPage() {
 
   // Performance parts are dark. Other parts use the softer evening look.
   document.body.className = product.category === 'performance' ? 'night' : 'evening';
-  document.title = `${product.name} | ${settings.shopName}`;
+  document.title = `${product.name} / ${carsText(product)} | ${settings.shopName}`;
   getElement('product-page').innerHTML = pageHtml(product);
 
   showPhotos(product);

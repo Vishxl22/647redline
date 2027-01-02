@@ -9,6 +9,7 @@ export const detailsCheck = {
   run(product) {
     assert.match(product.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'id: use small letters, numbers and -');
     assert.ok(product.name && product.shortText, 'name or shortText is empty');
+    assert.match(product.name, /^647 /, 'name: start it with 647');
     assert.ok(['performance', 'tech'].includes(product.category), 'unknown category');
     assert.ok(product.price > 0, 'price must be above 0');
     assert.ok(product.photos.length > 0, 'add at least one photo, even with an empty file');

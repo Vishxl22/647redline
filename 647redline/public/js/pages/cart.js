@@ -4,6 +4,7 @@ import { getProfile, getShippingRates, getStock, saveProfile, startCheckout } fr
 import { describeCar, escapeHtml, formatPrice, getElement, runWithButton } from '../helpers.js';
 import { showLayout } from '../layout.js';
 import { goToPage } from '../navigation.js';
+import { titleHtml, underTitleHtml } from '../product-parts.js';
 import { settings } from '../settings.js';
 import { checkFit, findBySku, getPrice } from '../shop-rules.js';
 import { getCar, getCart, isLoggedIn, setCartQuantity } from '../storage.js';
@@ -35,7 +36,8 @@ function cartLineHtml(item) {
   return `
     <div class="cart-line">
       <div>
-        <h3><a href="product.html?id=${product.id}">${escapeHtml(product.name)}</a></h3>
+        <h3><a href="product.html?id=${product.id}">${titleHtml(product)}</a></h3>
+        ${underTitleHtml(product)}
         <p>${escapeHtml(version.optionText)}</p>
         ${wrongCar ? `<p class="message bad">Does not fit your ${escapeHtml(describeCar(car))}.</p>` : ''}
         ${item.quantity > inStock ? `<p class="message bad">Only ${inStock} in stock.</p>` : ''}
