@@ -51,7 +51,7 @@ export function getUpgrades(car) {
   for (const mod of getKnownMods(car.engine)) {
     const product = mod.productId ? findProduct(mod.productId) : null;
     const hasIt = car.mods.some((item) => item.kind === mod.id);
-    const fits = product ? checkFit(product, car) !== 'no' : Boolean(mod.usualPrice);
+    const fits = product ? checkFit(product, car) !== 'no' : Boolean(mod.usualPrice || mod.askUs);
 
     if (!hasIt && fits) {
       upgrades.push({
@@ -59,11 +59,10 @@ export function getUpgrades(car) {
         name: mod.name,
         low: mod.low,
         high: mod.high,
-        source: mod.source,
+        note: mod.note ?? '',
         product, // null when we do not sell it
-        price: product ? getPrice(product) : mod.usualPrice.amount,
-        priceLink: product ? '' : mod.usualPrice.link,
-        priceNote: product ? '' : mod.usualPrice.note,
+        price: product ? getPrice(product) : (mod.usualPrice?.amount ?? null), // null means ask us
+        priceLink: mod.usualPrice?.link ?? '',
       });
     }
   }
@@ -92,7 +91,7 @@ export function getCarPower(car, picked) {
     now, // null when we know nothing about this engine
     extra,
     next: now && { low: now.low + extra.low, high: now.high + extra.high },
-    price: picked.reduce((total, upgrade) => total + upgrade.price, 0),
+    price: picked.reduce((total, upgrade) => total + (upgrade.price ?? 0), 0),
   };
 }
 

@@ -11,6 +11,21 @@
 // productId    Our part for this mod. My Garage shows its price from products.js.
 // usualPrice   For mods we do not sell: about what it costs elsewhere, in Canadian dollars.
 //              Check these prices now and then. They were last checked in January 2027.
+// askUs        true for a mod without a price. People get a "Message us" link instead.
+// note         A short text shown with the mod on the product page and in My Garage.
+
+const TUNE_NOTE =
+  'Estimated power with an EcuTek tune. Message us and we can try to find a local tuner for you.';
+
+// We found no published dyno run of a single exit against a dual exit, so it adds no extra hp here.
+const CAT_BACK_NOTE =
+  'Estimate for an average custom cat-back. A single exit can make a bit more than a dual exit.';
+
+// A custom stainless system is about US$800 to US$2,000, and a basic one US$500 to US$1,200.
+const CAT_BACK_PRICE = {
+  amount: 1600,
+  link: 'https://www.wheelprice.com/resources/service-guides/exhaust-systems-guide',
+};
 
 export const vq35deEstimate = {
   engine: 'VQ35DE',
@@ -76,17 +91,20 @@ export const vq35deEstimate = {
     {
       id: 'tune',
       name: 'Tune',
-      usualPrice: {
-        amount: 940,
-        note: 'UpRev software, cable and licence, US$650. The tuner charges extra.',
-        link: 'https://conceptzperformance.com/uprev-osiris-tuner-engine-management-tuning-software-nissan-350z-370z-infiniti-g35-g37-q40-q50-q60-upr-tuner-osiris_p_12063.php',
-      },
+      askUs: true,
+      note: TUNE_NOTE,
       low: 8,
-      high: 13,
-      source: 'A range given by a 350Z owner on a forum for this engine with bolt-on parts.',
+      high: 16,
+      source:
+        'A 350Z with bolt-on parts gained 16 and a G35 gained about 10. A forum thread gives 8 to 13. These cars used UpRev. We found no EcuTek run for this engine.',
       links: [
+        ['350Z, 16', 'https://my350z.com/forum/tuning/580747-2006-350z-before-and-after-tune.html'],
         [
-          'Forum thread',
+          'G35, 10',
+          'https://g35driver.com/forums/intake-exhaust/270886-37whp-gain-intake-catback-exhaust-tune-03-coupe.html',
+        ],
+        [
+          'Forum range',
           'https://my350z.com/forum/tuning/475974-power-after-uprev-and-test-pipes.html',
         ],
       ],
@@ -94,21 +112,19 @@ export const vq35deEstimate = {
     {
       id: 'cat-back',
       name: 'Cat-back exhaust',
-      usualPrice: {
-        amount: 1065,
-        note: 'XForce 2.5 inch system for the 350Z.',
-        link: 'https://www.parkautomotorsports.ca/products/xfes-n350z-cbs',
-      },
-      low: 3,
-      high: 8,
+      usualPrice: CAT_BACK_PRICE,
+      note: CAT_BACK_NOTE,
+      low: 5,
+      high: 10,
       source:
-        'Stillen advertised 8 for its 350Z exhaust, and one owner measured a little less. The low end comes from a 370Z guide.',
+        'One G35 gained 8.4 and another gained 10 with a Y-pipe. The low end is from a 370Z that gained 5 to 9.',
       links: [
+        ['G35, 8.4', 'http://speed.academy/infiniti-g35-bolt-on-power-adders-nissan-vq/2/'],
         [
-          'Owner dyno',
-          'https://my350z.com/forum/intake-exhaust/25378-stillen-exhaust-8-h-p-18-ft-lbs-gain.html',
+          'G35, 10',
+          'https://g35driver.com/forums/intake-exhaust/270886-37whp-gain-intake-catback-exhaust-tune-03-coupe.html',
         ],
-        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+        ['370Z, 5 to 9', 'https://motoiq.com/project-370z-ark-design-superflow-exhaust-test/5/'],
       ],
     },
   ],
@@ -169,30 +185,27 @@ export const vq37vhrEstimate = {
     {
       id: 'tune',
       name: 'Tune',
-      usualPrice: {
-        amount: 795,
-        note: 'Race Box EcuTek tune, US$550.',
-        link: 'https://www.amtuning.ca/products/go-race-box-infiniti-g37-q50-and-nissan-370z-vq37-ecutek-tune',
-      },
-      low: 5,
-      high: 15,
-      source: 'The same guide lists 5 to 15 on 93 octane for a car close to stock.',
+      askUs: true,
+      note: TUNE_NOTE,
+      low: 9,
+      high: 22,
+      source:
+        'An EcuTek tune gained 12 on a 370Z Nismo with only drop-in filters. UpRev tunes at one shop gained 9, 20 and 22.',
       links: [
-        ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
+        ['EcuTek, 12', 'https://blog.specialtyz.com/?p=2476'],
+        ['UpRev, 9 to 22', 'https://www.zcarblog.com/tag/uprev'],
       ],
     },
     {
       id: 'cat-back',
       name: 'Cat-back exhaust',
-      usualPrice: {
-        amount: 2250,
-        note: 'Invidia Gemini for the 370Z. Prices for other cars differ.',
-        link: 'https://www.parkautomotorsports.ca/products/hs09n7zgid',
-      },
+      usualPrice: CAT_BACK_PRICE,
+      note: CAT_BACK_NOTE,
       low: 3,
       high: 12,
-      source: 'The same guide lists 3 to 12 on 93 octane.',
+      source: 'A 370Z gained 5 to 9 with no other changes. A 370Z guide gives 3 to 12.',
       links: [
+        ['370Z, 5 to 9', 'https://motoiq.com/project-370z-ark-design-superflow-exhaust-test/5/'],
         ['370Z guide', 'https://drivurs.com/academy/brands/nissan/370z/3-7/performance-guide/'],
       ],
     },
@@ -248,23 +261,39 @@ export const vq35hrEstimate = {
     {
       id: 'tune',
       name: 'Tune',
-      usualPrice: {
-        amount: 940,
-        note: 'UpRev software, cable and licence, US$650. The tuner charges extra.',
-        link: 'https://conceptzperformance.com/uprev-osiris-tuner-engine-management-tuning-software-nissan-350z-370z-infiniti-g35-g37-q40-q50-q60-upr-tuner-osiris_p_12063.php',
-      },
+      askUs: true,
+      note: TUNE_NOTE,
       low: 10,
       high: 22,
-      source: 'Two owners with bolt-on parts measured about 10 and 22.',
+      source:
+        'Six owners measured about 10, 10, 16, 18, 20 and 22, most of them with bolt-on parts. Most used UpRev. We found no EcuTek run for this engine.',
       links: [
+        ['About 10', 'https://my350z.com/forum/vq35hr/465703-uprev-dyno-tune-07-350z.html'],
         [
-          'Owner dyno, 10',
+          '10',
           'https://my350z.com/forum/vq35hr/580682-350z-hr-bolt-ons-dyno-updated-8-6-14-a-4.html',
         ],
+        ['16', 'https://my350z.com/forum/tuning/525463-my-uprev-tune-with-basic-bolt-ons.html'],
         [
-          'Owner dyno, 22',
-          'https://my350z.com/forum/vq35hr/426962-uprev-tune-on-exhaust-only-hr-20whp.html',
+          '18',
+          'https://my350z.com/forum/engine-and-drivetrain/518523-up-rev-tune-with-dyno-results-2007-350z.html',
         ],
+        ['20', 'https://my350z.com/forum/vq35hr/533917-bolt-on-dyno-tune-results-2.html'],
+        ['22', 'https://my350z.com/forum/vq35hr/426962-uprev-tune-on-exhaust-only-hr-20whp.html'],
+      ],
+    },
+    {
+      id: 'cat-back',
+      name: 'Cat-back exhaust',
+      usualPrice: CAT_BACK_PRICE,
+      note: CAT_BACK_NOTE,
+      low: 5,
+      high: 10,
+      source:
+        'We found no before and after run for this engine. The range is from a G35 (8.4) and a 370Z (5 to 9).',
+      links: [
+        ['G35, 8.4', 'http://speed.academy/infiniti-g35-bolt-on-power-adders-nissan-vq/2/'],
+        ['370Z, 5 to 9', 'https://motoiq.com/project-370z-ark-design-superflow-exhaust-test/5/'],
       ],
     },
   ],

@@ -80,6 +80,7 @@ export function showPowerEstimate(product) {
       <div class="choices" id="setup-choices">${setups.map(setupHtml).join('')}</div>
     </fieldset>
     <p id="estimate-total" class="estimate-total" role="status"></p>
+    <div id="estimate-notes"></div>
     <p id="estimate-off-road"><b>Test pipes are for off-road use only and are not legal on public roads.</b></p>
     <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Estimated wheel horsepower by engine speed">
       ${gridHtml()}
@@ -159,6 +160,10 @@ export function showPowerEstimate(product) {
     getElement('estimate-middle').setAttribute('points', linePoints(gain.middle).join(' '));
     getElement('estimate-total').innerHTML =
       `<b>+${Math.round(gain.low)} to ${Math.round(gain.high)}</b> estimated wheel hp at the peak`;
+    getElement('estimate-notes').innerHTML = picked
+      .filter((mod) => mod.note)
+      .map((mod) => `<p class="small"><b>${escapeHtml(mod.name)}:</b> ${escapeHtml(mod.note)}</p>`)
+      .join('');
     getElement('estimate-off-road').hidden = !picked.some((mod) => mod.offRoad);
 
     // The message leaves out test pipes while the off-road section is switched off.

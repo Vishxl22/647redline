@@ -121,12 +121,26 @@ describe('add more power', () => {
     page.click('[data-upgrade][value="spacer"]');
     const one = page.text('.estimate-total');
     assert.ok(page.isShown('.next-line'));
-    page.click('[data-upgrade][value="tune"]');
+    page.click('[data-upgrade][value="cat-back"]');
     const two = page.text('.estimate-total');
 
     assert.match(one, /^\+\d+ to \d+ hp for \$[\d,.]+ CAD$/);
     assert.notEqual(one, two);
     assert.match(page.text('#upgrade-total'), /for each hp/);
+  });
+
+  test('a tune has no price: people message us, and the total says it is not included', async () => {
+    const page = await openCar();
+    page.click('[data-upgrade][value="tune"]');
+    assert.match(page.text('#upgrade-total'), /Ask us for the price of the tune/);
+
+    page.click('[data-upgrade][value="spacer"]');
+    assert.match(page.text('.estimate-total'), /CAD, plus the price of the tune$/);
+    assert.match(page.text('#upgrade-total'), /Without the tune, that is about/);
+
+    const link = page.find('.upgrade-list a[href^="contact.html"]').getAttribute('href');
+    const contact = await openPage(link);
+    assert.match(contact.find('#message').value, /I have a 2005 350Z .*Tune/);
   });
 
   test('parts we do not sell say so, and off-road parts stay out', async () => {

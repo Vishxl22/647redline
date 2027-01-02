@@ -50,6 +50,16 @@ for (const estimate of powerEstimates) {
         });
       });
 
+      test('the notes show only for the mods in the setup', () => {
+        estimate.setups.forEach((setup, index) => {
+          page.click(`[name="setup"][value="${index}"]`);
+          for (const mod of estimate.mods.filter((item) => item.note)) {
+            const isShown = page.text('#estimate-notes').includes(mod.note);
+            assert.equal(isShown, setup.mods.includes(mod.id), `${setup.name}: ${mod.name}`);
+          }
+        });
+      });
+
       test('"Ask about this setup" carries the mods to the contact page', async () => {
         const last = estimate.setups.length - 1;
         page.click(`[name="setup"][value="${last}"]`);

@@ -145,7 +145,8 @@ car shows its estimated power, the parts it could add, the total price and the p
 **Already ran `tables.sql` before January 2027?** Paste `database/add-garage.sql` into the SQL Editor and run it.
 
 **Change the power numbers or a price we do not sell for:** edit `public/data/power-estimates.js`. Keep the source with
-every number. A mod with a `productId` uses the price in `products.js`, including sales.
+every number. A mod with a `productId` uses the price in `products.js`, including sales. A mod with `askUs: true` has no
+price and shows a "Message us" link, like the tune. `note` is the text people see with the mod.
 
 **Add an engine:** copy one of the blocks in that file, then add it to the list at the bottom. Cars with an engine that
 is not there still work, but have no chart.

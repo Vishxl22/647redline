@@ -29,6 +29,7 @@ powerEstimates.push({
     { id: 'small', name: 'Small part', low: 4, high: 8, source: '', usualPrice: { amount: 100 } },
     { id: 'pipes', name: 'Pipes', low: 5, high: 9, offRoad: true, usualPrice: { amount: 200 } },
     { id: 'no-price', name: 'Unknown price', low: 5, high: 9, source: '' },
+    { id: 'ask', name: 'Ask us', low: 2, high: 4, source: '', askUs: true },
   ],
   shareOfExtraMods: 0.5,
 });
@@ -72,8 +73,8 @@ describe('parts to add', () => {
   const ids = (car) => getUpgrades(car).map((upgrade) => upgrade.id);
 
   test('leaves out what the car has, off-road parts and parts without a price', () => {
-    assert.deepEqual(ids(makeCar()), ['big', 'small']);
-    assert.deepEqual(ids(makeCar({ mods: [BIG_MOD] })), ['small']);
+    assert.deepEqual(ids(makeCar()), ['big', 'small', 'ask']);
+    assert.deepEqual(ids(makeCar({ mods: [BIG_MOD] })), ['small', 'ask']);
   });
 
   test('off-road parts come back when they are switched on', () => {
@@ -83,13 +84,23 @@ describe('parts to add', () => {
 
   test('the price total and the price per hp', () => {
     const car = makeCar();
-    const power = getCarPower(car, getUpgrades(car));
+    const priced = getUpgrades(car).filter((upgrade) => upgrade.price !== null);
+    const power = getCarPower(car, priced);
 
     assert.equal(power.price, 400);
     assert.deepEqual(power.extra, { low: 12, high: 24 });
     const perHp = getPricePerHp(power.price, power.extra);
     assert.equal(Math.round(perHp.best), 17);
     assert.equal(Math.round(perHp.worst), 33);
+  });
+
+  test('a part without a price adds power but nothing to the total', () => {
+    const ask = getUpgrades(makeCar()).find((upgrade) => upgrade.id === 'ask');
+    const power = getCarPower(makeCar(), [ask]);
+
+    assert.equal(ask.price, null);
+    assert.equal(power.price, 0);
+    assert.deepEqual(power.extra, { low: 2, high: 4 });
   });
 });
 
@@ -122,11 +133,14 @@ for (const estimate of powerEstimates.filter((item) => item.engine !== 'TEST')) 
       assert.ok(getKnownMods(estimate.engine).every((mod) => !mod.offRoad));
     });
 
-    test('every mod has our part, a usual price with a link, or is off-road', () => {
+    test('every mod has our part, a usual price with a link, "ask us", or is off-road', () => {
       for (const mod of estimate.mods.filter((item) => !item.offRoad)) {
         const isOurs = products.some((product) => product.id === mod.productId);
         const hasPrice = mod.usualPrice?.amount > 0 && mod.usualPrice.link.startsWith('https://');
-        assert.ok(isOurs || hasPrice, `${mod.name} needs a productId or a usualPrice`);
+        assert.ok(
+          isOurs || hasPrice || mod.askUs,
+          `${mod.name} needs a productId, a usualPrice or askUs`,
+        );
       }
     });
   });

@@ -7,22 +7,40 @@ import { addRpmPlayer } from '../rpm-player.js';
 import { rangeText } from './car-card.js';
 import { drawCarChart } from './car-chart.js';
 
-function upgradeHtml(upgrade) {
-  const { product } = upgrade;
-  const price = product
-    ? `${formatPrice(upgrade.price)}${product.sample ? ' (sample price)' : ''}`
-    : `about ${formatPrice(upgrade.price)}`;
-  const seller = product
-    ? `<a href="product.html?id=${product.id}">See this part</a>`
-    : `Not sold by us. <a href="${escapeHtml(upgrade.priceLink)}" target="_blank" rel="noopener">Price from here</a>. ${escapeHtml(upgrade.priceNote)}`;
+// Opens the contact page with the message already started.
+function askLink(car, upgrade) {
+  const note = `I have a ${car.year} ${car.model} (${car.engine}). Can you help me with this: ${upgrade.name}?`;
+  return `contact.html?topic=part&note=${encodeURIComponent(note)}`;
+}
 
+function priceText({ product, price }) {
+  if (price === null) {
+    return 'ask us for the price';
+  }
+  if (!product) {
+    return `about ${formatPrice(price)}`;
+  }
+  return formatPrice(price) + (product.sample ? ' (sample price)' : '');
+}
+
+function linkHtml(car, upgrade) {
+  if (upgrade.product) {
+    return `<a href="product.html?id=${upgrade.product.id}">See this part</a>`;
+  }
+  if (upgrade.price === null) {
+    return `<a href="${escapeHtml(askLink(car, upgrade))}">Message us</a>`;
+  }
+  return `Not sold by us. <a href="${escapeHtml(upgrade.priceLink)}" target="_blank" rel="noopener">Price guide</a>`;
+}
+
+function upgradeHtml(car, upgrade) {
   return `
     <li class="upgrade">
       <label class="tick">
         <input type="checkbox" value="${upgrade.id}" data-upgrade>
-        <span><b>${escapeHtml(upgrade.name)}</b> +${rangeText(upgrade)} hp, ${price}</span>
+        <span><b>${escapeHtml(upgrade.name)}</b> +${rangeText(upgrade)} hp, ${priceText(upgrade)}</span>
       </label>
-      <p class="small">${seller}</p>
+      <p class="small">${escapeHtml(upgrade.note)} ${linkHtml(car, upgrade)}</p>
     </li>`;
 }
 
@@ -54,16 +72,27 @@ function chartHtml(chart, showNext) {
     </div>`;
 }
 
-function totalHtml(power, pickedCount) {
-  if (pickedCount === 0) {
+function totalHtml(car, power, picked) {
+  if (picked.length === 0) {
     return '<p>Tick a part to see the power it could add and what it costs.</p>';
   }
 
-  const perHp = getPricePerHp(power.price, power.extra);
+  const gain = `<b>+${rangeText(power.extra)} hp</b>`;
+  const priced = picked.filter((upgrade) => upgrade.price !== null);
+  const toAsk = picked.filter((upgrade) => upgrade.price === null);
+  const askNames = escapeHtml(toAsk.map((upgrade) => upgrade.name.toLowerCase()).join(' and '));
+
+  if (priced.length === 0) {
+    return `<p class="estimate-total">${gain}. Ask us for the price of the ${askNames}.</p>`;
+  }
+
+  // Price per hp counts only the parts with a price. If not, the tune would look free.
+  const { price, extra } = getCarPower(car, priced);
+  const perHp = getPricePerHp(price, extra);
 
   return `
-    <p class="estimate-total"><b>+${rangeText(power.extra)} hp</b> for ${formatPrice(power.price)}</p>
-    <p>That is about $${Math.round(perHp.best)} to $${Math.round(perHp.worst)} for each hp, before shipping, tax and installation.</p>`;
+    <p class="estimate-total">${gain} for ${formatPrice(price)}${askNames ? `, plus the price of the ${askNames}` : ''}</p>
+    <p>${askNames ? `Without the ${askNames}, that` : 'That'} is about $${Math.round(perHp.best)} to $${Math.round(perHp.worst)} for each hp, before shipping, tax and installation.</p>`;
 }
 
 export function showCarPower(container, car) {
@@ -91,7 +120,7 @@ export function showCarPower(container, car) {
     <h3>Add more power</h3>
     ${
       upgrades.length > 0
-        ? `<ul class="upgrade-list">${upgrades.map(upgradeHtml).join('')}</ul><div id="upgrade-total" role="status"></div>`
+        ? `<ul class="upgrade-list">${upgrades.map((upgrade) => upgradeHtml(car, upgrade)).join('')}</ul><div id="upgrade-total" role="status"></div>`
         : '<p>We have no more power parts for this car right now. <a href="contact.html?topic=part">Ask us what we can get</a>.</p>'
     }
     <p class="small">These are estimates from numbers published online, not dyno runs of your car. Your result depends on the car, the fuel and the tune. Gains do not add up fully, so a second part counts for less.</p>`;
@@ -120,7 +149,7 @@ export function showCarPower(container, car) {
       showRpm();
     }
     if (upgrades.length > 0) {
-      getElement('upgrade-total').innerHTML = totalHtml(power, picked.length);
+      getElement('upgrade-total').innerHTML = totalHtml(car, power, picked);
     }
   }
 
