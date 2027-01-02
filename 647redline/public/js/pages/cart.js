@@ -1,6 +1,6 @@
 // Cart page: parts, delivery address, shipping choice, off-road agreement and payment.
 
-import { getProfile, getShippingRates, getStock, startCheckout } from '../api.js';
+import { getProfile, getShippingRates, getStock, saveProfile, startCheckout } from '../api.js';
 import { describeCar, escapeHtml, formatPrice, getElement, runWithButton } from '../helpers.js';
 import { showLayout } from '../layout.js';
 import { goToPage } from '../navigation.js';
@@ -12,6 +12,7 @@ const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', '
 
 let stock = {};
 let shippingRates = [];
+let hasAccount = false; // true once we know who is logged in
 
 function getSubtotal() {
   return getCart().reduce((total, item) => {
@@ -113,6 +114,8 @@ async function fillSavedDetails() {
     return;
   }
 
+  hasAccount = true;
+
   const boxes = {
     'full-name': profile.name,
     email: profile.email,
@@ -150,6 +153,12 @@ function agreementHtml() {
     </fieldset>`;
 }
 
+function saveDetailsHtml() {
+  return hasAccount
+    ? '<label class="tick"><input type="checkbox" id="save-details" checked> <span>Save these delivery details to my account</span></label>'
+    : '';
+}
+
 function shippingRateHtml(rate, index) {
   return `
     <label class="rate">
@@ -175,6 +184,7 @@ function showPayForm() {
   form.innerHTML = `
     <fieldset><legend>Shipping</legend>${shippingRates.map(shippingRateHtml).join('')}</fieldset>
     ${agreementHtml()}
+    ${saveDetailsHtml()}
     <p class="total-row"><span>Total${settings.collectTax ? ' before tax' : ''}</span> <b id="total"></b></p>
     <button type="submit" id="pay-button">Pay with card</button>
     <p class="small">You pay on Stripe's secure page. We never see your card number.</p>
@@ -194,10 +204,18 @@ async function loadShippingRates() {
   showPayForm();
 }
 
+// Paying matters more, so a problem here does not stop it.
+async function saveDetails(address) {
+  if (getElement('save-details')?.checked) {
+    await saveProfile(address).catch(() => {});
+  }
+}
+
 async function pay() {
+  const address = getAddress();
   const answer = await startCheckout({
     items: getCart(),
-    address: getAddress(),
+    address,
     car: getElement('car').value.trim(),
     shippingCode: getChosenRate().code,
     shippingPrice: getChosenRate().price,
@@ -205,6 +223,7 @@ async function pay() {
     agreedNotOnRoad: getElement('agree-not-on-road')?.checked ?? false,
   });
 
+  await saveDetails(address);
   goToPage(answer.paymentAddress); // Stripe's page
 }
 

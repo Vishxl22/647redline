@@ -98,6 +98,17 @@ export async function cancelUnpaidOrder(env, orderNumber) {
   getData(await connect(env).rpc('cancel_unpaid_order', { unpaid_order_number: orderNumber }));
 }
 
+// Only for the server itself. Customers look up orders with findOrder below.
+export async function getOrder(env, orderNumber) {
+  return getData(
+    await connect(env)
+      .from('orders')
+      .select('*, order_items(*)')
+      .eq('order_number', orderNumber)
+      .maybeSingle(),
+  );
+}
+
 // The email must match too, so people cannot look up other customers' orders.
 export async function findOrder(env, orderNumber, email) {
   const order = getData(

@@ -59,6 +59,7 @@ Still look at the page, and do the test card purchase in step 9 below before you
 | Colours of the site | `public/css/colours.css` |
 | Header and footer | `public/js/layout.js` |
 | Front page photo | `FRONT_PHOTO` at the top of `public/js/pages/home.js` |
+| Wording of the thank you email after an order | `services/order-email.js` |
 | Returns, warranty and privacy wording | `public/policies.html` |
 | Stock counts, orders, messages, reviews, customers, cars | Supabase > Table Editor |
 
@@ -84,6 +85,7 @@ services/            the only files that talk to outside companies, and the chec
   garage.js          Supabase: customers' cars, mods and photos
   login-cookies.js   keeps people logged in and checks who is asking
   email.js           Resend
+  order-email.js     the thank you email after an order
 database/tables.sql  creates the database
 database/add-garage.sql  only for a database made before January 2027
 scripts/             backup and stock setup
@@ -105,6 +107,10 @@ and add the sound clip to `sound`. The `seconds` column is the time in the clip 
 **Add a part or colour:** copy a block in `products.js`, then run `npm run add-stock-rows` and set the count in Supabase.
 
 **See sales:** open `sales_report` in Supabase. You can sort it and export it as a CSV.
+
+**Order emails:** after a customer pays, they get a thank you email with their order number, parts, total and address, and
+you get a short one. Nothing is sent until you own a domain, verify it in Resend, and set `RESEND_API_KEY` and `EMAIL_FROM`.
+Customers can reply, and it goes to `contactEmail` in `settings.js`.
 
 **Ship an order:** in the `orders` table, paste the courier link into `tracking_link` and set `status` to `shipped`.
 
