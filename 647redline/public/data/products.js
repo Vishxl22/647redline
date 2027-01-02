@@ -273,8 +273,8 @@ export const products = [
     beforeAfter: null,
     dyno: null,
     sounds: [],
-    installPdf: '',
-    installTime: '',
+    installPdf: 'media/pdfs/647redline-short-ram-intakes-install.pdf',
+    installTime: 'about 1 to 2 hours at home',
     sampleStock: 4,
   },
 
