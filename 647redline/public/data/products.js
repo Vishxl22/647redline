@@ -182,6 +182,103 @@ export const products = [
   },
 
   {
+    id: 'short-intake',
+    name: 'VQ37VHR and VQ35HR short ram intakes',
+    category: 'performance',
+    sample: false,
+    offRoad: false,
+    price: 250,
+    sale: null,
+    weightKg: 6.9, // about, not weighed yet
+    boxCm: { length: 48, width: 31, height: 23 }, // not measured yet
+    warranty: '1 year',
+    shortText: 'A pair of polished 2.75 inch short ram intakes, one for each throttle body.',
+    description: [
+      'These replace both factory airboxes. The short tubes keep the filters inside the engine bay.',
+      'Expect sharper throttle response and that deep VQ sound when you put your foot down.',
+      'Expect about 5 to 9 wheel horsepower. That is an estimate from published results for similar intakes, not our own dyno run.',
+    ],
+    goodToKnow: [
+      'You do not need a tune, but they work better with one.',
+      'They also fit the 2009 to 2013 G37 convertible.',
+      'Q50 hybrid? Please contact us before you order. We have not confirmed the fit yet.',
+      'They do not fit the turbo Q50 and Q60 (2016 and newer).',
+    ],
+    inTheBox: [
+      'Two polished aluminum tubes',
+      'Two cone air filters',
+      'A heat shield',
+      'Two couplers',
+      'Two breather hoses',
+      'Stainless steel clamps',
+      'Rubber mounts, bolts, nuts and washers',
+    ],
+    specs: [
+      ['Tube diameter', '2.75 inches'],
+      ['Tube colour', 'Polished silver'],
+      ['Tube material', 'Aluminum'],
+      ['Airflow sensor mounts', 'Built into the tubes'],
+      ['Cutting', 'None'],
+      ['Tune', 'Not needed, but recommended'],
+    ],
+    fits: [
+      { model: '350Z', from: 2007, to: 2008, engine: 'VQ35HR', sure: true },
+      { model: 'G35 sedan', from: 2007, to: 2008, engine: 'VQ35HR', sure: true },
+      { model: '370Z', from: 2009, to: 2020, engine: 'VQ37VHR', sure: true },
+      { model: 'G37 coupe', from: 2008, to: 2013, engine: 'VQ37VHR', sure: true },
+      { model: 'G37 sedan', from: 2009, to: 2013, engine: 'VQ37VHR', sure: true },
+      { model: 'Q40', from: 2015, to: 2015, engine: 'VQ37VHR', sure: true },
+      { model: 'Q50', from: 2014, to: 2015, engine: 'VQ37VHR', sure: true },
+      { model: 'Q50', from: 2014, to: 2015, engine: 'Hybrid or not sure', sure: false },
+      { model: 'Q60', from: 2014, to: 2015, engine: 'VQ37VHR', sure: true },
+    ],
+    optionGroups: [],
+    photos: [
+      {
+        file: 'media/products/short-intake-kit.jpg',
+        label: 'Everything in the box',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-installed.jpg',
+        label: 'Installed in the engine bay',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-sensor-mount.jpg',
+        label: 'Airflow sensor mount, close up',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-filter.jpg',
+        label: 'Air filter, close up',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-heat-shield.jpg',
+        label: 'Heat shield and coupler',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-hoses.jpg',
+        label: 'Breather hoses and clamps',
+        points: [],
+      },
+      {
+        file: 'media/products/short-intake-bolts.jpg',
+        label: 'Rubber mount, bolts, nuts and washers',
+        points: [],
+      },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [],
+    installPdf: 'media/pdfs/647redline-short-ram-intakes-install.pdf',
+    installTime: 'about 1 to 2 hours at home',
+    sampleStock: 4,
+  },
+
+  {
     id: 'q50-carplay',
     name: 'Q50 and Q60 module for Apple CarPlay',
     category: 'tech',
