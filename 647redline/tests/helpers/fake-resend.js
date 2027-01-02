@@ -8,6 +8,7 @@ export class FakeResend {
   reset() {
     this.emails = [];
     this.isBroken = false; // true makes every email fail
+    this.isOffline = false; // true drops the connection
   }
 
   handles(url) {
@@ -15,6 +16,9 @@ export class FakeResend {
   }
 
   async answer(request) {
+    if (this.isOffline) {
+      throw new TypeError('fetch failed');
+    }
     if (this.isBroken) {
       return new Response('Resend is broken', { status: 500 });
     }
