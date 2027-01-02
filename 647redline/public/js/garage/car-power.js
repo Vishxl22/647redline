@@ -89,10 +89,14 @@ function totalHtml(car, power, picked) {
   // Price per hp counts only the parts with a price. If not, the tune would look free.
   const { price, extra } = getCarPower(car, priced);
   const perHp = getPricePerHp(price, extra);
+  // When the low end is 0 hp, there is no highest price for each hp.
+  const perHpText = Number.isFinite(perHp.worst)
+    ? `$${Math.round(perHp.best)} to $${Math.round(perHp.worst)}`
+    : `$${Math.round(perHp.best)} or more`;
 
   return `
     <p class="estimate-total">${gain} for ${formatPrice(price)}${askNames ? `, plus the price of the ${askNames}` : ''}</p>
-    <p>${askNames ? `Without the ${askNames}, that` : 'That'} is about $${Math.round(perHp.best)} to $${Math.round(perHp.worst)} for each hp, before shipping, tax and installation.</p>`;
+    <p>${askNames ? `Without the ${askNames}, that` : 'That'} is about ${perHpText} for each hp, before shipping, tax and installation.</p>`;
 }
 
 export function showCarPower(container, car) {

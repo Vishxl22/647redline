@@ -28,6 +28,12 @@ export function titleHtml(product) {
   return `${escapeHtml(product.name)} <small class="title-cars">/&nbsp;${carNames}</small>`;
 }
 
+// ['A', 'B', 'C'] becomes 'A, B and C'.
+function joinWords(words) {
+  const start = words.slice(0, -1).join(', ');
+  return start ? `${start} and ${words.at(-1)}` : words.join('');
+}
+
 // The small line under a title: 'For VQ35DE' or 'Made by JoyeAuto'.
 export function underTitleHtml(product) {
   const sureFits = product.fits.filter((fit) => fit.sure);
@@ -36,7 +42,7 @@ export function underTitleHtml(product) {
   const lines = [];
 
   if (engines.length > 0) {
-    lines.push(`For ${engines.join(' and ')}`);
+    lines.push(`For ${joinWords(engines)}`);
   }
   if (product.madeBy) {
     lines.push(`Made by ${product.madeBy}`);

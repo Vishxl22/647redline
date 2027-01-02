@@ -193,6 +193,12 @@ describe('add more power', () => {
     assert.match(page.text('#upgrade-total'), /for each hp/);
   });
 
+  test('a part that may add 0 hp shows a lowest price for each hp, not a range', async () => {
+    const page = await openCar({ model: 'GTI', year: 2017, engine: '2.0T' });
+    page.click('[data-upgrade][value="charge-pipes"]');
+    assert.match(page.text('#upgrade-total'), /\$300 or more for each hp/);
+  });
+
   test('a tune has no price: people message us, and the total says it is not included', async () => {
     const page = await openCar();
     page.click('[data-upgrade][value="tune"]');

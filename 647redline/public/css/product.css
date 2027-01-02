@@ -369,6 +369,12 @@ audio {
   width: 100%;
 }
 
+.sound video {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+}
+
 blockquote {
   margin: 0;
   padding: 20px;

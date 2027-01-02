@@ -30,6 +30,8 @@ test('the line under the title shows the engines we are sure about, and the make
     underTitleHtml(makePart({ fits: [sedan, newerZ, hybrid] })),
     />For VQ35DE and VQ35HR</,
   );
+  const threeEngines = ['1.8T', '2.0T', '2.0T IS38'].map((engine) => ({ ...hybrid, engine }));
+  assert.match(underTitleHtml(makePart({ fits: threeEngines })), /For 1\.8T, 2\.0T and 2\.0T IS38/);
   assert.equal(underTitleHtml(makePart({ fits: [anyEngine] })), '');
   assert.match(underTitleHtml(makePart({ madeBy: 'A brand' })), />Made by A brand</);
 });

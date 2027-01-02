@@ -50,8 +50,8 @@ function footerHtml() {
     </div>
     <p>${escapeHtml(settings.shopName)}, Greater Toronto Area, Ontario</p>
     <p class="small">
-      Nissan, Infiniti and Apple CarPlay are trademarks of their owners, named here only to describe
-      fit and compatibility. ${escapeHtml(settings.shopName)} is independent and not endorsed by them.
+      Nissan, Infiniti, Audi, Volkswagen and Apple CarPlay are trademarks of their owners, named here
+      only to describe fit and compatibility. ${escapeHtml(settings.shopName)} is independent and not endorsed by them.
     </p>
   `;
 }
