@@ -9,9 +9,15 @@ export const settings = {
   instagram: '', // full link, for example 'https://www.instagram.com/yourname'
   tiktok: '',
 
+  // The store.
   // true  = pretend server with sample stock. Nobody can pay.
   // false = real database, shipping and Stripe checkout.
   demoMode: true,
+
+  // Accounts and My Garage. This works on its own, also while the store is in demo mode.
+  // true  = pretend accounts that stay in the visitor's own browser.
+  // false = real accounts, saved in Supabase.
+  demoAccounts: false,
 
   // true  = show labelled boxes where photos, clips and PDFs are missing.
   // false = hide anything that has not been added yet. Use false when you launch.

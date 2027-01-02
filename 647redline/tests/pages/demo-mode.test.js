@@ -13,7 +13,7 @@ new FakeInternet([]).start(); // nobody answers, so any request would fail the t
 
 beforeEach(() => {
   resetSettings();
-  changeSettings({ demoMode: true });
+  changeSettings({ demoMode: true, demoAccounts: true });
 });
 
 test('every version has sample stock', async () => {

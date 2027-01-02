@@ -13,6 +13,7 @@ import { sendEmail } from './email.js';
 import { CustomerError } from './replies.js';
 
 const MINUTES_BETWEEN_RESET_EMAILS = 5;
+const MOST_NEW_ACCOUNTS_AN_HOUR = 50; // stops a robot from filling the database
 
 // Problems the customer can fix. Anything else is an error on our side.
 const PROBLEMS = {
@@ -46,7 +47,24 @@ export async function logIn(env, { email, password, visitorAddress }) {
   return getLoginData(answer).session;
 }
 
+async function checkNewAccounts(env) {
+  const anHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const newest = getData(
+    await connect(env)
+      .from('customers')
+      .select('id')
+      .gte('created_at', anHourAgo)
+      .limit(MOST_NEW_ACCOUNTS_AN_HOUR),
+  );
+
+  if (newest.length >= MOST_NEW_ACCOUNTS_AN_HOUR) {
+    throw new CustomerError('Many people are signing up right now. Please try again in an hour.');
+  }
+}
+
 export async function signUp(env, { name, email, password, visitorAddress }) {
+  await checkNewAccounts(env);
+
   const { user } = getLoginData(
     await connect(env).auth.admin.createUser({ email, password, email_confirm: true }),
   );

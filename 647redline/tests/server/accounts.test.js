@@ -47,6 +47,23 @@ describe('signing up', () => {
     assert.match(answer.error, /already has an account/);
   });
 
+  test('a flood of new accounts is stopped, and old accounts do not count', async () => {
+    const addCustomers = (age) =>
+      shop.database.run(
+        `insert into customers (id, email, created_at)
+         select gen_random_uuid(), 'robot@example.com', now() - interval '${age}'
+         from generate_series(1, 50)`,
+      );
+
+    await addCustomers('2 hours');
+    assert.equal((await shop.signUp()).status, 200);
+
+    await addCustomers('1 minute');
+    const { status, answer } = await shop.signUp('another@example.com');
+    assert.equal(status, 400);
+    assert.match(answer.error, /try again in an hour/);
+  });
+
   test('a short password is refused', async () => {
     const { answer } = await shop.signUp(EMAIL, '1234567');
     assert.match(answer.error, /at least 8/);

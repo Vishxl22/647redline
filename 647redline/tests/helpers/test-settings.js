@@ -5,6 +5,7 @@ import { settings } from '../../public/js/settings.js';
 
 const TEST_SETTINGS = {
   demoMode: false,
+  demoAccounts: false,
   showEmptySlots: false,
   showSoldFrom: 10,
   lowStockFrom: 3,
