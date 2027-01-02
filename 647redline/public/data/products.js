@@ -13,6 +13,7 @@
 // photos[].file       Leave '' until you have the photo. Example: 'media/products/spacer-front.jpg'
 // photos[].points     Dots people can tap: { x: 40, y: 60, title: '', text: '' } (x and y are percents)
 // weightKg, boxCm     The packed box. Used for live shipping rates.
+// sounds[].file       An .mp3, or an .mp4 to show a small video with it
 // warranty            How long it is covered, for example '1 year'. Leave it out for no warranty.
 // installPdf          Example: 'media/pdfs/spacer-install.pdf'. The button is hidden while this is ''.
 
@@ -412,7 +413,7 @@ export const products = [
     weightKg: 4, // not weighed yet
     boxCm: { length: 60, width: 35, height: 20 }, // not measured yet
     warranty: '1 year',
-    goesWith: ['mqb-muffler-delete'],
+    goesWith: ['mqb-muffler-delete', 'mqb-intake'],
     shortText: 'Black 2.5 inch aluminum charge pipes that replace the factory plastic ones.',
     description: [
       'Charge pipes carry boosted air from the turbo to the intercooler, and from the intercooler to the engine. The factory ones are mostly plastic, and years of heat and boost can crack them.',
@@ -535,6 +536,77 @@ export const products = [
     dyno: null,
     sounds: [],
     installPdf: 'media/pdfs/647redline-mqb-charge-pipes-install.pdf',
+    installTime: '',
+    sampleStock: 3,
+  },
+
+  {
+    id: 'mqb-intake',
+    name: '647 MQB Intake',
+    category: 'performance',
+    sample: false,
+    offRoad: false,
+    price: 280,
+    sale: null,
+    weightKg: 4, // not weighed yet
+    boxCm: { length: 50, width: 40, height: 30 }, // not measured yet
+    warranty: '1 year',
+    goesWith: ['mqb-charge-pipes'],
+    shortText: 'Black aluminum intake with a big cone filter and a heat shield. Press play below to hear it.',
+    description: [
+      'The factory airbox hides most of what a turbo engine sounds like. This replaces the box and the hose behind it with a smooth aluminum pipe and an open cone filter, so you hear the turbo spool every time you get on it.',
+      'The metal heat shield wraps around the filter to keep hot engine air away.',
+      'The clips below are real cars with this intake and no other changes.',
+    ],
+    goodToKnow: [
+      'You do not need a tune.',
+      'Made for cars without an airflow sensor on the airbox. If yours has one, contact us first.',
+      'Some cars have an extra secondary air hose that plugs into the airbox. If yours does, contact us first.',
+      'It does not fit the Mk8 GTI and Golf R, or diesel, hybrid and 1.4T cars.',
+    ],
+    inTheBox: [
+      'Aluminum intake pipe',
+      'Cone air filter',
+      'Silicone reducer for the turbo inlet',
+      'Two heat shield panels and rubber edge trim',
+      'Two small hoses',
+      'Clamps, rubber fittings and hardware',
+    ],
+    specs: [
+      ['Pipe', 'Aluminum'],
+      ['Finish', 'Black wrinkle'],
+      ['Filter', 'Open cone'],
+      ['Heat shield', 'Included'],
+      ['Airflow sensor mount', 'None'],
+      ['Tune', 'Not needed'],
+    ],
+    fits: [
+      { model: 'GTI', from: 2015, to: 2021, engine: '2.0T', sure: true },
+      { model: 'Golf R', from: 2015, to: 2019, engine: '2.0T IS38', sure: true },
+      { model: 'Golf', from: 2015, to: 2018, engine: '1.8T', sure: true },
+      { model: 'Golf SportWagen', from: 2015, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Golf Alltrack', from: 2017, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Jetta GLI', from: 2019, to: 2021, engine: '2.0T', sure: false }, // not confirmed yet
+      { model: 'A3', from: 2015, to: 2020, engine: '1.8T', sure: true },
+      { model: 'A3', from: 2015, to: 2020, engine: '2.0T', sure: true },
+      { model: 'S3', from: 2015, to: 2020, engine: '2.0T IS38', sure: true },
+    ],
+    optionGroups: [],
+    photos: [
+      { file: 'media/products/mqb-intake-pipe.jpg', label: 'The intake put together (rendering)', points: [] },
+      { file: 'media/products/mqb-intake-installed.jpg', label: 'Installed, real photo', points: [] },
+      { file: 'media/products/mqb-intake-kit.jpg', label: 'What is in the kit (rendering)', points: [] },
+      { file: 'media/products/mqb-intake-filter.jpg', label: 'Filter, close up (rendering)', points: [] },
+      { file: 'media/products/mqb-intake-heat-shield.jpg', label: 'Heat shield panels (rendering)', points: [] },
+      { file: 'media/products/mqb-intake-real-kit.jpg', label: 'Actual kit, as it ships', points: [] },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [
+      { title: 'Under the hood', file: 'media/sounds/mqb-intake-rev.mp4' },
+      { title: 'Three revs', file: 'media/sounds/mqb-intake-revs.mp3' },
+    ],
+    installPdf: 'media/pdfs/647redline-mqb-intake-install.pdf',
     installTime: '',
     sampleStock: 3,
   },

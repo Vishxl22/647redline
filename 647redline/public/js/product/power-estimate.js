@@ -14,10 +14,19 @@ const HEIGHT = isPhone ? 440 : 460;
 const MARGIN = { left: 50, right: 20, top: 20, bottom: 40 };
 const GRID_STEP = 30;
 
-function setupHtml(setup, index) {
+// Each part starts on the setup with only that part.
+function getFirstSetup(estimate, product) {
+  const own = estimate.mods.find((mod) => mod.productId === product.id);
+  const index = estimate.setups.findIndex(
+    (setup) => setup.mods.length === 1 && setup.mods[0] === own?.id,
+  );
+  return Math.max(index, 0);
+}
+
+function setupHtml(setup, index, firstSetup) {
   return `
     <label class="choice">
-      <input type="radio" name="setup" value="${index}" ${index === 0 ? 'checked' : ''}>
+      <input type="radio" name="setup" value="${index}" ${index === firstSetup ? 'checked' : ''}>
       <span>${escapeHtml(setup.name)}</span>
     </label>`;
 }
@@ -44,6 +53,7 @@ export function showPowerEstimate(product) {
   const lowRpm = stockCurve[0][0];
   const highRpm = stockCurve[stockCurve.length - 1][0];
   const stockPeak = getStockPeak(estimate);
+  const firstSetup = getFirstSetup(estimate, product);
   const section = getElement('estimate-section');
 
   const xOf = (rpm) =>
@@ -77,7 +87,7 @@ export function showPowerEstimate(product) {
     <p class="sample-note">Average lowest to highest range represented through the red shaded area.</p>
     <fieldset>
       <legend>Pick your setup</legend>
-      <div class="choices" id="setup-choices">${setups.map(setupHtml).join('')}</div>
+      <div class="choices" id="setup-choices">${setups.map((setup, index) => setupHtml(setup, index, firstSetup)).join('')}</div>
     </fieldset>
     <p id="estimate-total" class="estimate-total" role="status"></p>
     <div id="estimate-notes"></div>

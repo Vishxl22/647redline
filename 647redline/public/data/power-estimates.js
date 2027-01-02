@@ -313,12 +313,13 @@ export const vq35hrEstimate = {
 // The 2.0T in the GTI, A3 and Jetta GLI (IS20 turbo). The Golf R and S3 have a bigger turbo.
 export const mqb20tEstimate = {
   engine: '2.0T',
-  products: ['mqb-charge-pipes'],
+  products: ['mqb-charge-pipes', 'mqb-intake'],
 
   setups: [
     { name: 'Pipes only', mods: ['charge-pipes'] },
-    { name: 'Pipes + tune', mods: ['charge-pipes', 'tune'] },
-    { name: 'Pipes + tune + intake', mods: ['charge-pipes', 'tune', 'intakes'] },
+    { name: 'Intake only', mods: ['intakes'] },
+    { name: 'Pipes + intake', mods: ['charge-pipes', 'intakes'] },
+    { name: 'Pipes + intake + tune', mods: ['charge-pipes', 'intakes', 'tune'] },
   ],
 
   // [rpm, wheel horsepower]. Two shops measured about 207 at the top. The other points are estimates.
@@ -375,8 +376,9 @@ export const mqb20tEstimate = {
     },
     {
       id: 'intakes',
+      productId: 'mqb-intake',
       name: 'Intake',
-      askUs: true,
+      note: 'Measured on similar intakes from other brands, not on ours yet.',
       low: 6,
       high: 12,
       source:
