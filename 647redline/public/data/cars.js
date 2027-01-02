@@ -70,12 +70,11 @@ export const cars = [
 
   // Audi and VW cars on the MQB platform. No pictures yet.
   // The 2022 and newer A3, S3, GTI and Golf R are a newer version of it, so they are not here.
+  // The S3 and Golf R have a bigger turbo, the IS38, so they are not on the GTI's power chart.
   { model: 'A3', from: 2015, to: 2020, engines: ['1.8T', '2.0T', 'Other'] },
-  { model: 'S3', from: 2015, to: 2020, engines: ['2.0T'] },
-  { model: 'TT', from: 2016, to: 2023, engines: ['2.0T'] },
-  { model: 'TTS', from: 2016, to: 2023, engines: ['2.0T'] },
+  { model: 'S3', from: 2015, to: 2020, engines: ['2.0T IS38'] },
   { model: 'GTI', from: 2015, to: 2021, engines: ['2.0T'] },
-  { model: 'Golf R', from: 2015, to: 2019, engines: ['2.0T'] },
+  { model: 'Golf R', from: 2015, to: 2019, engines: ['2.0T IS38'] },
   { model: 'Golf', from: 2015, to: 2018, engines: ['1.8T', 'Other'] },
   { model: 'Golf', from: 2019, to: 2021, engines: ['1.4T'] },
   { model: 'Golf SportWagen', from: 2015, to: 2018, engines: ['1.8T', 'Other'] },
