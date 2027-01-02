@@ -2,11 +2,11 @@
 // Used by the "Estimated power" chart. These are not 647Redline dyno runs.
 // They come from runs and claims published online, so keep the source with every number.
 //
-// stockCurve   A smooth line for a stock car. The note above each one says what it was matched to.
+// stockCurve   The line for a stock car.
 // products     The ids of the parts that show this chart.
 // setups       The buttons above the chart. Each one lists the mods it includes.
 // low, high    The gain in wheel horsepower at the top of the curve.
-// hasEngineSound  true adds the recording, which is a VQ35DE. Leave it out for other engines.
+// hasEngineSound  true plays the VQ35DE recording. Leave it out for other engines.
 // offRoad      true adds an "off-road use only" note.
 
 export const vq35deEstimate = {
@@ -21,7 +21,7 @@ export const vq35deEstimate = {
     { name: 'Spacer + test pipes + tune', mods: ['spacer', 'test-pipes', 'tune'] },
   ],
 
-  // [rpm, wheel horsepower], matched to stock 2003 to 2006 cars that made about 222 to 242.
+  // [rpm, wheel horsepower]. Stock 2003 to 2006 cars made about 222 to 242.
   stockCurve: [
     [4000, 163],
     [4500, 187],
@@ -103,8 +103,7 @@ export const vq37vhrEstimate = {
     { name: 'Intakes + tune + cat-back exhaust', mods: ['intakes', 'tune', 'cat-back'] },
   ],
 
-  // [rpm, wheel horsepower]. MotoIQ measured 277 at 7500 rpm and a torque peak of 204 lb-ft
-  // at 3500 rpm on a 370Z with the stock airboxes. The points between are estimated from those two.
+  // [rpm, wheel horsepower]. MotoIQ measured 277 on a stock 370Z. The lower points are estimates.
   // https://motoiq.com/stillens-gen-3-nissan-370z-air-intake-tested/2/
   stockCurve: [
     [4000, 154],
@@ -159,7 +158,7 @@ export const vq37vhrEstimate = {
     },
   ],
 
-  // Soho Motorsports reported up to 25 on a tuned G37 with its own intakes, close to the top of this range.
+  // Soho Motorsports got up to 25 on a tuned G37 with its own intakes.
   shareOfExtraMods: 0.75,
   totalSource: [
     'Tuned G37 with intakes',
@@ -167,5 +166,5 @@ export const vq37vhrEstimate = {
   ],
 };
 
-// The chart looks for its part in this list. Add new engines here.
+// Add new engines to this list.
 export const powerEstimates = [vq35deEstimate, vq37vhrEstimate];

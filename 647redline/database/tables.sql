@@ -4,7 +4,7 @@
 -- ========== STOCK ==========
 
 create table stock (
-  sku text primary key,              -- example: vq37-intake--red--black
+  sku text primary key,              -- example: vq37-intake--red
   product_name text not null,
   option_text text not null default '',
   in_stock integer not null default 0 check (in_stock >= 0)
