@@ -21,6 +21,14 @@ function listHtml(items) {
   return items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 }
 
+function featuresHtml(product) {
+  if (!product.features) {
+    return '';
+  }
+
+  return `<h2>Features</h2><ul>${listHtml(product.features)}</ul>`;
+}
+
 function specsHtml(product) {
   return product.specs
     .filter(([, value]) => value || settings.showEmptySlots)
@@ -61,12 +69,11 @@ function installHtml(product) {
 }
 
 function warrantyHtml(product) {
-  if (!product.hasWarranty) {
+  if (!product.warranty) {
     return '';
   }
 
-  const length = settings.intakeWarranty || 'length to be confirmed';
-  return `<p>Warranty: ${escapeHtml(length)}. <a href="policies.html">See the terms</a>.</p>`;
+  return `<p>Warranty: ${escapeHtml(product.warranty)}. <a href="policies.html">See the terms</a>.</p>`;
 }
 
 function pageHtml(product) {
@@ -101,6 +108,7 @@ function pageHtml(product) {
           <ul>${listHtml(product.inTheBox)}</ul>
         </div>
         <div>
+          ${featuresHtml(product)}
           <h2>Specs</h2>
           <dl>${specsHtml(product)}</dl>
         </div>

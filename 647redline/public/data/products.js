@@ -6,10 +6,11 @@
 // sale                null, or { price: 150, starts: '2027-01-01', ends: '2027-01-31' }
 // fits[].engine       '*' means any engine
 // fits[].sure         false shows "Check fit first" instead of "Fits"
+// features            Optional list of what the part can do. Leave it out if there is none.
 // photos[].file       Leave '' until you have the photo. Example: 'media/products/spacer-front.jpg'
 // photos[].points     Dots people can tap: { x: 40, y: 60, title: '', text: '' } (x and y are percents)
 // weightKg, boxCm     The packed box. Used for live shipping rates.
-// hasWarranty         true shows the warranty line on the product page
+// warranty            How long it is covered, for example '1 year'. Leave it out for no warranty.
 // installPdf          Example: 'media/pdfs/spacer-install.pdf'. The button is hidden while this is ''.
 
 export const products = [
@@ -94,7 +95,7 @@ export const products = [
     sale: null,
     weightKg: 6.1,
     boxCm: { length: 55, width: 33, height: 31 },
-    hasWarranty: true,
+    warranty: '1 year',
     shortText: 'A pair of black 3 inch long tube intakes, one for each throttle body.',
     description: [
       'These replace both factory intakes. The long tubes move the filters forward, behind the front bumper, away from the heat of the engine.',
@@ -182,60 +183,118 @@ export const products = [
 
   {
     id: 'q50-carplay',
-    name: 'CarPlay-compatible module for Q50',
+    name: 'Q50 and Q60 module for Apple CarPlay',
     category: 'tech',
-    sample: true,
+    sample: false,
     offRoad: false,
-    price: 420,
+    price: 385,
     sale: null,
-    weightKg: 1,
-    boxCm: { length: 30, width: 22, height: 10 },
-    shortText: 'Puts phone maps, music and calls on the factory Q50 screens.',
+    weightKg: 2.2, // about
+    boxCm: { length: 30, width: 22, height: 10 }, // not measured yet
+    warranty: '6 months',
+    shortText: 'Wireless CarPlay on the screens already in your Q50 or Q60.',
     description: [
-      'The module connects behind the dash and works with the screens already in the car, so the interior stays as it is.',
-      'There are two versions. The right one depends on when your car was built, not only on its model year.',
+      'Maps, music, calls and Siri on the upper screen. The lower screen keeps the factory controls.',
+      'There are two versions. Pick the month your car was built and we will show you which one you need.',
     ],
     goodToKnow: [
-      'We check a photo of your dash before we ship, because layouts differ between trims.',
+      'Is your car a 2015 or a 2020? Please contact us before you order, because those years can vary.',
+      'We check a photo of your dash before we ship.',
+      'The dash trim has to come off to install it. We recommend a shop if you have not done that before.',
     ],
-    inTheBox: ['CarPlay-compatible module', 'Wiring harness'],
+    inTheBox: [
+      'CarPlay module',
+      'Screen switch board and ribbon cables',
+      'Power cable',
+      'Screen cable',
+      'USB cable',
+      'Audio USB adapter',
+      'WiFi antenna',
+      'Microphone',
+    ],
+    features: [
+      'Wireless or wired CarPlay and Android Auto',
+      'AirPlay and MiraCast screen mirroring',
+      'Touchscreen control',
+      'Calls and Siri, with a microphone included',
+      'Music, photos and videos (while parked) from a USB stick',
+      'Keeps the factory backup camera and steering wheel buttons',
+      'Inputs for an added front or rear camera',
+      'Hold the BACK button to switch to the factory system and back',
+    ],
     specs: [
-      ['Wired or wireless', ''],
-      ['Android Auto', ''],
-      ['Keeps factory camera', ''],
-      ['Keeps steering wheel buttons', ''],
+      ['Module size', '12 x 9 x 1.9 cm'],
+      ['Sound', 'Factory speakers'],
+      ['Wire cutting', 'None'],
     ],
-    fits: [{ model: 'Q50', from: 2014, to: 2019, engine: '*', sure: false }],
+    fits: [
+      { model: 'Q50', from: 2014, to: 2014, engine: '*', sure: true },
+      { model: 'Q50', from: 2015, to: 2015, engine: '*', sure: false },
+      { model: 'Q50', from: 2016, to: 2019, engine: '*', sure: true },
+      { model: 'Q50', from: 2020, to: 2020, engine: '*', sure: false },
+      { model: 'Q60', from: 2017, to: 2019, engine: '*', sure: true },
+      { model: 'Q60', from: 2020, to: 2020, engine: '*', sure: false },
+    ],
     needsFitCheck: true,
-    // Built before this month: early version. Built after it: later version.
-    // Built in this month: ask the customer to contact us.
+    // Built before the cutoff month: beforeChoice. Built in that month or later: afterChoice.
+    // Cars built in a contact year can vary, so the site also asks them to contact us.
     buildDateCheck: {
-      question: 'When was your Q50 built?',
-      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019],
+      question: 'When was your car built?',
+      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
       cutoffYear: 2015,
       cutoffMonth: 7,
-      beforeChoice: 'early',
-      afterChoice: 'later',
+      beforeChoice: 'wzin-4',
+      afterChoice: 'wzin-1',
+      contactYears: [2015, 2020],
       labelPhoto: '',
     },
     optionGroups: [
       {
         name: 'Version',
         choices: [
-          { id: 'early', name: 'Early, built before July 2015', photo: '' },
-          { id: 'later', name: 'Later, built after July 2015', photo: '' },
+          { id: 'wzin-1', name: 'WZIN-1, built July 2015 or later', photo: '' },
+          { id: 'wzin-4', name: 'WZIN-4, built before July 2015', photo: '' },
         ],
       },
     ],
     photos: [
-      { file: '', label: 'Q50 screens with maps running', points: [] },
-      { file: '', label: 'Module and harness', points: [] },
+      {
+        file: 'media/products/carplay-title.jpg',
+        label: 'CarPlay on the Q50 screens, with the module (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-in-car.jpg',
+        label: 'CarPlay running in our own car',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-module.jpg',
+        label: 'CarPlay module (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-ports.jpg',
+        label: 'Ports on the back (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-plugs.jpg',
+        label: 'Power plug, close up (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/carplay-kit.jpg',
+        label: 'Everything in the box (rendering)',
+        points: [],
+      },
+      { file: 'media/products/carplay-box.jpg', label: 'What each part is', points: [] },
     ],
-    beforeAfter: { before: '', after: '', label: 'dash screen' },
+    beforeAfter: null,
     dyno: null,
     sounds: [],
-    installPdf: '',
-    installTime: '',
+    installPdf: 'media/pdfs/647redline-q50-carplay-install.pdf',
+    installTime: 'about 2 to 4 hours at home',
     sampleStock: 4,
   },
 

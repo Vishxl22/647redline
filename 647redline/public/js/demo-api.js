@@ -16,6 +16,9 @@ function demoStock() {
   // An example, so you can see the "sold" label.
   stock['plenum-spacer'].sold = 12;
 
+  // The two CarPlay versions have different counts.
+  stock['q50-carplay--wzin-4'].inStock = 2;
+
   return stock;
 }
 
@@ -32,8 +35,8 @@ function demoOrder(data) {
     items: [
       {
         productId: 'q50-carplay',
-        name: 'CarPlay-compatible module for Q50',
-        optionText: 'Version: Early, built before July 2015',
+        name: 'Q50 and Q60 module for Apple CarPlay',
+        optionText: 'Version: WZIN-4, built before July 2015',
         quantity: 1,
       },
     ],
