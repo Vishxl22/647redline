@@ -111,6 +111,31 @@ describe('mods', () => {
     assert.equal(page.text('.power-now'), before);
   });
 
+  test('CarPlay has no hp to fill in, and shows on the car and its card', async () => {
+    const page = await openCar();
+    const power = page.text('.power-now');
+    page.choose('#mod-kind', 'carplay');
+    assert.equal(page.isShown('#mod-hp-row'), false);
+
+    addMod(page, { kind: 'carplay', name: 'Wireless CarPlay' });
+    await page.waitForText('.mod-list', 'CarPlay or screen');
+    assert.match(page.text('#car-mods'), /Looks, handling and interior/);
+    assert.match(page.text('#mod-names'), /Wireless CarPlay/);
+    assert.equal(page.text('.power-now'), power);
+
+    const garage = await openPage('garage.html');
+    await garage.waitForText('.card', 'Mods: Wireless CarPlay');
+  });
+
+  test('power mods and other mods are in their own lists', async () => {
+    const page = await openCar();
+    addMod(page, { kind: 'tune' });
+    await page.waitForText('.mod-list', 'Tune');
+    addMod(page, { kind: 'wheels', name: 'Gold wheels' });
+    await page.waitForText('#mod-names', 'Tune, Gold wheels');
+    assert.equal(page.findAll('.mod-list').length, 2);
+  });
+
   test('something else can be any part, even with 0 hp', async () => {
     const page = await openCar();
     addMod(page, { kind: 'other', name: 'Coilovers' });

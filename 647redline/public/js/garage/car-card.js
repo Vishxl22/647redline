@@ -36,10 +36,20 @@ export function powerText(car) {
   return gainNow.high > 0 ? `+${rangeText(gainNow)} hp from mods, estimated` : '';
 }
 
+// 'CarPlay, Coilovers and 2 more'
+export function modNamesText(car, most) {
+  const names = car.mods.map((mod) => mod.name);
+  const extra = names.length - most;
+
+  if (names.length === 0) {
+    return 'none yet';
+  }
+  return extra > 0 ? `${names.slice(0, most).join(', ')} and ${extra} more` : names.join(', ');
+}
+
 export function carCardHtml(car) {
   const address = `car.html?id=${car.id}`;
   const picture = car.photos[0]?.link || getDefaultPicture(car);
-  const modCount = car.mods.length === 1 ? '1 mod' : `${car.mods.length} mods`;
 
   return `
     <article class="card">
@@ -50,7 +60,7 @@ export function carCardHtml(car) {
         <h3><a href="${address}">${escapeHtml(getCarName(car))}</a></h3>
         <p>${escapeHtml(describeCar(car))}</p>
         <p class="car-power">${escapeHtml(powerText(car))}</p>
-        <p class="small">${modCount}</p>
+        <p class="small">Mods: ${escapeHtml(modNamesText(car, 4))}</p>
         <a class="button" href="${address}">Open</a>
       </div>
     </article>`;

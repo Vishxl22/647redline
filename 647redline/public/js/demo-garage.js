@@ -22,6 +22,15 @@ const EXAMPLE_CAR = {
       high: 12,
       source: 'our estimate',
     },
+    {
+      id: 3,
+      kind: 'carplay',
+      brand: 'Another brand',
+      name: 'Wireless CarPlay',
+      low: 0,
+      high: 0,
+      source: 'owner guess',
+    },
   ],
 };
 
@@ -145,12 +154,15 @@ export const demoGarageAnswers = {
     change((account, nextId) => {
       const { mods } = findCar(account, carId);
 
-      if (mod.kind !== 'other' && mods.some((item) => item.kind === mod.kind)) {
+      const low = Number(mod.low);
+      const high = mod.high === '' ? low : Number(mod.high);
+      const hasIt = mods.some((item) => item.kind === mod.kind && item.high > 0);
+
+      if (mod.kind !== 'other' && high > 0 && hasIt) {
         throw new Error('This car already has one of those. Remove the old one first.');
       }
 
-      const low = Number(mod.low);
-      mods.push({ ...mod, id: nextId(), low, high: mod.high === '' ? low : Number(mod.high) });
+      mods.push({ ...mod, id: nextId(), low, high });
     }),
 
   'delete-mod': ({ carId, modId }) =>

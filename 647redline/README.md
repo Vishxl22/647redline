@@ -148,6 +148,8 @@ car shows its estimated power, the parts it could add, the total price and the p
 every number. A mod with a `productId` uses the price in `products.js`, including sales. A mod with `askUs: true` has no
 price and shows a "Message us" link, like the tune. `note` is the text people see with the mod.
 
+**Add a kind of mod without power, like wheels or CarPlay:** add a line to `public/data/mod-kinds.js`.
+
 **Change a default car picture:** put it in `public/media/cars` and set `picture` in `public/data/cars.js`. Write where it
 is from in the `README.txt` of that folder.
 

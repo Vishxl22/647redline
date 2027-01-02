@@ -140,7 +140,7 @@ create table car_photos (
 create table car_mods (
   id bigint generated always as identity primary key,
   car_id bigint not null references cars (id) on delete cascade,
-  kind text not null default 'other',       -- intakes, tune, cat-back, spacer... or other
+  kind text not null default 'other',       -- intakes, tune, wheels, carplay... or other
   brand text not null,                      -- 647Redline or any other brand
   part_name text not null,
   estimated_hp_low integer not null default 0 check (estimated_hp_low >= 0),
@@ -149,8 +149,10 @@ create table car_mods (
     check (estimate_source in ('our estimate', 'dyno sheet', 'maker claim', 'owner guess'))
 );
 
--- One mod of each kind on a car, so its power is not counted twice.
-create unique index one_mod_of_each_kind on car_mods (car_id, kind) where kind <> 'other';
+-- One power mod of each kind on a car, so its power is not counted twice.
+-- Parts that add no power, such as lights, can be there more than once.
+create unique index one_mod_of_each_kind
+  on car_mods (car_id, kind) where kind <> 'other' and estimated_hp_high > 0;
 
 -- ========== ACTIONS THE WEBSITE USES ==========
 

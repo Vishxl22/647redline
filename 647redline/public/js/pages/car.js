@@ -2,7 +2,7 @@
 // The pieces each have their own file in js/garage.
 
 import { deleteGarageCar, getGarage, saveGarageCar } from '../api.js';
-import { getCarName } from '../garage/car-card.js';
+import { getCarName, modNamesText } from '../garage/car-card.js';
 import { showCarForm } from '../garage/car-form.js';
 import { showCarMods } from '../garage/car-mods.js';
 import { showCarPhotos } from '../garage/car-photos.js';
@@ -24,6 +24,7 @@ function pageHtml(car) {
         <h1>${escapeHtml(getCarName(car))}</h1>
         <p class="lead">${escapeHtml(describeCar(car))}</p>
         <p class="car-description">${escapeHtml(car.description)}</p>
+        <p id="mod-names"><b>Mods:</b> ${escapeHtml(modNamesText(car, 40))}. <a href="#car-mods">See or add mods</a></p>
         <p><button type="button" id="shop-button">Shop for this car</button></p>
         <details>
           <summary>Change details</summary>

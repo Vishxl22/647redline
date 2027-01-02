@@ -102,16 +102,18 @@ describe('mods', () => {
     assert.deepEqual((await getCars())[0].mods, []);
   });
 
-  test('one of each kind, but any number of other parts', async () => {
+  test('one power mod of each kind, but any number of other parts', async () => {
     await shop.send('add-mod', { carId: car.id, ...MOD });
     const second = await shop.send('add-mod', { carId: car.id, ...MOD });
     assert.match(second.answer.error, /already has one/);
 
-    for (const name of ['Wheels', 'Coilovers']) {
-      const other = { ...MOD, kind: 'other', name, low: 0, high: 0 };
-      assert.equal((await shop.send('add-mod', { carId: car.id, ...other })).status, 200);
+    for (const kind of ['other', 'lights']) {
+      for (const name of ['First', 'Second']) {
+        const other = { ...MOD, kind, name, low: 0, high: 0 };
+        assert.equal((await shop.send('add-mod', { carId: car.id, ...other })).status, 200);
+      }
     }
-    assert.equal((await getCars())[0].mods.length, 3);
+    assert.equal((await getCars())[0].mods.length, 5);
   });
 
   test('hp numbers must make sense', async () => {

@@ -70,10 +70,11 @@ test('an old database ends up the same as a new one', async () => {
       insert into cars (customer_id, model, year, engine)
       select id, '350Z', 2005, 'VQ35DE' from person returning id
     )
-    insert into car_mods (car_id, kind, brand, part_name, estimate_source)
-    select id, 'tune', 'x', 'x', 'our estimate' from car`);
+    insert into car_mods (car_id, kind, brand, part_name, estimated_hp_high, estimate_source)
+    select id, 'tune', 'x', 'x', 9, 'our estimate' from car`);
   const again = database.run(
-    `insert into car_mods (car_id, kind, brand, part_name) select car_id, kind, 'x', 'x' from car_mods`,
+    `insert into car_mods (car_id, kind, brand, part_name, estimated_hp_high)
+     select car_id, kind, 'x', 'x', 9 from car_mods`,
   );
   await assert.rejects(again, /one_mod_of_each_kind/);
 });

@@ -28,5 +28,6 @@ alter table car_mods
   add constraint car_mods_estimate_source_check
     check (estimate_source in ('our estimate', 'dyno sheet', 'maker claim', 'owner guess'));
 
-create unique index if not exists one_mod_of_each_kind
-  on car_mods (car_id, kind) where kind <> 'other';
+drop index if exists one_mod_of_each_kind;
+create unique index one_mod_of_each_kind
+  on car_mods (car_id, kind) where kind <> 'other' and estimated_hp_high > 0;
