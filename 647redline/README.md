@@ -16,6 +16,38 @@ npm start
 
 Then open http://localhost:8788.
 
+## Test it
+
+Run this any time, and always before `npm run deploy`:
+
+```
+npm install
+npm test
+```
+
+You need `npm install` only the first time. A green tick means it works. A red cross shows what broke and where.
+Nothing real is charged, emailed or saved, and you do not need any keys.
+
+| Folder in `tests/` | What it checks |
+| --- | --- |
+| `parts/` | Every part in `products.js`: details, files, fit, page and buying it. New parts are tested by themselves |
+| `pages/` | Each page, clicked through like a customer |
+| `server/` | Each request in `functions/api`, and the scripts |
+| `database/` | Stock, payments and privacy in `tables.sql`, on a real test database |
+| `rules/` | Prices, sales, fit, cart, shipping and settings |
+| `helpers/` | Shared tools: the test store, pretend Stripe and email, made-up parts |
+
+**Run one file:** `node --test tests/pages/cart.test.js`
+
+**Add a test for one part:** copy `tests/parts/plenum-spacer.test.js` and change the part's id and the checks.
+
+**Add a check for every part:** make a file in `tests/parts/checks` like the others, then add it to the list in `index.js` there.
+
+**Add a test for something else:** make a file that ends in `.test.js` in the folder that fits. `npm test` finds it.
+
+The tests do not see how the site looks, and they do not talk to the real Stripe, Supabase, Shippo or Resend.
+Still look at the page, and do the test card purchase in step 8 below before you launch.
+
 ## Where to change things
 
 | To change | Open |
@@ -47,6 +79,7 @@ services/            the only files that talk to outside companies
   email.js           Resend
 database/tables.sql  creates the database
 scripts/             backup and stock setup
+tests/               checks that everything works (npm test)
 ```
 
 ## Common jobs
