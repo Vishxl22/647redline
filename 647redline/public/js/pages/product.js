@@ -3,12 +3,12 @@
 
 import { getStock } from '../api.js';
 import { showCarPicker } from '../car-picker.js';
-import { escapeHtml, getElement } from '../helpers.js';
+import { escapeHtml, formatPrice, getElement } from '../helpers.js';
 import { showLayout } from '../layout.js';
 import { getFromAddress } from '../navigation.js';
 import { carsText, fitHtml, priceHtml, titleHtml, underTitleHtml } from '../product-parts.js';
 import { settings } from '../settings.js';
-import { findProduct } from '../shop-rules.js';
+import { findProduct, getPrice } from '../shop-rules.js';
 import { showBeforeAfter } from '../product/before-after.js';
 import { showBuyBox } from '../product/buy-box.js';
 import { showDynoChart } from '../product/dyno-chart.js';
@@ -76,6 +76,18 @@ function warrantyHtml(product) {
   return `<p>Warranty: ${escapeHtml(product.warranty)}. <a href="policies.html">See the terms</a>.</p>`;
 }
 
+// Links to the parts people often buy with this one.
+function goesWithHtml(product) {
+  return (product.goesWith ?? [])
+    .map(findProduct)
+    .filter(Boolean)
+    .map(
+      (part) =>
+        `<p>Goes with: <a href="product.html?id=${part.id}">${escapeHtml(part.name)}</a>, ${formatPrice(getPrice(part))}</p>`,
+    )
+    .join('');
+}
+
 function pageHtml(product) {
   return `
     <section class="band product-top">
@@ -88,6 +100,7 @@ function pageHtml(product) {
         ${product.offRoad ? '<p class="off-road-notice">Off-road use only. Removes emissions equipment and is not legal on public roads.</p>' : ''}
         <div id="price">${priceHtml(product)}</div>
         <div id="buy-box"></div>
+        ${goesWithHtml(product)}
         <details id="car-details">
           <summary id="car-summary">Check it against your car</summary>
           <div id="car-picker"></div>

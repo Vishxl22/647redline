@@ -8,6 +8,7 @@
 // sale                null, or { price: 150, starts: '2027-01-01', ends: '2027-01-31' }
 // fits[].engine       '*' means any engine
 // fits[].sure         false shows "Check fit first" instead of "Fits"
+// goesWith            Optional ids of parts people often buy with this one. Shows a link to each.
 // features            Optional list of what the part can do. Leave it out if there is none.
 // photos[].file       Leave '' until you have the photo. Example: 'media/products/spacer-front.jpg'
 // photos[].points     Dots people can tap: { x: 40, y: 60, title: '', text: '' } (x and y are percents)
@@ -397,6 +398,145 @@ export const products = [
     installPdf: 'media/pdfs/647redline-q50-carplay-install.pdf',
     installTime: 'about 2 to 4 hours at home',
     sampleStock: 4,
+  },
+
+  // AUDI AND VW PARTS (MQB)
+  {
+    id: 'mqb-charge-pipes',
+    name: '647 MQB Charge Pipes',
+    category: 'performance',
+    sample: false,
+    offRoad: false,
+    price: 300,
+    sale: null,
+    weightKg: 4, // not weighed yet
+    boxCm: { length: 60, width: 35, height: 20 }, // not measured yet
+    warranty: '1 year',
+    goesWith: ['mqb-muffler-delete'],
+    shortText: 'Black 2.5 inch aluminum charge pipes that replace the factory plastic ones.',
+    description: [
+      'Charge pipes carry boosted air from the turbo to the intercooler, and from the intercooler to the engine. The factory ones are mostly plastic, and years of heat and boost can crack them.',
+      'These are 2.5 inch aluminum with a black wrinkle finish. They bolt on in the factory spots, with silicone couplers in between.',
+      'Want to hear more of the turbo? Add the 647 Turbo Muffler Delete while the pipes are off.',
+    ],
+    goodToKnow: [
+      'You do not need a tune.',
+      'Still have the factory airbox? Contact us before you order. Some pipes like these only clear an aftermarket intake.',
+      'Part of the work is under the car, so you need a jack and stands, or a shop.',
+      'They do not fit the Mk8 GTI and Golf R, or diesel, hybrid and 1.4T cars.',
+    ],
+    inTheBox: [
+      'Two 2.5 inch aluminum charge pipes',
+      'Silicone elbow',
+      'Silicone coupler',
+      'Clamps and mounting hardware',
+    ],
+    specs: [
+      ['Pipe size', '2.5 inches'],
+      ['Material', 'Aluminum'],
+      ['Finish', 'Black wrinkle'],
+      ['Couplers', 'Reinforced silicone'],
+      ['Cutting', 'None'],
+      ['Turbo muffler delete', 'Sold separately'],
+      ['Tune', 'Not needed'],
+    ],
+    fits: [
+      { model: 'GTI', from: 2015, to: 2021, engine: '2.0T', sure: true },
+      { model: 'Golf R', from: 2015, to: 2019, engine: '2.0T IS38', sure: true },
+      { model: 'Golf', from: 2015, to: 2018, engine: '1.8T', sure: true },
+      { model: 'Golf SportWagen', from: 2015, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Golf Alltrack', from: 2017, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Jetta GLI', from: 2019, to: 2021, engine: '2.0T', sure: true },
+      { model: 'A3', from: 2015, to: 2020, engine: '1.8T', sure: true },
+      { model: 'A3', from: 2015, to: 2020, engine: '2.0T', sure: true },
+      { model: 'S3', from: 2015, to: 2020, engine: '2.0T IS38', sure: true },
+    ],
+    optionGroups: [],
+    photos: [
+      { file: 'media/products/charge-pipes-kit.jpg', label: 'Charge pipe kit (rendering)', points: [] },
+      {
+        file: 'media/products/charge-pipes-finish.jpg',
+        label: 'The two pipes, close up (rendering)',
+        points: [],
+      },
+      {
+        file: 'media/products/charge-pipes-lower.jpg',
+        label: 'The pipe with the sensor port, real photo',
+        points: [],
+      },
+      {
+        file: 'media/products/charge-pipes-real-kit.jpg',
+        label: 'Actual kit, as it ships, with the optional turbo muffler delete',
+        points: [],
+      },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [],
+    installPdf: 'media/pdfs/647redline-mqb-charge-pipes-install.pdf',
+    installTime: '',
+    sampleStock: 3,
+  },
+
+  {
+    id: 'mqb-muffler-delete',
+    name: '647 Turbo Muffler Delete',
+    category: 'performance',
+    sample: false,
+    offRoad: false,
+    price: 35,
+    sale: null,
+    weightKg: 0.5, // not weighed yet
+    boxCm: { length: 15, width: 15, height: 8 }, // not measured yet
+    warranty: '1 year',
+    goesWith: ['mqb-charge-pipes'],
+    shortText: 'Takes the place of the factory muffler on the turbo, so you hear the turbo more.',
+    description: [
+      'The factory puts a small muffler on the outlet of the turbo to keep it quiet. This machined aluminum piece replaces it and lets more of the spool and blow-off sound through.',
+      'It is made to go with our 2.5 inch charge pipes.',
+    ],
+    goodToKnow: [
+      'Keeping the factory charge pipes? Contact us first. This is sized for the 2.5 inch kit.',
+      'It is for sound, not for extra power.',
+      'It does not fit the Mk8 GTI and Golf R.',
+    ],
+    inTheBox: ['Turbo muffler delete'],
+    specs: [
+      ['Material', 'Machined aluminum'],
+      ['Mounting', 'Three factory bolts'],
+      ['Tune', 'Not needed'],
+    ],
+    fits: [
+      { model: 'GTI', from: 2015, to: 2021, engine: '2.0T', sure: true },
+      { model: 'Golf R', from: 2015, to: 2019, engine: '2.0T IS38', sure: true },
+      { model: 'Golf', from: 2015, to: 2018, engine: '1.8T', sure: true },
+      { model: 'Golf SportWagen', from: 2015, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Golf Alltrack', from: 2017, to: 2019, engine: '1.8T', sure: true },
+      { model: 'Jetta GLI', from: 2019, to: 2021, engine: '2.0T', sure: true },
+      { model: 'A3', from: 2015, to: 2020, engine: '1.8T', sure: true },
+      { model: 'A3', from: 2015, to: 2020, engine: '2.0T', sure: true },
+      { model: 'S3', from: 2015, to: 2020, engine: '2.0T IS38', sure: true },
+    ],
+    optionGroups: [],
+    photos: [
+      {
+        file: 'media/products/muffler-delete.jpg',
+        label: 'Turbo muffler delete (rendering)',
+        points: [],
+      },
+      { file: 'media/products/muffler-delete-real.jpg', label: 'Real photo, from above', points: [] },
+      {
+        file: 'media/products/muffler-delete-with-pipes.jpg',
+        label: 'With the charge pipes, sold separately (rendering)',
+        points: [],
+      },
+    ],
+    beforeAfter: null,
+    dyno: null,
+    sounds: [],
+    installPdf: 'media/pdfs/647redline-mqb-charge-pipes-install.pdf',
+    installTime: '',
+    sampleStock: 3,
   },
 
   // OFF-ROAD PARTS

@@ -310,5 +310,84 @@ export const vq35hrEstimate = {
   ],
 };
 
+// The 2.0T in the GTI, A3 and Jetta GLI (IS20 turbo). The Golf R and S3 have a bigger turbo.
+export const mqb20tEstimate = {
+  engine: '2.0T',
+  products: ['mqb-charge-pipes'],
+
+  setups: [
+    { name: 'Pipes only', mods: ['charge-pipes'] },
+    { name: 'Pipes + tune', mods: ['charge-pipes', 'tune'] },
+    { name: 'Pipes + tune + intake', mods: ['charge-pipes', 'tune', 'intakes'] },
+  ],
+
+  // [rpm, wheel horsepower]. Two shops measured about 207 at the top. The other points are estimates.
+  // https://boostdynamictuning.com/2015-2021-volkswagen-mk7-mk7-5-gti-2-0t-ea888-3-ecu-tune/
+  // https://www.shopdap.com/blog/post/mk7-gti-performance-software-tuning-charlotte.html
+  stockCurve: [
+    [2500, 112],
+    [3000, 136],
+    [3500, 159],
+    [4000, 181],
+    [4500, 200],
+    [5000, 206],
+    [5500, 207],
+    [6000, 205],
+    [6500, 196],
+  ],
+
+  lowestPower: 90,
+  highestPower: 300,
+
+  mods: [
+    {
+      id: 'charge-pipes',
+      productId: 'mqb-charge-pipes',
+      name: '2.5 inch charge pipes',
+      shortName: 'Charge pipes',
+      note: 'Mostly for strength and sound. Independent tests of similar pipes measured up to about 1 hp. One maker claims 15.',
+      low: 0,
+      high: 1,
+      source:
+        'Same car, back to back: ARM 2.5 inch pipes measured 0.9 more than stock, and aFe pipes showed no clear difference. aFe claims up to 15.',
+      links: [
+        ['ARM test', 'https://mygolfmk7.com/2026/04/arm-motorsports-charge-pipes/'],
+        ['aFe test', 'https://mygolfmk7.com/2024/05/charge-pipe-swap-street-data/'],
+        [
+          'Maker claim',
+          'https://afepower.com/afe-power-46-20414-b-bladerunner-aluminum-hot-and-cold-charge-pipe-kit-black',
+        ],
+      ],
+    },
+    {
+      id: 'tune',
+      name: 'Tune',
+      askUs: true,
+      note: TUNE_NOTE,
+      low: 62,
+      high: 75,
+      source:
+        'A Stage 1 tune took one car from about 207 to 268. Another shop took a GTI with an intake from 207 to 282.',
+      links: [
+        ['62 more', 'https://boostdynamictuning.com/2015-2021-volkswagen-mk7-mk7-5-gti-2-0t-ea888-3-ecu-tune/'],
+        ['75 more', 'https://www.shopdap.com/blog/post/mk7-gti-performance-software-tuning-charlotte.html'],
+      ],
+    },
+    {
+      id: 'intakes',
+      name: 'Intake',
+      askUs: true,
+      low: 6,
+      high: 12,
+      source:
+        'Mishimoto measured up to 11.6 on a stock tune and 6.5 on a Stage 1 tune. Independent tests averaged 7.8.',
+      links: [['Intake tests', 'https://mygolfmk7.com/2022/07/intake-power-gains/']],
+    },
+  ],
+
+  shareOfExtraMods: 0.75,
+  totalSource: ['Tuned GTI with an intake', 'https://www.shopdap.com/blog/post/mk7-gti-performance-software-tuning-charlotte.html'],
+};
+
 // Add new engines to this list.
-export const powerEstimates = [vq35deEstimate, vq35hrEstimate, vq37vhrEstimate];
+export const powerEstimates = [vq35deEstimate, vq35hrEstimate, vq37vhrEstimate, mqb20tEstimate];
