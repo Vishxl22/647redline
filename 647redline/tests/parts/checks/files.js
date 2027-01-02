@@ -8,7 +8,7 @@ const PUBLIC = new URL('../../../public/', import.meta.url);
 const allFiles = readdirSync(PUBLIC, { recursive: true }).map((file) => file.replaceAll('\\', '/'));
 
 function getFiles(product) {
-  const { photos, sounds, optionGroups, beforeAfter, dyno, buildDateCheck, installPdf } = product;
+  const { photos, sounds, optionGroups, beforeAfter, dyno, installPdf } = product;
   const choices = optionGroups.flatMap((group) => group.choices);
 
   return [
@@ -20,7 +20,6 @@ function getFiles(product) {
     beforeAfter?.after,
     dyno?.file,
     dyno?.sound,
-    buildDateCheck?.labelPhoto,
   ].filter(Boolean); // empty ones are not added yet
 }
 

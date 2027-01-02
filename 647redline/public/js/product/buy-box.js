@@ -111,8 +111,8 @@ export function showBuyBox(product, stock) {
     });
   });
 
-  // Parts such as the CarPlay module depend on the month the car was built.
-  if (product.buildDateCheck) {
+  // Parts such as the CarPlay module depend on the year the car is registered as.
+  if (product.yearCheck) {
     showYearCheck(product, (choiceId) => {
       document.querySelector(`#buy-box input[value="${choiceId}"]`).checked = true;
       updateStock();

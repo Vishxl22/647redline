@@ -1,70 +1,47 @@
-// Helps people pick the right version from the month their car was built.
+// Helps people pick the right version from the year their car is registered as.
 
-import { escapeHtml, getElement, photoHtml, showMessage } from '../helpers.js';
+import { escapeHtml, getElement, showMessage } from '../helpers.js';
 
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+// Returns the id of the right choice. Empty in the changeover year, when it can be either one.
+export function pickVersion(check, year) {
+  if (year === check.changeoverYear) {
+    return '';
+  }
 
-// Returns the id of the right choice.
-export function pickVersion(check, year, month) {
-  const builtMonths = year * 12 + month;
-  const cutoffMonths = check.cutoffYear * 12 + check.cutoffMonth;
-
-  return builtMonths < cutoffMonths ? check.beforeChoice : check.afterChoice;
+  return year < check.changeoverYear ? check.olderChoice : check.newerChoice;
 }
 
 export function showYearCheck(product, onPick) {
-  const check = product.buildDateCheck;
+  const check = product.yearCheck;
   const yearOptions = check.years.map((year) => `<option>${year}</option>`).join('');
-  const monthOptions = MONTHS.map(
-    (month, index) => `<option value="${index + 1}">${month}</option>`,
-  ).join('');
 
   getElement('year-check').innerHTML = `
     <fieldset class="year-check">
       <legend>${escapeHtml(check.question)}</legend>
-      <p>Open the driver's door and look for the label on the door frame. It shows the month and year the car was built.</p>
-      ${check.labelPhoto ? `<div class="label-photo">${photoHtml(check.labelPhoto, 'door label with the build date circled')}</div>` : ''}
-      <div class="year-row">
-        <label>Month <select id="built-month"><option value="">Month</option>${monthOptions}</select></label>
-        <label>Year <select id="built-year"><option value="">Year</option>${yearOptions}</select></label>
-      </div>
+      <p>Use the year on your ownership or registration, not the date the car was built.</p>
+      <label>Year <select id="registered-year"><option value="">Year</option>${yearOptions}</select></label>
       <p class="message" id="year-message" role="status"></p>
     </fieldset>
   `;
 
-  function updateResult() {
-    const month = Number(getElement('built-month').value);
-    const year = Number(getElement('built-year').value);
+  getElement('registered-year').addEventListener('change', (event) => {
+    const year = Number(event.target.value);
+    const message = getElement('year-message');
 
-    if (!month || !year) {
+    if (!year) {
+      showMessage(message, '');
       return;
     }
 
-    const choiceId = pickVersion(check, year, month);
-    const choice = product.optionGroups[0].choices.find((item) => item.id === choiceId);
-    const message = getElement('year-message');
+    const choiceId = pickVersion(check, year);
+    const contactNote = check.contactNotes[year];
 
-    onPick(choiceId);
+    if (choiceId) {
+      onPick(choiceId);
+    }
 
-    if (check.contactYears.includes(year)) {
-      showMessage(
-        message,
-        `You most likely need: ${choice.name}. Cars from ${year} can vary.`,
-        'bad',
-      );
+    if (contactNote) {
+      showMessage(message, contactNote, 'bad');
       message.insertAdjacentHTML(
         'beforeend',
         ` <a href="contact.html?topic=part&part=${product.id}">Contact us before you order</a>`,
@@ -72,9 +49,7 @@ export function showYearCheck(product, onPick) {
       return;
     }
 
+    const choice = product.optionGroups[0].choices.find((item) => item.id === choiceId);
     showMessage(message, `You need: ${choice.name}. We picked it for you.`);
-  }
-
-  getElement('built-month').addEventListener('change', updateResult);
-  getElement('built-year').addEventListener('change', updateResult);
+  });
 }
