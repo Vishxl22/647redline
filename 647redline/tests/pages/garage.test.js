@@ -258,8 +258,18 @@ describe('photos', () => {
   });
 });
 
-test('demo mode has a garage too, without the server', async () => {
+test('accounts are saved for real while the store is still in demo mode', async () => {
   changeSettings({ demoMode: true });
+  const page = await openCar({ nickname: 'Zed' });
+  addMod(page, { kind: 'tune' });
+  await page.waitForText('.mod-list', 'Tune');
+
+  assert.equal((await shop.database.run('select * from car_mods')).length, 1);
+  assert.match(page.text('.demo-note'), /Nothing can be bought yet.*Accounts and garages are real/);
+});
+
+test('demo accounts work without the server', async () => {
+  changeSettings({ demoAccounts: true });
   shop.cookies.empty();
   const account = await openPage('account.html', { keepStorage: false });
   account.type('#log-in-email', 'sam@example.com');

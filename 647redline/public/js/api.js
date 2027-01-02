@@ -1,11 +1,17 @@
 // Every request to the server goes through this file.
-// In demo mode, demo-api.js answers instead of the real server.
+// In demo mode, demo-api.js (store) or demo-garage.js (accounts) answers instead of the real server.
 
-import { settings } from './settings.js';
 import { answerDemoRequest } from './demo-api.js';
+import { demoGarageAnswers } from './demo-garage.js';
+import { settings } from './settings.js';
 
 async function sendRequest(name, data) {
-  if (settings.demoMode) {
+  const demoAccountAnswer = demoGarageAnswers[name]; // only account and garage requests have one
+
+  if (demoAccountAnswer && settings.demoAccounts) {
+    return demoAccountAnswer(data);
+  }
+  if (!demoAccountAnswer && settings.demoMode) {
     return answerDemoRequest(name, data);
   }
 

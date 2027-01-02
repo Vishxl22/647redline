@@ -2,7 +2,6 @@
 // before Stripe, Supabase and shipping are connected. Nothing is charged.
 // Accounts and garages are in demo-garage.js.
 
-import { demoGarageAnswers } from './demo-garage.js';
 import { settings } from './settings.js';
 import { getVersions, getVisibleProducts } from './shop-rules.js';
 
@@ -46,10 +45,6 @@ function demoOrder(data) {
 }
 
 export async function answerDemoRequest(name, data) {
-  if (demoGarageAnswers[name]) {
-    return demoGarageAnswers[name](data);
-  }
-
   switch (name) {
     case 'stock':
       return demoStock();

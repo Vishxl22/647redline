@@ -125,7 +125,7 @@ and add the sound clip to `sound`. The `seconds` column is the time in the clip 
    one person guessing passwords can block everyone from logging in. Password reset emails also need the Resend key.
 4. **Stock:** run `npm run add-stock-rows`, then set the counts in Supabase.
 5. **Products:** put in real prices and set `sample: false` on each part you sell.
-6. **Settings:** set `demoMode: false` and `showEmptySlots: false`.
+6. **Settings:** set `demoMode: false`, `demoAccounts: false` and `showEmptySlots: false`.
 7. **Cloudflare:** run `npm run deploy`. In the Cloudflare dashboard, add your domain and every key from `.dev.vars`
    (Settings > Variables and Secrets, and choose the type **Secret** for each one). Set `SITE_ADDRESS` to your domain, starting with `https://`. Deploy again.
 8. **Stripe:** add a webhook to `https://your-domain/api/stripe-webhook` for `checkout.session.completed` and
@@ -140,9 +140,12 @@ Before you turn on `offRoadParts.show`, get your answers from the lawyer and the
 Customers make an account with an email and password. They save their cars, photos and mods from any brand, and each
 car shows its estimated power, the parts it could add, the total price and the price per hp.
 
-**Try it now:** in demo mode, open **My garage** and use any email and password. It stays in your browser.
+**Real or pretend accounts:** `demoAccounts` in `settings.js`. `false` saves accounts in Supabase, also while the store is
+still in demo mode. With `true`, any email and password works and everything stays in your browser. Use `true` when you
+open the site with Live Server, because that has no server for real accounts.
 
-**Already ran `tables.sql` before January 2027?** Paste `database/add-garage.sql` into the SQL Editor and run it.
+**Already ran `tables.sql` before January 2027?** Paste `database/add-garage.sql` into the SQL Editor and run it. Real
+accounts do not work without it.
 
 **Change the power numbers or a price we do not sell for:** edit `public/data/power-estimates.js`. Keep the source with
 every number. A mod with a `productId` uses the price in `products.js`, including sales. A mod with `askUs: true` has no
