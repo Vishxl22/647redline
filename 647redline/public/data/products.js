@@ -223,6 +223,7 @@ export const products = [
       'Hold the BACK button to switch to the factory system and back',
     ],
     specs: [
+      ['Module size', '12 x 9 x 1.9 cm'],
       ['Sound', 'Factory speakers'],
       ['Wire cutting', 'None'],
     ],
@@ -253,9 +254,9 @@ export const products = [
       },
     ],
     photos: [
+      { file: 'media/products/carplay-module.jpg', label: 'CarPlay module', points: [] },
+      { file: 'media/products/carplay-box.jpg', label: 'What comes with the module', points: [] },
       { file: '', label: 'CarPlay running on the upper screen', points: [] },
-      { file: '', label: 'Everything in the box', points: [] },
-      { file: '', label: 'Module, close up', points: [] },
     ],
     beforeAfter: { before: '', after: '', label: 'dash screen' },
     dyno: null,
