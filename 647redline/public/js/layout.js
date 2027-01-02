@@ -5,8 +5,9 @@ import { escapeHtml, getElement } from './helpers.js';
 import { updateCartCount } from './storage.js';
 
 function headerHtml() {
+  const accountNote = settings.demoAccounts ? '' : ' Accounts and garages are real and get saved.';
   const demoNote = settings.demoMode
-    ? '<p class="demo-note">Draft store. Prices, stock, sales counts and the dyno run are samples. Nothing can be bought yet.</p>'
+    ? `<p class="demo-note">Draft store. Prices, stock, sales counts and the dyno run are samples. Nothing can be bought yet.${accountNote}</p>`
     : '';
 
   return `

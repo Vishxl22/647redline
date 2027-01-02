@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { settings } from '../../public/js/settings.js';
 
 test('switches are true or false', () => {
-  for (const name of ['demoMode', 'showEmptySlots', 'collectTax']) {
+  for (const name of ['demoMode', 'demoAccounts', 'showEmptySlots', 'collectTax']) {
     assert.equal(typeof settings[name], 'boolean', `${name} must be true or false, no quotes`);
   }
   assert.equal(typeof settings.offRoadParts.show, 'boolean');

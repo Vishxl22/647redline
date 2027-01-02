@@ -1,4 +1,4 @@
-// Pretend accounts and garage for demo mode. It answers like the real server, but everything
+// Pretend accounts and garage, used when settings.demoAccounts is true. It answers like the real server, but everything
 // stays in this browser. Any email and password works, and the password is not kept.
 
 const NAME = 'redline-demo-account';
